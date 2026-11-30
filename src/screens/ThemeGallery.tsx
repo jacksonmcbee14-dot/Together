@@ -53,15 +53,16 @@ export default function ThemeGallery({ onBack, onPreview }: { onBack: () => void
   );
 }
 
-function Thumb({ e, className = '', lazy = false }: { e: Edition; className?: string; lazy?: boolean }) {
-  if (!e.preview) {
+function Thumb({ e, className = '', lazy = false, original = false }: { e: Edition; className?: string; lazy?: boolean; original?: boolean }) {
+  const src = original ? e.preview : e.hero?.src ?? (e.id === 'rs-golden' ? 'themes/record-store/turntable-hd.jpg' : e.preview);
+  if (!src) {
     return (
       <div className={`flex items-center justify-center overflow-hidden ${className}`} style={{ background: `linear-gradient(135deg, ${e.swatches[0]}, ${e.swatches[1]})` }}>
         <span style={{ fontFamily: `'${e.fonts.logo}'`, color: e.swatches[2], fontSize: 26 }}>T</span>
       </div>
     );
   }
-  return <img src={asset(e.preview)} alt="" loading={lazy ? 'lazy' : 'eager'} decoding="async" className={`object-cover ${className}`} />;
+  return <img src={asset(src)} alt="" loading={lazy ? 'lazy' : 'eager'} decoding="async" className={`object-cover ${e.hero?.pixelated && !original ? "pixelated" : ""} ${className}`} style={{objectPosition:e.hero?.focus ?? "center"}}/>;
 }
 
 function Swatches({ colors }: { colors: string[] }) {
@@ -126,6 +127,7 @@ function EditionCarousel({ editions, onPreview }: { editions: Edition[]; onPrevi
 
 function EditionCard({ e, onPreview }: { e: Edition; onPreview: () => void }) {
   const { savedId, setTheme, favorites, toggleFavorite, startPreview } = useTheme();
+  const [original, setOriginal] = useState(false);
   const active = savedId === e.id;
   const fav = favorites.includes(e.id);
   const fam = allFamilies().find((f) => f.id === e.family)!;
@@ -134,8 +136,8 @@ function EditionCard({ e, onPreview }: { e: Edition; onPreview: () => void }) {
     <div className="relative w-[84%] shrink-0 snap-center overflow-hidden rounded-[24px] shadow-[0_16px_34px_-16px_rgba(0,0,0,.8)]"
       style={{ background: p.card, color: p.ink, border: `1px solid ${p.line}` }}>
       <div className="relative aspect-[4/3.2] overflow-hidden" style={{ background: p.bg }}>
-        <Thumb e={e} className="h-full w-full" />
-        <span className="absolute bottom-2 left-2 rounded bg-black/75 px-2 py-1 text-[10px] text-white">Original design reference</span>
+        <Thumb e={e} original={original} lazy className="h-full w-full" />
+        <button onClick={() => setOriginal(v => !v)} className="absolute bottom-2 left-2 rounded bg-black/75 px-3 py-2 text-xs font-semibold text-white">{original ? "Show app artwork" : "Original reference"}</button>
         {active && (
           <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold" style={{ background: p.accent, color: p.onAccent }}>
             <CheckIcon size={12} /> Active

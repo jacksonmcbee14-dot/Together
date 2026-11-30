@@ -473,3 +473,11 @@ html[data-edition="ad-golden"] .deco-sunburst-panel .edition-meter {
 }
 .deco-sunburst-panel .edition-meter > div {width:80%;}
 .deco-sunburst-panel .edition-art {aspect-ratio:3/2;}
+
+/* Keep the opaque material beneath grain layers on chrome panels. */
+html[data-card="chrome"] .card {background-color:var(--t-card);background-clip:padding-box;}
+html[data-family="space-age"] .theme-scene-sign {
+  background-color:var(--t-bg);color:var(--t-bg-ink);
+  background-image:var(--t-print-grain),linear-gradient(145deg,color-mix(in srgb,var(--t-bg) 75%,var(--t-accent2)),var(--t-bg) 60%);
+}
+html[data-family="space-age"] .theme-scene-sign h1 {color:var(--t-bg-ink);text-shadow:2px 2px 0 color-mix(in srgb,var(--t-bg) 60%,var(--t-accent));}
