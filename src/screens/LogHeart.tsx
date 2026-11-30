@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useStore } from '../state/store';
+import { useTheme } from '../themes/ThemeProvider';
 import { Sheet, ErrorText, Avatar } from '../components/ui';
 import { HeartIcon, MinusIcon, PlusIcon } from '../components/Icons';
 import { APPRECIATION_BONUS, CUSTOM_POINTS_MAX, CUSTOM_POINTS_MIN, type ActionDef } from '../config';
@@ -9,6 +10,7 @@ export type LogPreset = { who?: 'me' | 'partner'; action?: ActionDef; note?: str
 
 export default function LogHeart({ open, onClose, preset }: { open: boolean; onClose: () => void; preset?: LogPreset }) {
   const { actions, me, partner, uid, partnerName, colorOf, logHeart, myHeartsHalved } = useStore();
+  const { vocab } = useTheme();
   const [who, setWho] = useState<'me' | 'partner'>('me');
   const [picked, setPicked] = useState<ActionDef | null>(null);
   const [custom, setCustom] = useState(false);
@@ -48,13 +50,13 @@ export default function LogHeart({ open, onClose, preset }: { open: boolean; onC
   };
 
   return (
-    <Sheet open={open} onClose={onClose} title={toPartner ? 'Appreciate' : 'Log a heart'}>
+    <Sheet open={open} onClose={onClose} title={toPartner ? 'Appreciate' : vocab.log}>
       <AnimatePresence>
         {popped !== null && (
-          <motion.div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#1c1538]/90"
+          <motion.div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center bg-sheet/90"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <motion.div initial={{ scale: 0.2, rotate: -12 }} animate={{ scale: [0.2, 1.35, 1], rotate: 0 }} transition={{ duration: 0.55 }}>
-              <HeartIcon size={120} className="text-pink drop-shadow-[0_0_30px_rgba(255,92,147,0.8)]" />
+              <HeartIcon size={120} className="text-pink drop-shadow-[0_0_24px_var(--t-accent)]" />
             </motion.div>
             <motion.p className="display mt-3 text-5xl" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.15 }}>+{popped}</motion.p>
           </motion.div>
@@ -103,7 +105,7 @@ export default function LogHeart({ open, onClose, preset }: { open: boolean; onC
       {custom && (
         <div className="mb-4 flex items-center gap-2">
           <input className="input flex-1" placeholder="What was it?" value={customName} onChange={(e) => setCustomName(e.target.value)} autoFocus maxLength={60} />
-          <div className="flex items-center rounded-2xl border border-line bg-[#1b1438]">
+          <div className="flex items-center rounded-2xl border border-line bg-field">
             <button className="flex h-11 w-10 items-center justify-center text-sub" onClick={() => setCustomPts((p) => Math.max(CUSTOM_POINTS_MIN, p - 1))} aria-label="Fewer points"><MinusIcon /></button>
             <span className="display w-7 text-center text-2xl">{customPts}</span>
             <button className="flex h-11 w-10 items-center justify-center text-sub" onClick={() => setCustomPts((p) => Math.min(CUSTOM_POINTS_MAX, p + 1))} aria-label="More points"><PlusIcon size={18} /></button>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useStore } from '../state/store';
+import { useTheme } from '../themes/ThemeProvider';
 import * as api from '../lib/api';
 import { ErrorText, ScreenHeader, Segmented } from '../components/ui';
 import { CheckIcon, HeartIcon, PlusIcon, TrashIcon } from '../components/Icons';
@@ -10,12 +11,13 @@ import { GROCERY_RUN } from '../config';
 import type { LogPreset } from './LogHeart';
 
 export default function Groceries({ onLog }: { onLog: (p: LogPreset) => void }) {
+  const { vocab } = useTheme();
   const [tab, setTab] = useState<'list' | 'meals'>(() => (location.hash.includes('meals') ? 'meals' : 'list'));
   const pick = (t: 'list' | 'meals') => { setTab(t); history.replaceState(null, '', t === 'meals' ? '#/groceries/meals' : '#/groceries'); };
   return (
     <div>
-      <ScreenHeader title={tab === 'list' ? 'Groceries' : 'Meals'} />
-      <div className="mb-4"><Segmented value={tab} onChange={pick} options={[{ key: 'list', label: 'List' }, { key: 'meals', label: 'Meals' }]} /></div>
+      <ScreenHeader title={tab === 'list' ? vocab.groceries : vocab.meals} />
+      <div className="mb-4"><Segmented value={tab} onChange={pick} options={[{ key: 'list', label: 'List' }, { key: 'meals', label: vocab.meals }]} /></div>
       {tab === 'list' ? <List onLog={onLog} /> : <Meals onLog={onLog} />}
     </div>
   );
@@ -73,11 +75,11 @@ function List({ onLog }: { onLog: (p: LogPreset) => void }) {
               <motion.div key={g.id} layout initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}
                 className="flex items-center gap-3 border-b border-line/60 px-3 last:border-0">
                 <button onClick={() => toggle(g.id, !g.checked)} className="flex h-12 w-11 shrink-0 items-center justify-center" aria-label={g.checked ? 'Uncheck' : 'Check'}>
-                  <span className={`flex h-7 w-7 items-center justify-center rounded-full border-2 ${g.checked ? 'border-pink bg-pink text-[#1a0d22]' : 'border-line text-transparent'}`}><CheckIcon size={15} /></span>
+                  <span className={`flex h-7 w-7 items-center justify-center rounded-full border-2 ${g.checked ? 'border-pink bg-pink text-on-accent' : 'border-line text-transparent'}`}><CheckIcon size={15} /></span>
                 </button>
                 <button className="min-w-0 flex-1 py-2.5 text-left" onClick={() => toggle(g.id, !g.checked)}>
                   <p className={`truncate ${g.checked ? 'text-sub line-through' : 'font-medium'}`}>{g.name}{g.qty && <span className="font-normal text-sub"> · {g.qty}</span>}</p>
-                  {g.added_by && <p className="text-[11px] text-sub">added by <span style={{ color: colorOf(g.added_by) === 'pink' ? '#FF5C93' : '#FFB04F' }}>{nameOf(g.added_by)}</span></p>}
+                  {g.added_by && <p className="text-[11px] text-sub">added by <span style={{ color: colorOf(g.added_by) === 'pink' ? 'var(--t-accent)' : 'var(--t-accent2)' }}>{nameOf(g.added_by)}</span></p>}
                 </button>
                 <button onClick={() => remove(g.id)} className="flex h-11 w-10 items-center justify-center text-sub/70" aria-label="Delete"><TrashIcon size={18} /></button>
               </motion.div>

@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import { useStore } from '../state/store';
+import { useTheme } from '../themes/ThemeProvider';
+import { allEditions } from '../themes/registry';
 import * as api from '../lib/api';
 import { ChevronIcon } from '../components/Icons';
 import { ErrorText } from '../components/ui';
 import { StageCards } from './StagePicker';
 import type { Stage } from '../config';
 
-export default function Settings({ onBack }: { onBack: () => void }) {
+export default function Settings({ onBack, onThemes }: { onBack: () => void; onThemes: () => void }) {
   const { me, uid, partner, couple, coupleId, stage, reloaders, reloadProfile } = useStore();
+  const { edition, savedId, setTheme } = useTheme();
   const [name, setName] = useState(me?.name ?? '');
   const [saved, setSaved] = useState('');
   const [err, setErr] = useState('');
@@ -28,6 +31,21 @@ export default function Settings({ onBack }: { onBack: () => void }) {
         <button onClick={onBack} className="-ml-2 flex h-11 w-11 items-center justify-center rounded-full text-sub" aria-label="Back"><ChevronIcon /></button>
         <h1 className="display text-[40px]">Settings</h1>
       </div>
+
+      <button onClick={onThemes} className="relative block w-full overflow-hidden rounded-[22px] text-left shadow-[0_12px_30px_-14px_rgba(0,0,0,.7)] active:scale-[0.99]"
+        style={{ background: 'linear-gradient(120deg,#7a2a22,#d9822b 35%,#1f3326 60%,#123757 80%,#2a1d55)' }}>
+        <div className="flex items-center gap-3 p-4 text-white">
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/75">Appearance</p>
+            <p className="logo mt-1 text-[30px]" style={{ color: '#fff', textShadow: '0 2px 10px rgba(0,0,0,.4)' }}>Theme Gallery</p>
+            <p className="mt-1 truncate text-sm text-white/85">Now: {edition.name} · {allEditions().length} looks</p>
+          </div>
+          <span className="flex h-11 w-11 rotate-180 items-center justify-center rounded-full bg-white/20"><ChevronIcon /></span>
+        </div>
+      </button>
+      {savedId !== 'classic' && (
+        <button className="btn btn-ghost w-full" onClick={() => setTheme('classic')}>Restore Together Classic</button>
+      )}
 
       <section>
         <p className="label mb-2 px-1">Where are you two?</p>

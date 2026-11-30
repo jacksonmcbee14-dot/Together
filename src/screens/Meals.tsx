@@ -43,7 +43,7 @@ export default function Meals({ onLog }: { onLog: (p: LogPreset) => void }) {
               <div className="min-w-0 flex-1">
                 <p className="font-semibold">{m.name}</p>
                 <p className="mt-0.5 flex items-center gap-1.5 text-xs text-sub">
-                  {m.method} · <span className={m.cost === 'Cheap' ? 'text-emerald-300' : m.cost === 'Mid' ? 'text-orange' : 'text-pink'}>{m.cost}</span> · <ClockIcon size={12} /> {fmtTime(m.prepMin + m.cookMin)}
+                  {m.method} · <span className={m.cost === 'Cheap' ? 'text-good' : m.cost === 'Mid' ? 'text-orange' : 'text-pink'}>{m.cost}</span> · <ClockIcon size={12} /> {fmtTime(m.prepMin + m.cookMin)}
                 </p>
               </div>
               {fav && <StarIcon filled className="shrink-0 text-orange" size={18} />}
@@ -132,7 +132,7 @@ function MealDetail({ meal, onClose, onLog }: { meal: Meal | null; onClose: () =
           return (
             <button key={idx} className="flex min-h-11 w-full items-center gap-3 px-3 py-2 text-left"
               onClick={() => setPicked((p) => { const n = new Set(p); if (n.has(idx)) n.delete(idx); else n.add(idx); return n; })}>
-              <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 ${on ? 'border-pink bg-pink text-[#1a0d22]' : 'border-line text-transparent'}`}><CheckIcon size={13} /></span>
+              <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 ${on ? 'border-pink bg-pink text-on-accent' : 'border-line text-transparent'}`}><CheckIcon size={13} /></span>
               <span className={`flex-1 ${on ? '' : 'text-sub'}`}>{x.qty && <span className="text-sub2">{x.qty} </span>}{x.item}</span>
               {already ? <span className="text-[11px] text-sub">on list</span> : x.staple ? <span className="text-[11px] text-sub">pantry</span> : null}
             </button>

@@ -15,6 +15,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <title>Together</title>
+    <script>
+      try {
+        var t = JSON.parse(localStorage.getItem('tg-theme-boot') || 'null');
+        if (t) {
+          var r = document.documentElement;
+          for (var k in t.vars) r.style.setProperty(k, t.vars[k]);
+          r.dataset.card = t.card; r.dataset.family = t.family; r.dataset.edition = t.id;
+          var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = t.font; l.dataset.font = t.font; document.head.appendChild(l);
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

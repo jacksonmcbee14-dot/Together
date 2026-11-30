@@ -11,13 +11,14 @@ import Chores from './screens/Chores';
 import Groceries from './screens/Groceries';
 import Weekly from './screens/Weekly';
 import Settings from './screens/Settings';
+import ThemeGallery, { PreviewBar } from './screens/ThemeGallery';
 import LogHeart, { type LogPreset } from './screens/LogHeart';
 import TabBar, { type Tab } from './components/TabBar';
 import { CelebrationScreen, HeartToast } from './components/Overlays';
 import { HeartIcon } from './components/Icons';
 
-type Route = Tab | 'settings';
-const ROUTES: Route[] = ['home', 'chores', 'groceries', 'weekly', 'settings'];
+type Route = Tab | 'settings' | 'themes';
+const ROUTES: Route[] = ['home', 'chores', 'groceries', 'weekly', 'settings', 'themes'];
 const readRoute = (): Route => {
   const r = location.hash.replace(/^#\/?/, '').split('/')[0] as Route;
   return ROUTES.includes(r) ? r : 'home';
@@ -66,14 +67,16 @@ export default function App() {
             {route === 'chores' && <Chores />}
             {route === 'groceries' && <Groceries onLog={openLog} />}
             {route === 'weekly' && <Weekly />}
-            {route === 'settings' && <Settings onBack={() => go('home')} />}
+            {route === 'settings' && <Settings onBack={() => go('home')} onThemes={() => go('themes')} />}
+            {route === 'themes' && <ThemeGallery onBack={() => go('settings')} onPreview={() => go('home')} />}
           </motion.div>
         </AnimatePresence>
       </main>
-      <TabBar tab={route === 'settings' ? 'home' : route} onTab={go} onPlus={() => openLog()} />
+      <TabBar tab={route === 'settings' || route === 'themes' ? 'home' : route} onTab={go} onPlus={() => openLog()} />
       <LogHeart open={logOpen} onClose={() => setLogOpen(false)} preset={preset} />
       <HeartToast onSendBack={() => openLog({ who: 'partner' })} />
       <CelebrationScreen />
+      <PreviewBar />
     </div>
   );
 }

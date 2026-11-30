@@ -31,10 +31,10 @@ export default function Auth() {
     <div className="safe-top mx-auto flex min-h-full max-w-[480px] flex-col px-5 pb-10">
       <div className="flex flex-1 flex-col justify-center py-10">
         <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', damping: 14 }} className="mb-6 flex gap-1.5">
-          <HeartIcon size={40} className="text-pink drop-shadow-[0_0_14px_rgba(255,92,147,0.7)]" />
-          <HeartIcon size={40} className="-ml-4 mt-2 text-orange drop-shadow-[0_0_14px_rgba(255,176,79,0.6)]" />
+          <HeartIcon size={40} className="text-pink drop-shadow-[0_0_14px_var(--t-accent)]" />
+          <HeartIcon size={40} className="-ml-4 mt-2 text-orange drop-shadow-[0_0_14px_var(--t-accent2)]" />
         </motion.div>
-        <h1 className="display text-[64px] leading-[0.9]">Together</h1>
+        <h1 className="logo text-[64px] leading-[0.9]">Together</h1>
         <p className="mt-3 text-sub2">Small things, done for each other, every day.</p>
       </div>
 

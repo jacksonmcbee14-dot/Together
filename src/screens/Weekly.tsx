@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useStore } from '../state/store';
+import { useTheme } from '../themes/ThemeProvider';
 import * as api from '../lib/api';
 import { Avatar, Bar, ErrorText, ScreenHeader, Sheet } from '../components/ui';
 import { CheckIcon, EditIcon, MinusIcon, PlusIcon, SparkIcon, TrophyIcon } from '../components/Icons';
@@ -9,6 +10,7 @@ import { addDays, weekStart } from '../lib/time';
 
 export default function Weekly() {
   const { members, rewardFor, weeklyCount, colorOf, uid, challengeDef, challenge, bumpChallenge, day } = useStore();
+  const { vocab } = useTheme();
   const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
   const progress = challenge?.progress ?? 0;
@@ -19,18 +21,18 @@ export default function Weekly() {
 
   return (
     <div className="space-y-4">
-      <ScreenHeader title="Weekly" />
+      <ScreenHeader title={vocab.weekly} />
       <p className="-mt-3 text-sm text-sub">Fresh week starts {resets}, midnight.</p>
 
-      <div className="relative overflow-hidden rounded-[24px] border border-pink/40 bg-gradient-to-br from-[#40204f] to-[#221a42] p-5">
+      <div className="card relative overflow-hidden !p-5">
         <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-pink/25 blur-3xl" />
-        <p className="label relative flex items-center gap-1.5 text-pink"><SparkIcon size={14} /> Weekly challenge</p>
+        <p className="label relative flex items-center gap-1.5 text-pink"><SparkIcon size={14} /> {vocab.challenge}</p>
         <h2 className="display relative mt-2 text-[40px]">{challengeDef.title}</h2>
         <p className="relative mt-1 text-sub2">{challengeDef.detail}</p>
         <p className="relative mt-1 text-sm text-sub">Complete it for +{CHALLENGE_POINTS} each.</p>
         <div className="relative mt-5 flex items-center gap-2">
           {Array.from({ length: challengeDef.target }).map((_, i) => (
-            <motion.span key={i} animate={{ scale: i < progress ? 1 : 0.9 }} className={`flex h-11 flex-1 items-center justify-center rounded-2xl border ${i < progress ? 'border-pink bg-pink text-[#1a0d22]' : 'border-line bg-black/20 text-transparent'}`}>
+            <motion.span key={i} animate={{ scale: i < progress ? 1 : 0.9 }} className={`flex h-11 flex-1 items-center justify-center rounded-2xl border ${i < progress ? 'border-pink bg-pink text-on-accent' : 'border-line bg-track text-transparent'}`}>
               <CheckIcon size={20} />
             </motion.span>
           ))}
@@ -48,7 +50,7 @@ export default function Weekly() {
       </div>
 
       <div className="flex items-center justify-between px-1 pt-2">
-        <p className="display text-2xl">Rewards</p>
+        <p className="display text-2xl">{vocab.rewards}</p>
         <TrophyIcon size={20} className="text-sub" />
       </div>
       {members.map((m) => {
@@ -105,7 +107,7 @@ function RewardEditor({ open, onClose }: { open: boolean; onClose: () => void })
         <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Round of golf" maxLength={60} />
         <div className="flex items-center justify-between">
           <div><p className="font-semibold">Hearts needed</p><p className="text-xs text-sub">Per week</p></div>
-          <div className="flex items-center rounded-2xl border border-line bg-[#1b1438]">
+          <div className="flex items-center rounded-2xl border border-line bg-field">
             <button className="flex h-11 w-11 items-center justify-center text-sub" onClick={() => setTarget((t) => Math.max(1, t - 1))}><MinusIcon /></button>
             <span className="display w-10 text-center text-2xl">{target}</span>
             <button className="flex h-11 w-11 items-center justify-center text-sub" onClick={() => setTarget((t) => Math.min(100, t + 1))}><PlusIcon size={18} /></button>

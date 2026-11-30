@@ -192,3 +192,13 @@ export function subscribeCouple(
   ch.subscribe();
   return () => { supabase.removeChannel(ch); };
 }
+
+// ---------- Per-user preferences (private to each user) -------------------
+
+export type Prefs = { user_id: string; theme: string | null; favorite_themes: string[] };
+export async function getPrefs(uid: string): Promise<Prefs | null> {
+  return must(await supabase.from('user_prefs').select('*').eq('user_id', uid).maybeSingle());
+}
+export async function savePrefs(uid: string, p: { theme: string; favorite_themes: string[] }) {
+  must(await supabase.from('user_prefs').upsert({ user_id: uid, ...p, updated_at: new Date().toISOString() }));
+}

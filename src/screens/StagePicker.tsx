@@ -15,7 +15,7 @@ export function StageCards({ value, onPick }: { value: Stage; onPick: (s: Stage)
           >
             <span className="display block text-[30px]">{s.title}</span>
             <span className="mt-1 block text-sub2">{s.blurb}</span>
-            {on && <span className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-pink text-[#1a0d22]"><CheckIcon size={18} /></span>}
+            {on && <span className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-pink text-on-accent"><CheckIcon size={18} /></span>}
           </motion.button>
         );
       })}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useStore } from '../state/store';
+import { useTheme } from '../themes/ThemeProvider';
 import * as api from '../lib/api';
 import type { Chore } from '../lib/api';
 import { Bar, ErrorText, ScreenHeader, Sheet } from '../components/ui';
@@ -10,6 +11,7 @@ import { buzz } from '../lib/haptics';
 
 export default function Chores() {
   const { chores, members, checksFor, colorOf } = useStore();
+  const { vocab } = useTheme();
   const [editing, setEditing] = useState<Partial<Chore> | null>(null);
 
   const groups = [
@@ -21,7 +23,7 @@ export default function Chores() {
 
   return (
     <div>
-      <ScreenHeader title="Chores" right={<button className="btn btn-pink !px-4" onClick={() => setEditing({})}><PlusIcon size={18} /> Add</button>} />
+      <ScreenHeader title={vocab.chores} right={<button className="btn btn-pink !px-4" onClick={() => setEditing({})}><PlusIcon size={18} /> Add</button>} />
       <div className="card mb-4">
         <div className="mb-2 flex items-baseline justify-between">
           <p className="label">This week</p>
@@ -90,7 +92,7 @@ function ChoreRow({ chore, onEdit }: { chore: Chore; onEdit: () => void }) {
     <div className="py-2">
       <div className="flex items-center gap-3">
         <motion.button whileTap={{ scale: 0.85 }} onClick={tap} disabled={busy} aria-label={complete ? 'Undo' : 'Check off'}
-          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 transition ${complete ? (c === 'pink' ? 'border-pink bg-pink text-[#1a0d22]' : 'border-orange bg-orange text-[#22160a]') : 'border-line text-transparent'}`}>
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 transition ${complete ? (c === 'pink' ? 'border-pink bg-pink text-on-accent' : 'border-orange bg-orange text-on-accent2') : 'border-line text-transparent'}`}>
           <CheckIcon size={20} />
         </motion.button>
         <div className="min-w-0 flex-1" onClick={onEdit}>
@@ -147,7 +149,7 @@ function ChoreEditor({ chore, onClose }: { chore: Partial<Chore> | null; onClose
   };
 
   const Stepper = ({ value, set, min, max }: { value: number; set: (n: number) => void; min: number; max: number }) => (
-    <div className="flex items-center rounded-2xl border border-line bg-[#1b1438]">
+    <div className="flex items-center rounded-2xl border border-line bg-field">
       <button className="flex h-11 w-11 items-center justify-center text-sub" onClick={() => set(Math.max(min, value - 1))}><MinusIcon /></button>
       <span className="display w-8 text-center text-2xl">{value}</span>
       <button className="flex h-11 w-11 items-center justify-center text-sub" onClick={() => set(Math.min(max, value + 1))}><PlusIcon size={18} /></button>

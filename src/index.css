@@ -1,50 +1,192 @@
 @import 'tailwindcss';
 
+/* Every colour/font is a theme token (set per edition by src/themes/registry.ts). */
 @theme {
-  --color-bg: #150f2b;
-  --color-card: #221a42;
-  --color-card2: #2b2152;
-  --color-line: #3a2f63;
-  --color-ink: #f6f1ff;
-  --color-sub: #b4aad6;
-  --color-sub2: #d8d0f0;
-  --color-pink: #ff5c93;
-  --color-orange: #ffb04f;
-  --font-display: 'Anton', 'Impact', sans-serif;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --radius-card: 20px;
+  --color-bg: var(--t-bg);
+  --color-card: var(--t-card);
+  --color-card2: var(--t-card2);
+  --color-line: var(--t-line);
+  --color-ink: var(--t-ink);
+  --color-sub: var(--t-sub);
+  --color-sub2: var(--t-sub2);
+  --color-pink: var(--t-accent);
+  --color-orange: var(--t-accent2);
+  --color-on-accent: var(--t-on-accent);
+  --color-on-accent2: var(--t-on-accent2);
+  --color-field: var(--t-input);
+  --color-sheet: var(--t-sheet);
+  --color-track: var(--t-track);
+  --color-good: var(--t-good);
+  --font-display: var(--t-font-display);
+  --font-sans: var(--t-font-body);
+  --font-logo: var(--t-font-logo);
 }
 
-html, body, #root { height: 100%; }
+/* Classic defaults (also the no-JS fallback). */
+:root {
+  --t-bg: #150f2b; --t-bg-image: none; --t-bg-ink: #f6f1ff; --t-bg-sub: #b4aad6;
+  --t-card: #221a42; --t-card2: #2b2152; --t-line: #3a2f63; --t-ink: #f6f1ff; --t-sub: #b4aad6; --t-sub2: #d8d0f0;
+  --t-accent: #ff5c93; --t-accent2: #ffb04f; --t-on-accent: #1a0d22; --t-on-accent2: #22160a;
+  --t-input: #1b1438; --t-sheet: #1c1538; --t-track: #140e2a; --t-nav: #150f2be6; --t-nav-ink: #b4aad6; --t-nav-active: #ff5c93; --t-good: #6fd3a0;
+  --t-font-logo: 'Anton', sans-serif; --t-font-display: 'Anton', sans-serif; --t-font-body: 'Inter', system-ui, sans-serif;
+  --t-display-transform: uppercase; --t-display-adjust: none; --t-display-weight: 400; --t-display-tracking: 0.01em; --t-radius: 20px;
+}
+
+html, body, #root { min-height: 100%; }
 body {
   margin: 0;
-  background: #150f2b;
-  color: #f6f1ff;
-  font-family: var(--font-sans);
+  background-color: var(--t-bg);
+  background-image: var(--t-bg-image);
+  background-attachment: fixed;
+  font-family: var(--t-font-body);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
+  transition: background-color .35s ease;
+  /* Text directly on the page background */
+  --color-ink: var(--t-bg-ink); --color-sub: var(--t-bg-sub); --color-sub2: var(--t-bg-sub);
+  color: var(--t-bg-ink);
 }
-* { box-sizing: border-box; }
-button { cursor: pointer; touch-action: manipulation; }
-input, textarea, select { font-size: 16px; } /* stops iOS zoom on focus */
+@layer base {
+  * { box-sizing: border-box; }
+  button { cursor: pointer; touch-action: manipulation; }
+  input, textarea, select { font-size: 16px; font-family: inherit; }
+  img { -webkit-user-drag: none; }
+  /* Surfaces use the card ink. */
+  .card, .surface, .input, .chip, .btn-ghost { color: var(--t-ink); }
+}
+/* Custom properties are safe outside layers (they don't fight utilities). */
+.card, .surface, .input, .chip, .btn-ghost { --color-ink: var(--t-ink); --color-sub: var(--t-sub); --color-sub2: var(--t-sub2); }
 
 @layer components {
-  .card { @apply rounded-[20px] bg-card border border-line p-4; }
-  .display { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.01em; font-weight: 400; line-height: 0.95; }
+  .card { @apply bg-card border border-line p-4; border-radius: var(--t-radius); position: relative; }
+  .display {
+    font-family: var(--t-font-display); text-transform: var(--t-display-transform); letter-spacing: var(--t-display-tracking);
+    font-weight: var(--t-display-weight); font-size-adjust: var(--t-display-adjust); line-height: 1;
+  }
+  .logo { font-family: var(--t-font-logo); line-height: 1; }
   .label { @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-sub; }
   .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 font-semibold transition active:scale-[0.97] disabled:opacity-40; }
-  .btn-pink { @apply bg-pink text-[#1a0d22]; }
-  .btn-orange { @apply bg-orange text-[#22160a]; }
-  .btn-ghost { @apply border border-line bg-card2 text-ink; }
-  .input { @apply min-h-11 w-full rounded-2xl border border-line bg-[#1b1438] px-4 py-3 text-ink placeholder:text-sub/70 outline-none focus:border-pink; }
+  .btn-pink { @apply bg-pink text-on-accent; }
+  .btn-orange { @apply bg-orange text-on-accent2; }
+  .btn-ghost { @apply border border-line bg-card2; }
+  .input { @apply min-h-11 w-full rounded-2xl border border-line bg-field px-4 py-3 placeholder:text-sub/70 outline-none focus:border-pink; }
   .chip { @apply inline-flex min-h-11 items-center rounded-full border border-line bg-card2 px-3.5 text-sm font-medium text-sub2 transition active:scale-95; }
   .chip-on { @apply border-pink bg-pink/15 text-ink; }
 }
 
 .safe-top { padding-top: max(env(safe-area-inset-top), 12px); }
 .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
-.glow-pink { box-shadow: 0 0 24px -4px rgba(255, 92, 147, 0.55); }
-.glow-orange { box-shadow: 0 0 24px -4px rgba(255, 176, 79, 0.55); }
+.glow-pink { box-shadow: 0 0 24px -4px color-mix(in srgb, var(--t-accent) 60%, transparent); }
+.glow-orange { box-shadow: 0 0 24px -4px color-mix(in srgb, var(--t-accent2) 60%, transparent); }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
+.pixelated { image-rendering: pixelated; }
+
+/* ───────────── Card styles (per edition: html[data-card=…]) ───────────── */
+html[data-card='paper'] .card, html[data-card='torn'] .card, html[data-card='parchment'] .card,
+html[data-card='postcard'] .card, html[data-card='ticket'] .card { box-shadow: 0 6px 18px -8px rgba(40, 20, 5, .45); }
+
+html[data-card='torn'] .card, html[data-card='parchment'] .card, html[data-card='postcard'] .card, html[data-card='ticket'] .card, html[data-card='sleeve'] .card {
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Notebook: ruled lines + red margin */
+html[data-card='paper'] .card {
+  background-image: linear-gradient(90deg, transparent 22px, color-mix(in srgb, var(--t-accent) 35%, transparent) 22px 23px, transparent 23px), repeating-linear-gradient(180deg, transparent 0 27px, color-mix(in srgb, var(--t-sub) 16%, transparent) 27px 28px);
+  padding-left: 34px;
+}
+
+/* Torn paper edges + masking tape */
+html[data-card='torn'] .card {
+  border: none; border-radius: 2px;
+  clip-path: polygon(0 4px, 3% 0, 7% 3px, 12% 1px, 18% 4px, 24% 0, 31% 3px, 38% 1px, 45% 4px, 52% 0, 59% 3px, 66% 1px, 73% 4px, 80% 0, 87% 3px, 93% 1px, 100% 4px, 100% calc(100% - 3px), 95% 100%, 89% calc(100% - 4px), 82% calc(100% - 1px), 75% calc(100% - 4px), 68% 100%, 61% calc(100% - 3px), 54% calc(100% - 1px), 47% calc(100% - 4px), 40% 100%, 33% calc(100% - 3px), 26% calc(100% - 1px), 19% calc(100% - 4px), 12% 100%, 6% calc(100% - 3px), 0 calc(100% - 1px));
+  padding-top: 22px;
+}
+html[data-card='torn'] .card::before {
+  content: ''; position: absolute; top: 3px; left: 50%; width: 74px; height: 16px; transform: translateX(-50%) rotate(-2deg);
+  background: linear-gradient(90deg, rgba(230, 214, 160, .9), rgba(208, 188, 132, .9)); pointer-events: none;
+}
+
+/* Parchment: double rule */
+html[data-card='parchment'] .card { border-width: 2px; border-color: color-mix(in srgb, var(--t-ink) 25%, transparent); box-shadow: inset 0 0 0 4px var(--t-card), inset 0 0 0 5px color-mix(in srgb, var(--t-ink) 18%, transparent), 0 6px 18px -8px rgba(0,0,0,.5); }
+
+/* Ticket: notched sides + dashed inner border */
+html[data-card='ticket'] .card {
+  border: none;
+  -webkit-mask: radial-gradient(circle 9px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 9px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  outline: 1.5px dashed color-mix(in srgb, var(--t-accent) 45%, transparent); outline-offset: -7px;
+}
+
+/* Postcard: airmail stripe on top */
+html[data-card='postcard'] .card { padding-top: 22px; }
+html[data-card='postcard'] .card::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px; border-radius: var(--t-radius) var(--t-radius) 0 0;
+  background: repeating-linear-gradient(135deg, var(--t-accent) 0 10px, var(--t-card) 10px 16px, var(--t-accent2) 16px 26px, var(--t-card) 26px 32px);
+  opacity: .85; pointer-events: none;
+}
+
+/* Record sleeve: spine on the left */
+html[data-card='sleeve'] .card { border: none; box-shadow: inset 6px 0 0 color-mix(in srgb, var(--t-accent) 85%, black), 0 8px 20px -10px rgba(0,0,0,.6); padding-left: 22px; }
+
+/* Chrome instrument panel */
+html[data-card='chrome'] .card {
+  border: 3px solid transparent;
+  background: linear-gradient(var(--t-card), var(--t-card)) padding-box, linear-gradient(160deg, #f4f4f4, #8d939a 30%, #e8e8e8 55%, #6d7279 80%, #d4d7da) border-box;
+  box-shadow: 0 8px 22px -10px rgba(0,0,0,.7), inset 0 2px 8px rgba(0,0,0,.18);
+}
+
+/* Neon tube */
+html[data-card='neon'] .card {
+  border: 1.5px solid var(--t-accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--t-accent) 55%, transparent), inset 0 0 14px color-mix(in srgb, var(--t-accent) 22%, transparent);
+}
+
+/* Film: sprocket strip top & bottom */
+html[data-card='film'] .card { border: none; padding-top: 22px; padding-bottom: 22px; }
+html[data-card='film'] .card::before, html[data-card='film'] .card::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 12px; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, var(--t-bg) 0 2.6px, transparent 3px) 0 0 / 14px 12px, #0d0c0b;
+}
+html[data-card='film'] .card::before { top: 0; }
+html[data-card='film'] .card::after { bottom: 0; }
+
+/* Art Deco: gold double frame with cut corners */
+html[data-card='deco'] .card {
+  border: 1px solid var(--t-accent); border-radius: 0;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+  outline: 1px solid color-mix(in srgb, var(--t-accent) 45%, transparent); outline-offset: -6px;
+}
+html[data-card='deco'] .btn { border-radius: 0; text-transform: uppercase; letter-spacing: .12em; font-size: 13px; clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%); }
+
+/* Pixel: stepped border, hard shadow */
+html[data-card='pixel'] .card {
+  border: 3px solid var(--t-line); border-radius: 0;
+  box-shadow: 4px 4px 0 0 rgba(0,0,0,.4), inset -3px -3px 0 0 color-mix(in srgb, var(--t-card) 82%, black);
+}
+html[data-card='pixel'] .btn, html[data-card='pixel'] .chip, html[data-card='pixel'] .input { border-radius: 0; box-shadow: 3px 3px 0 0 rgba(0,0,0,.4); border: 2px solid var(--t-line); }
+html[data-card='pixel'] .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 0 rgba(0,0,0,.4); }
+
+/* Squarer controls for paper/ticket/film */
+html[data-card='torn'] .btn, html[data-card='paper'] .btn, html[data-card='ticket'] .btn, html[data-card='film'] .btn { border-radius: 6px; }
+html[data-card='neon'] .btn-pink { box-shadow: 0 0 16px color-mix(in srgb, var(--t-accent) 70%, transparent); }
+html[data-card='chrome'] .btn-pink, html[data-card='chrome'] .btn-orange { box-shadow: inset 0 -3px 0 rgba(0,0,0,.25), inset 0 2px 0 rgba(255,255,255,.35); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* Keyframes used by theme components */
+@keyframes tg-spin { to { transform: rotate(360deg); } }
+@keyframes tg-flicker { 0%, 100% { opacity: 1; } 45% { opacity: .8; } 50% { opacity: .95; } 70% { opacity: .78; } }
+@keyframes tg-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes tg-float { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-46px); opacity: 0; } }
+@keyframes tg-twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+/* Family-specific nav trims */
+.tg-nav[data-family='americana']::before { content: ''; position: absolute; left: 0; right: 0; top: -8px; height: 8px; background: conic-gradient(#111 25%, #eee 0 50%, #111 0 75%, #eee 0) 0 0 / 8px 8px; }
+.tg-nav[data-family='art-deco']::before { content: ''; position: absolute; left: 0; right: 0; top: 3px; height: 1px; background: var(--t-accent); opacity: .6; }
+html[data-card='pixel'] .tg-nav { border-top: 4px solid #000 !important; }
+html[data-card='pixel'] .tg-plus { border-radius: 0; box-shadow: 4px 4px 0 #000 !important; }
+html[data-card='deco'] .tg-plus { border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); width: 70px; height: 70px; }
+.tg-nav[data-family='scrapbook'] .tg-plus, .tg-nav[data-family='indie-film'] .tg-plus { border-radius: 14px; }

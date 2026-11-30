@@ -5,6 +5,8 @@ import { HeartIcon, FlameIcon, SparkIcon, TrophyIcon } from './Icons';
 import { describe } from '../screens/Home';
 import { buzz } from '../lib/haptics';
 import { TIERS } from '../config';
+import { useTheme } from '../themes/ThemeProvider';
+import { ParticleIcon } from '../themes/decor';
 
 /** Big pop-up when your partner logs or appreciates something. */
 export function HeartToast({ onSendBack }: { onSendBack: () => void }) {
@@ -23,7 +25,7 @@ export function HeartToast({ onSendBack }: { onSendBack: () => void }) {
       {t && (
         <motion.div key={t.id} className="fixed inset-x-0 top-0 z-50 mx-auto max-w-[480px] px-3 pt-[max(env(safe-area-inset-top),12px)]"
           initial={{ y: -220, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -220, opacity: 0 }} transition={{ type: 'spring', damping: 22, stiffness: 260 }}>
-          <div className="relative overflow-hidden rounded-[24px] border border-pink/50 bg-gradient-to-br from-[#3d1d4d] to-[#1f1840] p-4 shadow-2xl glow-pink">
+          <div className="relative overflow-hidden rounded-[24px] border border-pink/50 surface bg-sheet p-4 shadow-2xl glow-pink">
             <div className="flex items-center gap-3">
               <motion.div animate={{ scale: [1, 1.25, 1] }} transition={{ repeat: 2, duration: 0.5 }}>
                 <HeartIcon size={44} className={colorOf(t.heart.logged_by) === 'pink' ? 'text-pink' : 'text-orange'} />
@@ -77,32 +79,33 @@ function CelebrationBody({ c, onDone }: { c: Celebration; onDone: () => void }) 
     i, x: (Math.random() - 0.5) * 360, y: -(120 + Math.random() * 380), r: Math.random() * 360, d: Math.random() * 0.3, s: 14 + Math.random() * 22, pink: Math.random() > 0.4,
   })), []);
 
+  const { family, reducedMotion } = useTheme();
   const copy = c.type === 'tier'
-    ? { kicker: 'Tier up', title: TIERS[c.tier].name, sub: c.tier === 3 ? 'The top of the meter. Look at you two.' : 'The meter is climbing. Keep it going.' }
+    ? { kicker: family.celebrate.tier, title: TIERS[c.tier].name, sub: c.tier === 3 ? 'The top of the meter. Look at you two.' : 'The meter is climbing. Keep it going.' }
     : c.type === 'reward'
-      ? { kicker: 'Reward earned', title: c.title, sub: c.mine ? 'You hit your hearts for the week. Go claim it.' : `${c.name} hit their hearts for the week.` }
-      : { kicker: 'Challenge complete', title: c.title, sub: '+15 for each of you.' };
+      ? { kicker: family.celebrate.reward, title: c.title, sub: c.mine ? 'You hit your hearts for the week. Go claim it.' : `${c.name} hit their hearts for the week.` }
+      : { kicker: family.celebrate.challenge, title: c.title, sub: '+15 for each of you.' };
   const Icon = c.type === 'tier' ? (c.tier === 3 ? FlameIcon : HeartIcon) : c.type === 'reward' ? TrophyIcon : SparkIcon;
 
   return (
-    <motion.div className="fixed inset-0 z-[60] flex flex-col items-center justify-center overflow-hidden bg-[#150F2B]/95 px-8 text-center backdrop-blur-md"
+    <motion.div className="fixed inset-0 z-[60] flex flex-col items-center justify-center overflow-hidden bg-bg/95 px-8 text-center backdrop-blur-md"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onDone}>
-      <motion.div className="pointer-events-none absolute h-[520px] w-[520px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(255,92,147,0.45), rgba(255,176,79,0.15) 45%, transparent 70%)' }}
+      <motion.div className="pointer-events-none absolute h-[520px] w-[520px] rounded-full" style={{ background: 'radial-gradient(circle, color-mix(in srgb, var(--t-accent) 45%, transparent), color-mix(in srgb, var(--t-accent2) 15%, transparent) 45%, transparent 70%)' }}
         initial={{ scale: 0.2 }} animate={{ scale: [0.2, 1.2, 1] }} transition={{ duration: 0.9 }} />
-      {particles.map((p) => (
+      {!reducedMotion && particles.map((p) => (
         <motion.span key={p.i} className="pointer-events-none absolute" style={{ top: '52%', left: '50%' }}
           initial={{ x: 0, y: 0, opacity: 0, scale: 0.3, rotate: 0 }}
           animate={{ x: p.x, y: [0, p.y, p.y + 520], opacity: [0, 1, 1, 0], scale: 1, rotate: p.r }}
           transition={{ duration: 2.6, delay: 0.15 + p.d, ease: 'easeOut' }}>
-          <HeartIcon size={p.s} className={p.pink ? 'text-pink' : 'text-orange'} />
+          <span className={p.pink ? 'text-pink' : 'text-orange'}><ParticleIcon kind={family.particle} size={p.s} /></span>
         </motion.span>
       ))}
       <motion.div initial={{ scale: 0, rotate: -25 }} animate={{ scale: [0, 1.3, 1], rotate: 0 }} transition={{ duration: 0.7, delay: 0.1 }}>
-        <Icon size={120} className="text-pink drop-shadow-[0_0_40px_rgba(255,92,147,0.9)]" />
+        <Icon size={120} className="text-pink drop-shadow-[0_0_30px_var(--t-accent)]" />
       </motion.div>
       <motion.p className="label relative mt-6 !text-[13px] !text-orange" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.35 }}>{copy.kicker}</motion.p>
       <motion.h1 className="display relative mt-2 text-[64px] leading-[0.9]" initial={{ y: 30, opacity: 0, scale: 0.9 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ delay: 0.45, type: 'spring', damping: 12 }}>
-        <span className="bg-gradient-to-r from-pink via-[#ff8a7a] to-orange bg-clip-text text-transparent">{copy.title}</span>
+        <span className="bg-gradient-to-r from-pink to-orange bg-clip-text text-transparent">{copy.title}</span>
       </motion.h1>
       <motion.p className="relative mt-4 text-lg text-sub2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }}>{copy.sub}</motion.p>
       <motion.button className="btn btn-pink relative mt-10 px-10 text-lg" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }} onClick={onDone}>Let’s go</motion.button>

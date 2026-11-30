@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useDragControls } from 'framer-motion';
 import { useEffect, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { XIcon } from './Icons';
 
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title?: string; children: ReactNode }) {
@@ -10,13 +11,13 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
     document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = prev; };
   }, [open]);
-  return (
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div className="fixed inset-0 z-40 flex items-end justify-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
           <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" onClick={onClose} />
           <motion.div
-            className="relative max-h-[92dvh] w-full max-w-[480px] overflow-y-auto rounded-t-[28px] border-t border-line bg-[#1c1538] px-5 pb-[max(env(safe-area-inset-bottom),20px)] pt-3"
+            className="surface relative max-h-[92dvh] w-full max-w-[480px] overflow-y-auto rounded-t-[28px] border-t border-line bg-sheet px-5 pb-[max(env(safe-area-inset-bottom),20px)] pt-3"
             initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 32, stiffness: 380 }}
             drag="y" dragListener={false} dragControls={controls} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0, bottom: 0.6 }}
@@ -35,14 +36,16 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
 
 export function Bar({ value, color = 'pink', height = 10 }: { value: number; color?: 'pink' | 'orange'; height?: number }) {
-  const bg = color === 'pink' ? 'linear-gradient(90deg,#c93a7a,#ff5c93)' : 'linear-gradient(90deg,#ff8a4f,#ffb04f)';
+  const c = color === 'pink' ? 'var(--t-accent)' : 'var(--t-accent2)';
+  const bg = `linear-gradient(90deg, color-mix(in srgb, ${c} 72%, black), ${c})`;
   return (
-    <div className="w-full overflow-hidden rounded-full bg-[#140e2a]" style={{ height }}>
+    <div className="tg-bar w-full overflow-hidden rounded-full bg-track" style={{ height }}>
       <motion.div className="h-full rounded-full" style={{ background: bg }} initial={{ width: 0 }} animate={{ width: `${Math.max(0, Math.min(1, value)) * 100}%` }} transition={{ type: 'spring', damping: 26, stiffness: 120 }} />
     </div>
   );
@@ -63,7 +66,7 @@ export function Avatar({ name, color, size = 36 }: { name: string; color: 'pink'
 
 export function Segmented<T extends string>({ value, options, onChange }: { value: T; options: { key: T; label: string }[]; onChange: (v: T) => void }) {
   return (
-    <div className="flex rounded-full border border-line bg-[#1b1438] p-1">
+    <div className="surface flex rounded-full border border-line bg-field p-1">
       {options.map((o) => (
         <button key={o.key} onClick={() => onChange(o.key)} className="relative min-h-10 flex-1 rounded-full text-sm font-semibold">
           {value === o.key && <motion.span layoutId={`seg-${options.map((x) => x.key).join()}`} className="absolute inset-0 rounded-full bg-card2 ring-1 ring-line" transition={{ type: 'spring', damping: 30, stiffness: 400 }} />}
@@ -81,8 +84,8 @@ export function ErrorText({ children }: { children: ReactNode }) {
 
 export function ScreenHeader({ title, right }: { title: string; right?: ReactNode }) {
   return (
-    <div className="mb-4 flex items-end justify-between">
-      <h1 className="display text-[40px]">{title}</h1>
+    <div className="mb-4 flex items-end justify-between gap-3">
+      <h1 className="display min-w-0" style={{ fontSize: 'clamp(22px, 8vw, 40px)' }}>{title}</h1>
       {right}
     </div>
   );

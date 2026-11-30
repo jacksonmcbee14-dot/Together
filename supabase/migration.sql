@@ -282,3 +282,16 @@ alter table public.grocery_items replica identity full;
 alter table public.chore_checks  replica identity full;
 alter table public.chores        replica identity full;
 alter table public.favorite_meals replica identity full;
+
+-- ---------- Per-user preferences (themes) — added for the theme collection ----------
+-- Private to each user: your partner can't read it. Purely additive.
+create table if not exists public.user_prefs (
+  user_id          uuid primary key references auth.users(id) on delete cascade,
+  theme            text,
+  favorite_themes  text[] not null default '{}',
+  updated_at       timestamptz not null default now()
+);
+alter table public.user_prefs enable row level security;
+drop policy if exists user_prefs_own on public.user_prefs;
+create policy user_prefs_own on public.user_prefs for all to authenticated
+  using (user_id = auth.uid()) with check (user_id = auth.uid());
