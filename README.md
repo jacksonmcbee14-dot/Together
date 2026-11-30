@@ -44,6 +44,13 @@ cp .env.example .env.local   # fill in the two values
 npm run dev
 ```
 
+## What's in Together
+- **Today**: what needs you (date picks, chores due, tonight's study, notes), pin one item, “Done today” with undo.
+- **Plans**: *Pick our night* date rounds (two phones or pass-the-phone), *We've got 20 minutes*, surprise dates with hints, saved matches and ideas.
+- **Memories**: date nights (photo + both partners' notes), notes, photos.
+- **More**: Chores (library, owners, schedules), Come, Follow Me (see `docs/STUDY.md`), meter & hearts, groceries & meals, rewards, settings & themes.
+- Database: `supabase/migration.sql` (safe to re-run). Votes and surprise details are private per person via RLS.
+
 ## Mechanics cheat sheet
 - **Warmth 0–400**, four tiers of 100. Each heart adds its warmth. Each *finished* Denver day with zero hearts cools 10 (20 in Hot Together), never below 100. Computed from history on load, so no cron is needed.
 - **Both-effort**: over the last 7 days, if you've self-logged 4+ more hearts than your partner, your self-logged hearts add half warmth until they log one. Appreciations, Felt it and the challenge always count in full. XP is never halved.

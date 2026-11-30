@@ -55,6 +55,19 @@ function useStoreValue() {
   const [challenge, setChallenge] = useState<ChallengeProgress | null>(null);
   const [groceries, setGroceries] = useState<GroceryItem[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
+  // v3
+  const [customIdeas, setCustomIdeas] = useState<api.CustomIdea[]>([]);
+  const [rounds, setRounds] = useState<api.DateRound[]>([]);
+  const [savedIdeas, setSavedIdeas] = useState<api.SavedIdea[]>([]);
+  const [plans, setPlans] = useState<api.Plan[]>([]);
+  const [secrets, setSecrets] = useState<api.PlanSecret[]>([]);
+  const [memories, setMemories] = useState<api.Memory[]>([]);
+  const [memoryNotes, setMemoryNotes] = useState<api.MemoryNote[]>([]);
+  const [studyDays, setStudyDays] = useState<api.StudyDay[]>([]);
+  const [studyNotes, setStudyNotes] = useState<api.StudyNote[]>([]);
+  const [choreDone, setChoreDone] = useState<api.ChoreDone[]>([]);
+  const [choreMoves, setChoreMoves] = useState<api.ChoreMove[]>([]);
+  const [prefs, setPrefs] = useState<api.Prefs | null>(null);
 
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [celebrations, setCelebrations] = useState<Celebration[]>([]);
@@ -106,6 +119,16 @@ function useStoreValue() {
       favorite_meals: async () => setFavorites(await api.getFavorites(coupleId)),
       couples: async () => setCouple(await api.getCouple(coupleId)),
       profiles: async () => setMembers(await api.getMembers(coupleId)),
+      custom_ideas: async () => setCustomIdeas(await api.v3.customIdeas(coupleId)),
+      date_rounds: async () => setRounds(await api.v3.rounds(coupleId)),
+      saved_ideas: async () => setSavedIdeas(await api.v3.saved(coupleId)),
+      plans: async () => { const [p, sc] = await Promise.all([api.v3.plans(coupleId), api.v3.mySecrets()]); setPlans(p); setSecrets(sc); },
+      memories: async () => setMemories(await api.v3.memories(coupleId)),
+      memory_notes: async () => setMemoryNotes(await api.v3.memoryNotes(coupleId)),
+      study_days: async () => setStudyDays(await api.v3.studyDays(coupleId)),
+      study_notes: async () => setStudyNotes(await api.v3.studyNotes(coupleId)),
+      chore_done: async () => setChoreDone((await api.v3.choreDone(coupleId)).map((d) => ({ ...d, done_day: dayOf(d.created_at) }))),
+      chore_moves: async () => setChoreMoves(await api.v3.choreMoves(coupleId)),
     } satisfies Record<RealtimeTable, () => Promise<void>>;
   }, [coupleId]);
 
@@ -114,10 +137,16 @@ function useStoreValue() {
     loadProfile().finally(() => { if (!uid) setLoading(false); });
   }, [loadProfile, uid]);
 
+  const loadPrefs = useCallback(async () => { if (uid) setPrefs(await api.getPrefs(uid)); }, [uid]);
   const loadAll = useCallback(async () => {
     if (!loaders) return;
-    await Promise.all(Object.values(loaders).map((f) => f()));
-  }, [loaders]);
+    await Promise.all([...Object.values(loaders).map((f) => f()), loadPrefs()]);
+  }, [loaders, loadPrefs]);
+  const patchPrefs = async (p: Partial<api.Prefs>) => {
+    if (!uid) return;
+    setPrefs((x) => ({ ...(x ?? { user_id: uid, theme: null, favorite_themes: [] }), ...p }));
+    await api.patchPrefs(uid, p);
+  };
 
   // Initial load + unseen hearts
   const seenRef = useRef(false);
@@ -349,6 +378,9 @@ function useStoreValue() {
     // actions
     logHeart, feltIt, logTogether, checkChore, uncheckChore, bumpChallenge,
     setGroceries, setFavorites, setChores,
+    // v3
+    customIdeas, rounds, savedIdeas, plans, secrets, memories, memoryNotes, studyDays, studyNotes, choreDone, choreMoves, prefs,
+    setRounds, setPlans, setStudyDays, setChoreDone, setSavedIdeas, setMemories, setMemoryNotes, patchPrefs, loadPrefs,
     // overlays
     toasts, dismissToast, celebrations, dismissCelebration, setCelebrations,
     dayOf,

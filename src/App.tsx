@@ -8,6 +8,12 @@ import Pair from './screens/Pair';
 import StagePicker from './screens/StagePicker';
 import Home from './screens/Home';
 import Chores from './screens/Chores';
+import Today from './screens/Today';
+import Plans from './screens/Plans';
+import Memories from './screens/Memories';
+import Study from './screens/Study';
+import More from './screens/More';
+import QuickAdd from './components/QuickAdd';
 import Groceries from './screens/Groceries';
 import Weekly from './screens/Weekly';
 import Settings from './screens/Settings';
@@ -20,22 +26,26 @@ import { HeartIcon } from './components/Icons';
 /** The app scrolls inside #root (never the page), so iOS Safari's toolbars can't shift the fixed nav. */
 const scrollTop = () => document.getElementById('root')?.scrollTo({ top: 0 });
 
-type Route = Tab | 'settings' | 'themes';
-const ROUTES: Route[] = ['home', 'chores', 'groceries', 'weekly', 'settings', 'themes'];
-const readRoute = (): Route => {
-  const r = location.hash.replace(/^#\/?/, '').split('/')[0] as Route;
-  return ROUTES.includes(r) ? r : 'home';
+type Route = 'today' | 'plans' | 'memories' | 'more' | 'study' | 'chores' | 'hearts' | 'groceries' | 'weekly' | 'settings' | 'themes';
+const ROUTES: Route[] = ['today', 'plans', 'memories', 'more', 'study', 'chores', 'hearts', 'groceries', 'weekly', 'settings', 'themes'];
+/** #/plans/round/<id> → { route: 'plans', sub: ['round', '<id>'] } */
+const readRoute = (): { route: Route; sub: string[] } => {
+  const parts = location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean);
+  const r = (parts[0] === 'home' ? 'today' : parts[0]) as Route;
+  return ROUTES.includes(r) ? { route: r, sub: parts.slice(1) } : { route: 'today', sub: [] };
 };
+const tabFor = (r: Route): Tab => (r === 'today' || r === 'plans' || r === 'memories' ? r : 'more');
 
 export default function App() {
   const s = useStore();
-  const [route, setRoute] = useState<Route>(readRoute);
+  const [{ route, sub }, setLoc] = useState(readRoute);
+  const [addOpen, setAddOpen] = useState(false);
   const [logOpen, setLogOpen] = useState(false);
   const [preset, setPreset] = useState<LogPreset | undefined>();
   const [stageDone, setStageDone] = useState(true);
 
   useEffect(() => {
-    const on = () => setRoute(readRoute());
+    const on = () => setLoc(readRoute());
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
@@ -45,7 +55,7 @@ export default function App() {
   }, [s.coupleId]);
 
   const go = (r: Route) => {
-    if (r !== route) location.hash = `#/${r}`;
+    location.hash = `#/${r}`;
     scrollTop();
   };
   const openLog = (p?: LogPreset) => { setPreset(p); setLogOpen(true); };
@@ -65,17 +75,23 @@ export default function App() {
     <div className="mx-auto min-h-full max-w-[480px]">
       <main className="safe-top px-4 pb-32">
         <AnimatePresence mode="wait">
-          <motion.div key={route} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.16 }}>
-            {route === 'home' && <Home onSettings={() => go('settings')} onWeekly={() => go('weekly')} onNav={(r) => { location.hash = `#/${r}`; scrollTop(); }} onLog={() => openLog()} />}
-            {route === 'chores' && <Chores />}
+          <motion.div key={route + sub.join('/')} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.16 }}>
+            {route === 'today' && <Today />}
+            {route === 'plans' && <Plans sub={sub} />}
+            {route === 'memories' && <Memories sub={sub} />}
+            {route === 'more' && <More />}
+            {route === 'study' && <Study />}
+            {route === 'hearts' && <Home onSettings={() => go('settings')} onWeekly={() => go('weekly')} onNav={(r) => { location.hash = `#/${r}`; scrollTop(); }} onLog={() => openLog()} />}
+            {route === 'chores' && <Chores sub={sub} />}
             {route === 'groceries' && <Groceries onLog={openLog} />}
             {route === 'weekly' && <Weekly />}
-            {route === 'settings' && <Settings onBack={() => go('home')} onThemes={() => go('themes')} />}
-            {route === 'themes' && <ThemeGallery onBack={() => go('settings')} onPreview={() => go('home')} />}
+            {route === 'settings' && <Settings onBack={() => go('more')} onThemes={() => go('themes')} />}
+            {route === 'themes' && <ThemeGallery onBack={() => go('settings')} onPreview={() => go('today')} />}
           </motion.div>
         </AnimatePresence>
       </main>
-      <TabBar tab={route === 'settings' || route === 'themes' ? 'home' : route} route={route} onTab={go} onPlus={() => openLog()} onSettings={() => go('settings')} />
+      <TabBar tab={tabFor(route)} onTab={(t) => go(t)} onPlus={() => setAddOpen(true)} />
+      <QuickAdd open={addOpen} onClose={() => setAddOpen(false)} onLogHeart={() => openLog()} />
       <LogHeart open={logOpen} onClose={() => setLogOpen(false)} preset={preset} />
       <HeartToast onSendBack={() => openLog({ who: 'partner' })} />
       <CelebrationScreen />

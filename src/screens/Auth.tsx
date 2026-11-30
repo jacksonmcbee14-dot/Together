@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import Demo from './Demo';
 import { motion } from 'framer-motion';
 import * as api from '../lib/api';
 import { ErrorText, Segmented } from '../components/ui';
 import { HeartIcon } from '../components/Icons';
 
 export default function Auth() {
+  const [demo, setDemo] = useState(false);
   const [mode, setMode] = useState<'signup' | 'signin'>('signup');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -27,6 +29,7 @@ export default function Auth() {
     } finally { setBusy(false); }
   };
 
+  if (demo) return <Demo onExit={() => setDemo(false)} onSignup={() => { setDemo(false); setMode('signup'); }} />;
   return (
     <div className="safe-top mx-auto flex min-h-full max-w-[480px] flex-col px-5 pb-10">
       <div className="flex flex-1 flex-col justify-center py-10">
@@ -38,6 +41,7 @@ export default function Auth() {
         <p className="mt-3 text-sub2">Small things, done for each other, every day.</p>
       </div>
 
+      <button className="btn btn-ghost mb-3 min-h-12 w-full" onClick={() => setDemo(true)}>Try a date round first</button>
       <form onSubmit={submit} className="card space-y-3">
         <Segmented value={mode} onChange={(m) => { setMode(m); setErr(''); }} options={[{ key: 'signup', label: 'Sign up' }, { key: 'signin', label: 'Sign in' }]} />
         {mode === 'signup' && (

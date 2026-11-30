@@ -135,3 +135,8 @@ export const CHALLENGES: Challenge[] = [
   { title: 'Five gratitudes each', detail: 'Tell each other five things you are grateful for.', target: 1 },
   { title: 'Morning coffee together', detail: 'Sit down together before the day starts, three times.', target: 3 },
 ];
+
+// ---------- Study reminders (Web Push) ----------
+/** Public VAPID key (safe to ship). The private key lives only in the Supabase function's secrets. */
+export const VAPID_PUBLIC_KEY = 'BLjXPw98bjTdruZfunZ-JNZuC_ouxxgdlDSIyDU7q1xbqXcGDB4qqkt79TgogZFkZb8e1HfqVxITgWsZPCGW0fg';
+export const DEFAULT_STUDY_TIME = '21:00';

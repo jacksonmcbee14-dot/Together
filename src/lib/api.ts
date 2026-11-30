@@ -14,7 +14,10 @@ export type Heart = {
   ref_heart_id: string | null; created_at: string;
 };
 export type TogetherDay = { id: string; couple_id: string; day: string; note: string | null; created_by: string; created_at: string };
-export type Chore = { id: string; couple_id: string; name: string; assignee_id: string | null; points: number; times_per_week: number; created_at: string };
+export type Chore = {
+  id: string; couple_id: string; name: string; assignee_id: string | null; points: number; times_per_week: number; created_at: string;
+  freq: 'daily' | 'weekdays' | 'weekly' | 'once'; days: number[]; owner: 'person' | 'either' | 'alternate'; next_assignee_id: string | null; once_on: string | null; archived: boolean;
+};
 export type ChoreCheck = { id: string; couple_id: string; chore_id: string; week_start: string; done_by: string; heart_id: string | null; created_at: string };
 export type Reward = { couple_id: string; user_id: string; title: string; target: number; updated_at: string };
 export type ChallengeProgress = { couple_id: string; week_start: string; progress: number; completed_at: string | null };
@@ -174,7 +177,8 @@ export async function setFavorite(coupleId: string, mealId: string, on: boolean)
 
 // ---------- Realtime --------------------------------------------------
 
-const TABLES = ['hearts', 'together_days', 'chores', 'chore_checks', 'rewards', 'challenge_progress', 'grocery_items', 'favorite_meals', 'couples', 'profiles'] as const;
+const TABLES = ['hearts', 'together_days', 'chores', 'chore_checks', 'rewards', 'challenge_progress', 'grocery_items', 'favorite_meals', 'couples', 'profiles',
+  'custom_ideas', 'date_rounds', 'saved_ideas', 'plans', 'memories', 'memory_notes', 'study_days', 'study_notes', 'chore_done', 'chore_moves'] as const;
 export type RealtimeTable = (typeof TABLES)[number];
 
 export function subscribeCouple(
@@ -195,10 +199,90 @@ export function subscribeCouple(
 
 // ---------- Per-user preferences (private to each user) -------------------
 
-export type Prefs = { user_id: string; theme: string | null; favorite_themes: string[] };
+export type Prefs = { user_id: string; theme: string | null; favorite_themes: string[]; pinned?: string | null; notes_seen_at?: string | null; study_reminder?: boolean; study_time?: string; tz?: string; push_sub?: unknown };
 export async function getPrefs(uid: string): Promise<Prefs | null> {
   return must(await supabase.from('user_prefs').select('*').eq('user_id', uid).maybeSingle());
+}
+export async function patchPrefs(uid: string, p: Partial<Omit<Prefs, 'user_id'>>) {
+  must(await supabase.from('user_prefs').upsert({ user_id: uid, ...p, updated_at: new Date().toISOString() }));
 }
 export async function savePrefs(uid: string, p: { theme: string; favorite_themes: string[] }) {
   must(await supabase.from('user_prefs').upsert({ user_id: uid, ...p, updated_at: new Date().toISOString() }));
 }
+
+// =====================================================================
+// v3: date rounds, plans, memories, study, chores v2
+// =====================================================================
+export type CustomIdea = { id: string; couple_id: string; title: string; blurb: string; cost: 0 | 1 | 2; minutes: number; place: 'home' | 'out' | 'either'; energy: 'low' | 'med' | 'high'; quick: boolean; created_by: string | null; created_at: string };
+export type DateRound = { id: string; couple_id: string; started_by: string; mode: 'two' | 'pass'; constraints: { budget: 0 | 1 | 2; minutes: number; prefs: string[]; quick?: boolean }; ideas: string[]; deal_no: number; status: 'picking' | 'matched' | 'nomatch' | 'closed'; matches: string[]; reveal_id: string | null; created_at: string; finished_at: string | null; done_users: string[] };
+export type SavedIdea = { couple_id: string; idea_id: string; source: 'match' | 'saved'; created_at: string };
+export type Plan = { id: string; couple_id: string; idea_id: string | null; title: string | null; planner_id: string; at: string | null; surprise: boolean; hints: string[]; location: string | null; details: string | null; revealed_at: string | null; status: 'planned' | 'done' | 'skipped'; memory_id: string | null; created_at: string };
+export type PlanSecret = { plan_id: string; owner_id: string; title: string | null; location: string | null; details: string | null };
+export type Memory = { id: string; couple_id: string; kind: 'date' | 'note' | 'photo'; plan_id: string | null; title: string | null; happened_on: string; photo_path: string | null; created_by: string | null; created_at: string };
+export type MemoryNote = { memory_id: string; couple_id: string; user_id: string; body: string; updated_at: string };
+export type StudyDay = { couple_id: string; day: string; passage: number | null; done_by: string | null; done_at: string | null };
+export type StudyNote = { id: string; couple_id: string; day: string; user_id: string; body: string; created_at: string };
+export type ChoreDone = { id: string; couple_id: string; chore_id: string; occ: string; done_by: string; assigned_to: string | null; covered: boolean; heart_id: string | null; created_at: string; done_day?: string };
+export type ChoreMove = { chore_id: string; couple_id: string; occ: string; to_day: string };
+
+const since = (days: number) => new Date(Date.now() - days * 86400000).toISOString();
+
+export const v3 = {
+  customIdeas: async (c: string): Promise<CustomIdea[]> => must(await supabase.from('custom_ideas').select('*').eq('couple_id', c).order('created_at')),
+  addCustomIdea: async (i: Omit<CustomIdea, 'id' | 'created_at'>): Promise<CustomIdea> => must(await supabase.from('custom_ideas').insert(i).select().single()),
+  rounds: async (c: string): Promise<DateRound[]> => must(await supabase.from('date_rounds').select('*').eq('couple_id', c).gte('created_at', since(21)).order('created_at', { ascending: false })),
+  startRound: async (r: Pick<DateRound, 'couple_id' | 'started_by' | 'mode' | 'constraints' | 'ideas'>): Promise<DateRound> => must(await supabase.from('date_rounds').insert(r).select().single()),
+  submitPicks: async (round: string, picks: string[], asPartner = false): Promise<DateRound> => must(await supabase.rpc('submit_picks', { p_round: round, p_picks: picks, p_as_partner: asPartner })) as DateRound,
+  roundDone: async (round: string): Promise<string[]> => ((must(await supabase.rpc('round_done', { p_round: round })) as { user_id: string }[]) ?? []).map((r) => r.user_id),
+  myVotes: async (round: string): Promise<{ deal_no: number; picks: string[] }[]> => must(await supabase.from('date_votes').select('deal_no,picks').eq('round_id', round)),
+  allVotesRaw: async (round: string) => must(await supabase.from('date_votes').select('*').eq('round_id', round)),
+  redeal: async (round: string, ideas: string[]): Promise<DateRound> => must(await supabase.rpc('redeal_round', { p_round: round, p_ideas: ideas })) as DateRound,
+  closeRound: async (round: string) => must(await supabase.rpc('close_round', { p_round: round })),
+  deleteRound: async (round: string) => must(await supabase.from('date_rounds').delete().eq('id', round)),
+  saved: async (c: string): Promise<SavedIdea[]> => must(await supabase.from('saved_ideas').select('*').eq('couple_id', c).order('created_at', { ascending: false })),
+  saveIdeas: async (c: string, ids: string[], source: 'match' | 'saved') => { if (ids.length) must(await supabase.from('saved_ideas').upsert(ids.map((idea_id) => ({ couple_id: c, idea_id, source })))); },
+  unsaveIdea: async (c: string, id: string) => must(await supabase.from('saved_ideas').delete().eq('couple_id', c).eq('idea_id', id)),
+
+  plans: async (c: string): Promise<Plan[]> => must(await supabase.from('plans').select('*').eq('couple_id', c).gte('created_at', since(120)).order('at', { ascending: true, nullsFirst: false })),
+  mySecrets: async (): Promise<PlanSecret[]> => must(await supabase.from('plan_secrets').select('*')),
+  addPlan: async (p: Partial<Plan> & { couple_id: string; planner_id: string }, secret?: Omit<PlanSecret, 'plan_id' | 'owner_id'>): Promise<Plan> => {
+    const plan = must(await supabase.from('plans').insert(p).select().single()) as Plan;
+    if (secret) must(await supabase.from('plan_secrets').insert({ plan_id: plan.id, owner_id: p.planner_id, ...secret }));
+    return plan;
+  },
+  updatePlan: async (id: string, p: Partial<Plan>) => must(await supabase.from('plans').update(p).eq('id', id)),
+  updateSecret: async (id: string, s: Partial<PlanSecret>) => must(await supabase.from('plan_secrets').update(s).eq('plan_id', id)),
+  revealPlan: async (id: string): Promise<Plan> => must(await supabase.rpc('reveal_plan', { p_plan: id })) as Plan,
+  deletePlan: async (id: string) => must(await supabase.from('plans').delete().eq('id', id)),
+
+  memories: async (c: string): Promise<Memory[]> => must(await supabase.from('memories').select('*').eq('couple_id', c).order('happened_on', { ascending: false }).order('created_at', { ascending: false }).limit(300)),
+  memoryNotes: async (c: string): Promise<MemoryNote[]> => must(await supabase.from('memory_notes').select('*').eq('couple_id', c).limit(1000)),
+  addMemory: async (m: Partial<Memory> & { couple_id: string; kind: Memory['kind'] }): Promise<Memory> => must(await supabase.from('memories').insert(m).select().single()),
+  deleteMemory: async (id: string) => must(await supabase.from('memories').delete().eq('id', id)),
+  setMemoryNote: async (n: Omit<MemoryNote, 'updated_at'>) => must(await supabase.from('memory_notes').upsert({ ...n, updated_at: new Date().toISOString() })),
+  uploadPhoto: async (couple: string, file: Blob, ext: string): Promise<string> => {
+    const path = `${couple}/${crypto.randomUUID()}.${ext}`;
+    const { error } = await supabase.storage.from('memories').upload(path, file, { contentType: file.type || 'image/jpeg', upsert: false });
+    if (error) throw new Error(error.message);
+    return path;
+  },
+  photoUrls: async (paths: string[]): Promise<Record<string, string>> => {
+    if (!paths.length) return {};
+    const { data, error } = await supabase.storage.from('memories').createSignedUrls(paths, 60 * 60 * 6);
+    if (error) throw new Error(error.message);
+    return Object.fromEntries((data ?? []).filter((d) => d.signedUrl).map((d) => [d.path ?? '', d.signedUrl as string]));
+  },
+
+  studyDays: async (c: string): Promise<StudyDay[]> => must(await supabase.from('study_days').select('*').eq('couple_id', c).order('day', { ascending: false }).limit(120)),
+  setStudy: async (row: Partial<StudyDay> & { couple_id: string; day: string }) => must(await supabase.from('study_days').upsert(row)),
+  studyNotes: async (c: string): Promise<StudyNote[]> => must(await supabase.from('study_notes').select('*').eq('couple_id', c).order('created_at', { ascending: false }).limit(200)),
+  addStudyNote: async (n: Omit<StudyNote, 'id' | 'created_at'>) => must(await supabase.from('study_notes').insert(n)),
+
+  choreDone: async (c: string): Promise<ChoreDone[]> => must(await supabase.from('chore_done').select('*').eq('couple_id', c).gte('created_at', since(40)).order('created_at', { ascending: false })),
+  choreMoves: async (c: string): Promise<ChoreMove[]> => must(await supabase.from('chore_moves').select('*').eq('couple_id', c)),
+  completeChore: async (chore: string, occ: string, assigned: string | null): Promise<ChoreDone> => must(await supabase.rpc('complete_chore', { p_chore: chore, p_occ: occ, p_assigned: assigned })) as ChoreDone,
+  attachHeart: async (doneId: string, heart: string) => must(await supabase.rpc('attach_chore_heart', { p_done: doneId, p_heart: heart })),
+  undoChore: async (doneId: string) => must(await supabase.from('chore_done').delete().eq('id', doneId)),
+  moveChore: async (m: ChoreMove) => must(await supabase.from('chore_moves').upsert(m)),
+  addChores: async (rows: Partial<Chore>[]) => must(await supabase.from('chores').insert(rows).select()),
+};

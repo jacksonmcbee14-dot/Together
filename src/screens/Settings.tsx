@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useStore } from '../state/store';
+import Reminders from '../components/Reminders';
 import { useTheme } from '../themes/ThemeProvider';
 import { allEditions } from '../themes/registry';
 import * as api from '../lib/api';
@@ -46,6 +47,8 @@ export default function Settings({ onBack, onThemes }: { onBack: () => void; onT
       {savedId !== 'classic' && (
         <button className="btn btn-ghost w-full" onClick={() => setTheme('classic')}>Restore Together Classic</button>
       )}
+
+      <Reminders />
 
       <section>
         <p className="label mb-2 px-1">Where are you two?</p>
