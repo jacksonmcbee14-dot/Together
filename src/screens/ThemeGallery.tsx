@@ -175,14 +175,14 @@ export function PreviewBar() {
   return (
     <AnimatePresence>
       {previewId && (
-        <motion.div initial={{ y: -80 }} animate={{ y: 0 }} exit={{ y: -80 }} className="fixed inset-x-0 top-0 z-[55] mx-auto max-w-[480px] px-3 pt-[max(env(safe-area-inset-top),10px)]">
-          <div className="flex items-center gap-2 rounded-2xl bg-black/80 p-2 pl-4 text-white shadow-2xl backdrop-blur">
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} className="theme-preview-bar">
+          <div className="surface flex items-center gap-2 p-2 pl-4">
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] uppercase tracking-[0.18em] text-white/60">Previewing · explore any tab</p>
+              <p className="text-[10px] uppercase tracking-[0.18em] text-sub">Previewing · explore any tab</p>
               <p className="truncate text-sm font-bold">{edition.name}</p>
             </div>
-            <button className="min-h-11 rounded-full px-3 text-sm font-semibold text-white/80" onClick={() => { endPreview(); location.hash = '#/themes'; }}>Back</button>
-            <button className="min-h-11 rounded-full bg-white px-4 text-sm font-bold text-black" onClick={() => { setTheme(edition.id); buzz([15, 30, 15]); }}>Apply</button>
+            <button className="min-h-11 btn btn-ghost px-3 text-sm" onClick={() => { endPreview(); location.hash = '#/themes'; }}>Back</button>
+            <button className="min-h-11 btn btn-pink px-4 text-sm" onClick={() => { setTheme(edition.id); buzz([15, 30, 15]); }}>Apply</button>
           </div>
         </motion.div>
       )}

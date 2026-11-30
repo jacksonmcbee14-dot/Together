@@ -45,7 +45,7 @@ function HeartSketch({ warmth, name }: MeterProps) {
         <g clipPath={`url(#c${id})`}>
           <motion.rect x="0" width="100" fill={`url(#h${id})`} initial={{ y: 96, height: 0 }} animate={{ y: 96 - 96 * f, height: 96 * f }} transition={spring} />
         </g>
-        <path d={heart} fill="none" stroke="var(--t-accent)" strokeWidth="2.6" strokeLinejoin="round" />
+        <path d={heart} fill={`url(#h${id})`} fillOpacity=".16" stroke="var(--t-accent)" strokeWidth="2.6" strokeLinejoin="round" />
         <path d={heart} fill="none" stroke="var(--t-accent)" strokeWidth="1.2" transform="translate(2 -1.5) rotate(1.5 50 50)" opacity=".7" />
         <path d="M2 70 L 26 58 M 74 30 L 98 20 M92 16 L 98 20 L 93 26" stroke="var(--t-accent)" strokeWidth="2" fill="none" strokeLinecap="round" />
       </svg>
@@ -122,8 +122,8 @@ function Vinyl({ warmth, name, variant, reduced }: MeterProps & { variant: 'turn
         </svg>
       )}
       <svg viewBox="0 0 190 190" className="absolute inset-0" style={{ animation: reduced ? undefined : 'tg-spin 6s linear infinite' }}>
-        <circle cx="95" cy="95" r="80" fill="#121010" />
-        {Array.from({ length: 16 }, (_, i) => <circle key={i} cx="95" cy="95" r={36 + i * 2.7} fill="none" stroke="#2a2626" strokeWidth=".7" />)}
+        <defs><radialGradient id="vinyl-face"><stop offset="0" stopColor="#17120e"/><stop offset=".65" stopColor="#1b1715"/><stop offset=".86" stopColor="#302721"/><stop offset="1" stopColor="#0c0908"/></radialGradient></defs><circle cx="95" cy="95" r="80" fill="url(#vinyl-face)" stroke="#483d30" strokeWidth="1.7" />
+        {Array.from({ length: 28 }, (_, i) => <circle key={i} cx="95" cy="95" r={36 + i * 1.55} fill="none" stroke={i % 3 === 0 ? "#604c393e" : "#0b090799"} strokeWidth=".65" />)}
         <path d="M40 60 A 64 64 0 0 1 95 31" stroke="#ffffff22" strokeWidth="6" fill="none" />
         <circle cx="95" cy="95" r="36" fill="#f3e1b6" />
         <path d="M59 99 A 36 36 0 0 0 131 99 Z" fill="var(--t-accent2)" opacity=".85" />
@@ -144,7 +144,7 @@ function Vinyl({ warmth, name, variant, reduced }: MeterProps & { variant: 'turn
   // Tonearm swings in as warmth grows (rest → end of record)
   const arm = 4 + f * 26;
   return (
-    <div className="relative mx-auto rounded-[14px] p-3" style={{ width: 268, background: 'linear-gradient(160deg,#7a4a26,#4a2a14)', boxShadow: 'inset 0 2px 0 rgba(255,255,255,.12), 0 10px 22px -10px rgba(0,0,0,.7)' }}>
+    <div className="relative mx-auto rounded-[14px] p-3" style={{ width: 268, background: 'var(--t-print-grain), repeating-linear-gradient(3deg,#6f3d20 0 2px,#9b5d34 3px 5px,#5c3018 6px 10px), linear-gradient(160deg,#7a4a26,#4a2a14)', boxShadow: 'inset 0 0 0 2px #b57e49, inset 0 0 0 5px #44210d, inset 0 0 16px #0009, 0 10px 22px -10px rgba(0,0,0,.7)' }}>
       <svg viewBox="0 0 244 214" className="absolute inset-3" style={{ width: 244, height: 214 }}>
         <circle cx="98" cy="107" r="100" fill="#1d1410" />
         <circle cx="98" cy="107" r={R + 33} fill="none" stroke="var(--t-track)" strokeWidth="5" />
@@ -267,13 +267,13 @@ function Gauge({ warmth, name, variant }: MeterProps & { variant: 'bands' | 'neo
               filter={variant === 'neon' ? `url(#gl${id})` : undefined} />
           </>
         )}
-        {Array.from({ length: 9 }, (_, i) => {
-          const t = i / 8; const a = pol(t, R - 20), b = pol(t, R - 30), lab = pol(t, R - 44);
+        {Array.from({ length: 41 }, (_, i) => {
+          const t = i / 40; const a = pol(t, R - 20), b = pol(t, R - (i % 5 === 0 ? 32 : 25)), lab = pol(t, R - 44);
           return (
             <g key={i}>
-              <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={ink} strokeWidth={i % 2 ? 1.5 : 3} opacity={variant === 'neon' ? .9 : .85} filter={variant === 'neon' ? `url(#gl${id})` : undefined} />
-              {i % 2 === 0 && variant !== 'arch' && variant !== 'lemon' && (needle || (i !== 0 && i !== 8)) && (
-                <text x={lab.x} y={lab.y + 4} fontSize="13" textAnchor="middle" fill={ink} style={{ fontFamily: 'var(--t-font-display)' }}>{i * 50}</text>
+              <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={ink} strokeWidth={i % 5 ? .85 : 2.5} opacity={variant === 'neon' ? .9 : .85} filter={variant === 'neon' ? `url(#gl${id})` : undefined} />
+              {i % 10 === 0 && variant !== 'arch' && variant !== 'lemon' && (needle || (i !== 0 && i !== 8)) && (
+                <text x={lab.x} y={lab.y + 4} fontSize="13" textAnchor="middle" fill={ink} style={{ fontFamily: 'var(--t-font-display)' }}>{i * 10}</text>
               )}
             </g>
           );
@@ -281,7 +281,7 @@ function Gauge({ warmth, name, variant }: MeterProps & { variant: 'bands' | 'neo
         {variant === 'lemon' && [0, .2, .4, .6, .8, 1].map((t) => { const p = pol(t, R + 8); return (
           <g key={t}><ellipse cx={p.x} cy={p.y} rx="9" ry="7" fill="#f2cf3a" stroke="#c99a1a" strokeWidth="1.2" /><path d={`M${p.x + 6} ${p.y - 4} q 9 -8 16 -2 q -8 6 -16 2z`} fill="#4a8a3a" /></g>
         ); })}
-        {variant === 'speedo' && <rect x={cx - 22} y={cy - 40} width="44" height="22" fill={`url(#ck${id})`} transform={`rotate(-8 ${cx} ${cy - 30})`} opacity=".9" />}
+        {variant === 'speedo' && <rect x={cx - 22} y={cy - 74} width="44" height="22" fill={`url(#ck${id})`} transform={`rotate(-8 ${cx} ${cy - 63})`} opacity=".9" />}
         {needle && (
           <g transform={`rotate(${180 * f} ${cx} ${cy})`} style={{ transition: 'transform 1.2s cubic-bezier(.2,.9,.3,1.2)' }}>
             <path d={`M${cx} ${cy - 7} L ${cx - R + 14} ${cy} L ${cx} ${cy + 7} Z`} fill={variant === 'dial' || variant === 'bands' ? 'var(--t-accent)' : '#e8322a'} stroke="#00000055" strokeWidth="1" />

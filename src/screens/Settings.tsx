@@ -6,6 +6,7 @@ import { allEditions, asset } from '../themes/registry';
 import * as api from '../lib/api';
 import { ChevronIcon } from '../components/Icons';
 import { ErrorText } from '../components/ui';
+import { ThemeScene } from '../themes/ThemeScene';
 import { StageCards } from './StagePicker';
 import type { Stage } from '../config';
 
@@ -28,10 +29,7 @@ export default function Settings({ onBack, onThemes }: { onBack: () => void; onT
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center gap-2">
-        <button onClick={onBack} className="-ml-2 flex h-11 w-11 items-center justify-center rounded-full text-sub" aria-label="Back"><ChevronIcon /></button>
-        <h1 className="display text-[40px]">Settings</h1>
-      </div>
+      <ThemeScene title="Settings" right={<button onClick={onBack} className="btn btn-ghost !px-3" aria-label="Back"><ChevronIcon /></button>} />
 
       <button onClick={onThemes} className="relative block w-full overflow-hidden rounded-[22px] text-left shadow-[0_12px_30px_-14px_rgba(0,0,0,.7)] active:scale-[0.99]"
         style={{ background: edition.hero ? `linear-gradient(90deg,#000b,#0003), url(${asset(edition.hero.src)}) center/cover` : 'var(--t-card)' }}>

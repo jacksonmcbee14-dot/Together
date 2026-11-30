@@ -184,7 +184,7 @@ export function ScrapbookHome({ onNav, onOpenHeart }: LayoutProps) {
       {/* Hero: art + logo label + polaroid + doodles */}
       <div className="relative -mx-4 -mt-3">
         <div className="relative overflow-hidden" style={{ clipPath: 'polygon(0 0,100% 0,100% 96%,92% 98.5%,80% 96%,66% 99%,50% 96%,34% 99%,20% 96.5%,8% 99%,0 96.5%)' }}>
-          <img src={img('themes/scrapbook/hero-full.webp')} alt="" className="block w-full" />
+          <img src={img('themes/scrapbook/hero-full.jpg')} alt="" className="block w-full" />
         </div>
         <div className="absolute right-3 top-[max(env(safe-area-inset-top),10px)]"><Gear onNav={onNav} /></div>
       </div>
@@ -349,7 +349,7 @@ export function RivieraHome({ onNav, onOpenHeart }: LayoutProps) {
   return (
     <div className="space-y-5">
       <div className="relative -mx-4 -mt-3">
-        <img src={img('themes/italian-riviera/poster.webp')} alt="" className="block w-full" />
+        <img src={img('themes/italian-riviera/poster.jpg')} alt="" className="block w-full" />
         <div className="absolute right-3 top-[max(env(safe-area-inset-top),10px)]"><Gear onNav={onNav} /></div>
         <div className="surface absolute inset-x-6 bottom-4 border-2 border-[#b8322a]/60 bg-[#f7edd3] px-4 py-3 text-center" style={{ boxShadow: '0 10px 24px -10px rgba(0,0,0,.7)', outline: '1px dashed #b8322a88', outlineOffset: -7 }}>
           <p className="text-[28px] italic text-pink" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 800 }}>{vocab.meter}</p>

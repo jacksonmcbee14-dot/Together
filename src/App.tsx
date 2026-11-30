@@ -26,6 +26,7 @@ import LogHeart, { type LogPreset } from './screens/LogHeart';
 import TabBar, { type Tab } from './components/TabBar';
 import { CelebrationScreen, HeartToast } from './components/Overlays';
 import { HeartIcon } from './components/Icons';
+import { useTheme } from './themes/ThemeProvider';
 
 /** The app scrolls inside #root (never the page), so iOS Safari's toolbars can't shift the fixed nav. */
 const scrollTop = () => document.getElementById('root')?.scrollTo({ top: 0 });
@@ -42,6 +43,7 @@ const tabFor = (r: Route): Tab => (r === 'today' || r === 'plans' ? r : r === 'h
 
 export default function App() {
   const s = useStore();
+  const { previewId } = useTheme();
   const [{ route, sub }, setLoc] = useState(readRoute);
   const [addOpen, setAddOpen] = useState(false);
   const [logOpen, setLogOpen] = useState(false);
@@ -62,8 +64,8 @@ export default function App() {
   }, []);
   useLayoutEffect(() => {
     currentPath.current = route + '/' + sub.join('/');
-    document.getElementById('root')?.scrollTo({top:scrollPositions.current[currentPath.current] ?? 0});
-  }, [route, sub]);
+    document.getElementById('root')?.scrollTo({top:previewId && route === "hearts" ? 0 : scrollPositions.current[currentPath.current] ?? 0});
+  }, [route, sub, previewId]);
   useEffect(() => {
     if (!s.coupleId) return;
     try { setStageDone(!!localStorage.getItem(`tg-stage-done-${s.coupleId}`)); } catch { setStageDone(true); }
@@ -90,7 +92,7 @@ export default function App() {
 
   return (
     <div className="mx-auto min-h-full max-w-[480px]">
-      <main data-route={route} className={`safe-top px-4 pb-32 ${route === "hearts" ? "theme-home" : "theme-pages"}`}>
+      <main data-route={route} className={`safe-top px-4 ${previewId ? "pb-48" : "pb-32"} ${route === "hearts" ? "theme-home" : "theme-pages"}`}>
         {offline && <p className="card mb-3 text-sm" role="status">You’re offline. Existing information may be out of date; reconnect before saving changes.</p>}
         <Suspense fallback={<div className="card py-8 text-center text-sub" role="status">Opening…</div>}>
         <AnimatePresence initial={false}>

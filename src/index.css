@@ -362,3 +362,56 @@ html[data-family="national-park"] .edition-menu .card { border:2px solid var(--t
 html[data-family="indie-film"] .edition-menu .card { border-radius:0; padding-top:14px!important; padding-bottom:14px!important; }
 html[data-family="record-store"] .edition-menu .card { border-left:6px solid var(--t-accent); border-radius:3px; }
 html[data-family="art-deco"] .edition-menu .card { border:3px double var(--t-accent); }
+
+/* Printed materials, cut paper and metal fittings are used on live controls. */
+html[data-family="scrapbook"] {
+  --control-edge: polygon(0% 4px,2.5% 1px,5% 3px,7.5% 0px,10% 5px,12.5% 2px,15% 6px,17.5% 1px,20% 4px,22.5% 2px,25% 0px,27.5% 5px,30% 3px,32.5% 4px,35% 1px,37.5% 3px,40% 0px,42.5% 5px,45% 2px,47.5% 6px,50% 1px,52.5% 4px,55% 2px,57.5% 0px,60% 5px,62.5% 3px,65% 4px,67.5% 1px,70% 3px,72.5% 0px,75% 5px,77.5% 2px,80% 6px,82.5% 1px,85% 4px,87.5% 2px,90% 0px,92.5% 5px,95% 3px,97.5% 4px,100% 1px,100% 34%,calc(100% - 3px) 48%,100% 68%,100% calc(100% - 3px),97.5% calc(100% - 0px),95% calc(100% - 5px),92.5% calc(100% - 2px),90% calc(100% - 6px),87.5% calc(100% - 1px),85% calc(100% - 4px),82.5% calc(100% - 0px),80% calc(100% - 3px),77.5% calc(100% - 2px),75% calc(100% - 5px),72.5% calc(100% - 3px),70% calc(100% - 0px),67.5% calc(100% - 5px),65% calc(100% - 2px),62.5% calc(100% - 6px),60% calc(100% - 1px),57.5% calc(100% - 4px),55% calc(100% - 0px),52.5% calc(100% - 3px),50% calc(100% - 2px),47.5% calc(100% - 5px),45% calc(100% - 3px),42.5% calc(100% - 0px),40% calc(100% - 5px),37.5% calc(100% - 2px),35% calc(100% - 6px),32.5% calc(100% - 1px),30% calc(100% - 4px),27.5% calc(100% - 0px),25% calc(100% - 3px),22.5% calc(100% - 2px),20% calc(100% - 5px),17.5% calc(100% - 3px),15% calc(100% - 0px),12.5% calc(100% - 5px),10% calc(100% - 2px),7.5% calc(100% - 6px),5% calc(100% - 1px),2.5% calc(100% - 4px),0% calc(100% - 0px),0 67%,3px 50%,0 30%);
+}
+html[data-family]:not([data-family="classic"]):not([data-family="pixel-adventure"]) :is(.card,.theme-sheet,.btn,.chip,.input,.edition-meter,.theme-nav,.theme-scene-sign) {
+  background-image:var(--t-print-grain),var(--control-finish,linear-gradient(110deg,transparent,#00000008));
+}
+html[data-family="scrapbook"] :is(.card,.theme-sheet,.btn-ghost,.input,.edition-meter) {
+  background-image:var(--t-paper-grain),radial-gradient(ellipse at 44% 38%,transparent 30%,#86562826 100%),repeating-linear-gradient(0deg,transparent 0 30px,#99663916 30px 31px);
+  border-radius:0;
+}
+html[data-family="scrapbook"] .card { padding-top:22px; }
+html[data-family="scrapbook"] .theme-nav {background-image:var(--t-paper-grain),linear-gradient(110deg,#bc8a5122,transparent,#7d4c2b22);}
+html[data-family="national-park"] :is(.card,.theme-sheet,.edition-meter) {
+  background-image:var(--t-paper-grain),radial-gradient(ellipse at 45% 40%,transparent 20%,#875f283c);
+  border-radius:7px;
+}
+html[data-family="national-park"] .theme-scene-sign {
+  background-image:var(--t-print-grain),repeating-linear-gradient(2deg,#53331d 0 2px,#86552e 3px 12px,#6d4224 13px 16px);
+  color:#ffe4b1;
+}
+html[data-family="italian-riviera"] :is(.card,.theme-sheet,.edition-meter) {
+  background-image:var(--t-paper-grain),radial-gradient(ellipse at 55% 45%,transparent 20%,#c18c3824);
+}
+html[data-family="record-store"] :is(.card,.theme-sheet,.edition-meter) {
+  background-image:var(--t-print-grain),linear-gradient(125deg,transparent 45%,#ad652327 45% 52%,#ca84242b 52% 58%,transparent 58%);
+}
+html[data-family="space-age"] :is(.card,.theme-sheet,.edition-meter) {
+  border:3px double var(--t-accent2);
+  box-shadow:inset 0 0 0 2px #63381877,0 0 0 1px #331c10,0 4px 12px #0005;
+}
+html[data-family="americana"] :is(.card,.theme-sheet,.edition-meter) {
+  background-image:var(--t-paper-grain),radial-gradient(ellipse at center,transparent 40%,#8e432f27);
+  border:3px double var(--t-accent);
+}
+html[data-family="indie-film"] :is(.theme-sheet,.edition-meter) {
+  border:7px solid var(--t-bg); border-radius:0;
+  box-shadow:inset 0 0 0 1px var(--t-line);
+}
+html[data-family="art-deco"] :is(.card,.theme-sheet,.edition-meter,.btn-ghost) {
+  border:3px double var(--t-accent);
+  border-radius:0;
+  background-image:linear-gradient(45deg,var(--t-line) 0 2px,transparent 2px 9px,var(--t-line) 9px 10px,transparent 10px),linear-gradient(-45deg,var(--t-line) 0 2px,transparent 2px 9px,var(--t-line) 9px 10px,transparent 10px);
+}
+html[data-family="pixel-adventure"] :is(.card,.theme-sheet,.edition-meter,.btn,.input,.chip) {
+  border:3px solid var(--t-line); border-radius:0; box-shadow:3px 3px 0 #0007;
+}
+.theme-preview-bar {
+  position:fixed; bottom:calc(68px + env(safe-area-inset-bottom,0px)); inset-inline:0;
+  z-index:55; max-width:480px; margin-inline:auto; padding:0 8px;
+}
+.theme-preview-bar .surface {background:var(--t-card); border:2px solid var(--t-line); color:var(--t-ink); border-radius:var(--t-radius); box-shadow:0 4px 18px #0008;}
