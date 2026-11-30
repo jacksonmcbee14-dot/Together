@@ -140,6 +140,7 @@ function EditionCard({ e, onPreview }: { e: Edition; onPreview: () => void }) {
       style={{ background: p.card, color: p.ink, border: `1px solid ${p.line}` }}>
       <div className="relative aspect-[4/3.2] overflow-hidden" style={{ background: p.bg }}>
         <Thumb e={e} className="h-full w-full" />
+        <span className="absolute bottom-2 left-2 rounded bg-black/75 px-2 py-1 text-[10px] text-white">Original design reference</span>
         {active && (
           <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold" style={{ background: p.accent, color: p.onAccent }}>
             <CheckIcon size={12} /> Active
@@ -157,7 +158,7 @@ function EditionCard({ e, onPreview }: { e: Edition; onPreview: () => void }) {
         <div className="mt-3"><Swatches colors={e.swatches} /></div>
         <div className="mt-4 flex gap-2">
           <button className="flex min-h-11 flex-1 items-center justify-center rounded-full text-sm font-semibold" style={{ border: `1.5px solid ${p.line}`, color: p.ink }}
-            onClick={() => { startPreview(e.id); onPreview(); }}>Preview</button>
+            onClick={() => { startPreview(e.id); onPreview(); }}>Live preview</button>
           <button className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full text-sm font-bold disabled:opacity-60"
             style={{ background: p.accent, color: p.onAccent }} disabled={active}
             onClick={() => { buzz([15, 30, 15]); setTheme(e.id); }}>

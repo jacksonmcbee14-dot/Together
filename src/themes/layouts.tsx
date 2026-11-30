@@ -146,9 +146,9 @@ function QuickTiles({ onNav, style }: { onNav: Nav; style: 'paper' | 'glow' | 'm
   void vocab;
   if (style === 'menu') {
     return (
-      <div className="card !p-1.5">
+      <div className="edition-menu space-y-2">
         {tiles.map((t) => (
-          <button key={t.go} onClick={() => onNav(t.go)} className="flex min-h-12 w-full items-center gap-3 border-b border-line px-2.5 last:border-0">
+          <button key={t.go} onClick={() => onNav(t.go)} className="card btn-ghost flex min-h-12 w-full items-center gap-3 !px-3 !py-2">
             <t.Icon size={20} className="text-pink" /><span className="flex-1 text-left font-semibold">{t.label}</span><ArrowIcon className="text-sub" />
           </button>
         ))}
@@ -504,9 +504,9 @@ export function BoardAHome({ onNav, onLog, onOpenHeart }: LayoutProps) {
         <span className="surface inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1.5 text-sm font-bold"><FlameIcon size={16} className="text-orange" />{s.streak.streak} day streak</span>
         <span className="surface inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1.5 text-sm font-bold"><StarIcon size={16} filled className="text-orange" />{s.level.xp.toLocaleString()} XP</span>
       </div>
-      <div className="relative overflow-hidden rounded-[22px]" style={{ boxShadow: '0 14px 30px -14px rgba(0,0,0,.8)', background: 'var(--t-card)' }}>
-        {h && <img src={img(h.src)} alt="" className={`block aspect-[4/3.1] w-full object-cover ${h.pixelated ? 'pixelated' : ''}`} style={{ objectPosition: h.focus ?? '50% 35%' }} />}
-        <div className={`surface ${h ? 'absolute inset-x-3 bottom-3' : ''} rounded-2xl p-3`} style={{ background: h ? 'color-mix(in srgb, var(--t-card) 88%, transparent)' : 'var(--t-card)', backdropFilter: 'blur(4px)' }}>
+      <div className="edition-art-panel" data-frame={h?.frame ?? "deco"}>
+        {h && <img src={img(h.src)} alt="" className={`edition-art block aspect-[4/3.1] w-full object-cover ${h.pixelated ? 'pixelated' : ''}`} style={{ objectPosition: h.focus ?? '50% 35%' }} />}
+        <div className="edition-meter surface p-3">
           <MeterVisual spec={edition.meter} warmth={s.warmth} idx={s.meter.idx} name={s.meter.name} />
         </div>
       </div>
@@ -534,7 +534,7 @@ function Medallion() {
   const f = Math.min(1, s.warmth / METER_MAX);
   const R = 120, C = 2 * Math.PI * R;
   if (edition.meter.kind === 'gauge' || edition.meter.kind === 'deco' || edition.meter.kind === 'pixel' || edition.meter.kind === 'vinyl') {
-    return <div className="card"><MeterVisual spec={edition.meter} warmth={s.warmth} idx={s.meter.idx} name={s.meter.name} /></div>;
+    return <div className="edition-art-panel" data-frame={edition.hero?.frame ?? "deco"}>{edition.hero && <img src={img(edition.hero.src)} alt="" className="edition-art block aspect-[2/1] w-full object-cover" style={{ objectPosition: edition.hero.focus ?? "50% 35%" }} />}<div className="edition-meter surface p-3"><MeterVisual spec={edition.meter} warmth={s.warmth} idx={s.meter.idx} name={s.meter.name} /></div></div>;
   }
   return (
     <div className="relative mx-auto aspect-square w-[78%]">

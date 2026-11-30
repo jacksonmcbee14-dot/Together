@@ -65,7 +65,7 @@ export function Avatar({ name, color, size = 36 }: { name: string; color: 'pink'
 
 export function Segmented<T extends string>({ value, options, onChange }: { value: T; options: { key: T; label: string }[]; onChange: (v: T) => void }) {
   return (
-    <div className="surface flex rounded-full border border-line bg-field p-1">
+    <div className="theme-segmented surface flex rounded-full border border-line bg-field p-1">
       {options.map((o) => (
         <button key={o.key} onClick={() => onChange(o.key)} className="relative min-h-10 flex-1 rounded-full text-sm font-semibold">
           {value === o.key && <motion.span layoutId={`seg-${options.map((x) => x.key).join()}`} className="absolute inset-0 rounded-full bg-card2 ring-1 ring-line" transition={{ type: 'spring', damping: 30, stiffness: 400 }} />}

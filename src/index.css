@@ -330,3 +330,35 @@ html[data-family]:not([data-family="classic"]) :is(button,input,select,textarea)
   outline: 2px solid var(--t-nav-active);
   outline-offset: -4px;
 }
+
+/* Each reference material also frames the real, interactive dashboard. */
+.edition-art-panel { position:relative; overflow:hidden; background:var(--t-card); border:2px solid var(--t-line); border-radius:var(--t-radius); box-shadow:0 8px 18px #0004; }
+.edition-art { display:block; }
+.edition-meter { background:var(--t-card); }
+.edition-art-panel[data-frame="polaroid"],.edition-art-panel[data-frame="postcard"] { padding:8px; border-radius:2px; border:0; background:var(--t-card); }
+.edition-art-panel[data-frame="sleeve"] { border-radius:4px; border-left:8px solid var(--t-accent); }
+.edition-art-panel[data-frame="window"] { border:4px double var(--t-accent); }
+.edition-art-panel[data-frame="filmframe"] { border:0; border-radius:0; padding:13px 8px; background:radial-gradient(circle,var(--t-card) 0 3px,transparent 3.5px) 0 0/17px 13px,var(--t-bg); }
+.edition-art-panel[data-frame="neon"] { border:2px solid var(--t-accent); box-shadow:0 0 12px var(--t-accent); }
+.edition-art-panel[data-frame="deco"] { border:5px double var(--t-accent); border-radius:0; }
+.edition-art-panel[data-frame="pixel"] { border:4px solid var(--t-line); border-radius:0; box-shadow:4px 4px #0009; }
+/* Keep edition colors in the common chrome, including sheets and secondary headers. */
+html[data-family]:not([data-family="classic"]) .theme-scene-sign {
+  background-color:var(--t-card);
+  color:var(--t-ink);
+  border-color:var(--t-accent);
+}
+html[data-family="space-age"] .theme-scene-sign,
+html[data-family="record-store"] .theme-scene-sign {
+  background:linear-gradient(150deg,var(--t-card2),var(--t-bg));
+  color:var(--t-bg-ink);
+}
+html[data-family="art-deco"] .theme-scene-sign { background:var(--t-card); outline-color:var(--t-accent); }
+html[data-family="americana"] .theme-scene-sign { background:var(--t-bg); color:var(--t-bg-ink); box-shadow:0 0 12px var(--t-accent),inset 0 0 8px var(--t-accent); }
+html[data-family="americana"] .theme-scene-sign h1 { text-shadow:0 0 5px var(--t-accent),0 0 14px var(--t-accent); }
+html[data-family]:not([data-family="classic"]) :is(.theme-sheet,.theme-pages,.theme-home) :is(.theme-segmented,.theme-segmented button,.theme-segmented button > span:first-child) { border-radius:var(--control-radius,4px); }
+html[data-family="scrapbook"] .theme-segmented button { clip-path:var(--control-edge); }
+html[data-family="national-park"] .edition-menu .card { border:2px solid var(--t-line); box-shadow:inset 0 0 0 3px var(--t-card),inset 0 0 0 4px var(--t-line); }
+html[data-family="indie-film"] .edition-menu .card { border-radius:0; padding-top:14px!important; padding-bottom:14px!important; }
+html[data-family="record-store"] .edition-menu .card { border-left:6px solid var(--t-accent); border-radius:3px; }
+html[data-family="art-deco"] .edition-menu .card { border:3px double var(--t-accent); }
