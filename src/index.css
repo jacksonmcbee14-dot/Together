@@ -33,7 +33,9 @@
 }
 
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
-#root { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; }
+#root { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; }
+/* Keep the bar painted in place (no subpixel shifts while scrolling or tapping). */
+.tg-nav { transform: translateZ(0); will-change: transform; }
 body {
   margin: 0;
   background-color: var(--t-bg);

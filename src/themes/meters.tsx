@@ -272,7 +272,7 @@ function Gauge({ warmth, name, variant }: MeterProps & { variant: 'bands' | 'neo
           return (
             <g key={i}>
               <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={ink} strokeWidth={i % 2 ? 1.5 : 3} opacity={variant === 'neon' ? .9 : .85} filter={variant === 'neon' ? `url(#gl${id})` : undefined} />
-              {i % 2 === 0 && variant !== 'arch' && variant !== 'lemon' && (
+              {i % 2 === 0 && variant !== 'arch' && variant !== 'lemon' && (needle || (i !== 0 && i !== 8)) && (
                 <text x={lab.x} y={lab.y + 4} fontSize="13" textAnchor="middle" fill={ink} style={{ fontFamily: 'var(--t-font-display)' }}>{i * 50}</text>
               )}
             </g>

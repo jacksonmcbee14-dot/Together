@@ -1,5 +1,6 @@
 // One bottom nav for every theme: same labels, same positions, same behavior. Styled by theme tokens.
 import { motion } from 'framer-motion';
+import { createPortal } from 'react-dom';
 import { MoreIcon, PlusIcon, StarIcon, SunIcon } from './Icons';
 import { useTheme } from '../themes/ThemeProvider';
 
@@ -21,14 +22,14 @@ export default function TabBar({ tab, onTab, onPlus }: { tab: Tab; onTab: (t: Ta
       <span>{label}</span>
     </button>
   );
-  return (
+  return createPortal(
     <nav className="tg-nav safe-bottom fixed inset-x-0 bottom-0 z-30 backdrop-blur-xl" data-family={edition.family}
       style={{ background: 'var(--t-nav)', borderTop: '1px solid color-mix(in srgb, var(--t-nav-ink) 25%, transparent)' }}>
       <div className="mx-auto flex max-w-[480px] items-center px-2 pt-1.5 pb-1">
         {item('today', 'Today', SunIcon)}
         {item('plans', 'Plans', CalendarHeart)}
         <div className="flex flex-1 justify-center">
-          <motion.button whileTap={{ scale: 0.9 }} onClick={onPlus} aria-label="Add a date idea, note or photo"
+          <motion.button onClick={onPlus} aria-label="Add a date idea, note or photo"
             className="tg-plus -mt-6 flex h-14 w-14 items-center justify-center rounded-full bg-pink text-on-accent"
             style={{ boxShadow: '0 8px 24px -4px color-mix(in srgb, var(--t-accent) 70%, transparent), 0 0 0 4px var(--t-bg)' }}>
             <PlusIcon size={28} />
@@ -37,6 +38,7 @@ export default function TabBar({ tab, onTab, onPlus }: { tab: Tab; onTab: (t: Ta
         {item('memories', 'Memories', StarIcon)}
         {item('more', 'More', MoreIcon)}
       </div>
-    </nav>
+    </nav>,
+    document.body,
   );
 }

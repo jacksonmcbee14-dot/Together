@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useStore } from './state/store';
 import { configured } from './lib/supabase';
@@ -74,8 +75,8 @@ export default function App() {
   return (
     <div className="mx-auto min-h-full max-w-[480px]">
       <main className="safe-top px-4 pb-32">
-        <AnimatePresence mode="wait">
-          <motion.div key={route + sub.join('/')} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.16 }}>
+        <AnimatePresence initial={false}>
+          <motion.div key={route + sub.join('/')} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} transition={{ duration: 0.12 }}>
             {route === 'today' && <Today />}
             {route === 'plans' && <Plans sub={sub} />}
             {route === 'memories' && <Memories sub={sub} />}
@@ -93,9 +94,7 @@ export default function App() {
       <TabBar tab={tabFor(route)} onTab={(t) => go(t)} onPlus={() => setAddOpen(true)} />
       <QuickAdd open={addOpen} onClose={() => setAddOpen(false)} onLogHeart={() => openLog()} />
       <LogHeart open={logOpen} onClose={() => setLogOpen(false)} preset={preset} />
-      <HeartToast onSendBack={() => openLog({ who: 'partner' })} />
-      <CelebrationScreen />
-      <PreviewBar />
+      {createPortal(<><HeartToast onSendBack={() => openLog({ who: 'partner' })} /><CelebrationScreen /><PreviewBar /></>, document.body)}
     </div>
   );
 }

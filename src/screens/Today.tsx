@@ -131,7 +131,7 @@ export default function Today() {
 
       <AnimatePresence initial={false}>
         {[...open, ...quiet].map((i) => (
-          <motion.div key={i.key} layout={!reducedMotion} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }} className="relative">
+          <motion.div key={i.key} initial={false} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }} className="relative">
             {i.node}
             <button aria-label={pinned === i.key ? 'Unpin' : 'Pin to top'} onClick={() => s.patchPrefs({ pinned: pinned === i.key ? null : i.key })}
               className={`absolute right-1 top-1 flex h-10 w-10 items-center justify-center rounded-full ${pinned === i.key ? 'text-pink' : 'text-sub opacity-60'}`}>

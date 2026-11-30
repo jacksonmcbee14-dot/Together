@@ -8,11 +8,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   const controls = useDragControls();
   useEffect(() => {
     if (!open) return;
-    const root = document.getElementById('root');
-    if (!root) return;
-    const prev = root.style.overflowY;
-    root.style.overflowY = 'hidden';
-    return () => { root.style.overflowY = prev; };
+    // Sheets live outside #root, so the page behind can't scroll; nothing to lock (changing overflow makes iOS jump).
   }, [open]);
   return createPortal(
     <AnimatePresence>
