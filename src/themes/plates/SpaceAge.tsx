@@ -67,7 +67,7 @@ export function SpaceHomePlates({ onNav, onOpenHeart }: { onNav: (r: string) => 
       </Plate>
 
       <Plate src={D + 'tiles.webp'} w={572} h={148}>
-        {[['Chores', 'chores', 10], ['Groceries', 'groceries', 150], ['Meals', 'groceries/meals', 290], ['Plans', 'weekly', 430]].map(([l, go, x]) => (
+        {[['Chores', 'chores', 10], ['Groceries', 'groceries', 150], ['Meals', 'groceries/meals', 290], ['Plans', 'plans', 430]].map(([l, go, x]) => (
           <At key={String(go) + l} as="button" label={String(l)} x={Number(x)} y={4} w={132} h={134} className="rounded-2xl transition active:scale-95 active:brightness-125" onClick={() => onNav(String(go))} />
         ))}
       </Plate>

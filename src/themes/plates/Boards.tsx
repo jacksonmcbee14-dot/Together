@@ -15,7 +15,7 @@ type B2 = { board: 2; w: number; h: number; navH: number; src: string; nav: stri
 const DATA = BOARDS as unknown as Record<string, B1 | B2>;
 
 export const hasBoard = (id: string) => id in DATA;
-const FONT = "'Nunito', 'Nunito Sans', sans-serif";
+const FONT = "var(--t-font-body)";
 const col = (mode: string) => (mode === 'light' ? '#f8ecd8' : '#2a1a10');
 
 function Fit({ b, children, size, mode, style, as, onClick, label }: { b: Box; children: ReactNode; size: number; mode: string; style?: CSSProperties; as?: 'button'; onClick?: () => void; label?: string }) {
@@ -102,7 +102,7 @@ function Below({ onOpenHeart }: { onOpenHeart: (h: Heart) => void }) {
           </button>
         ))}
       </div>
-      <div className="h-24" />
+      
     </div>
   );
 }

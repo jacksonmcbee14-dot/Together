@@ -34,6 +34,26 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
+/** A read-only visual preview. All sample records are local and never sent to Supabase. */
+export function VisualPreviewProvider({ children }: {children: ReactNode}) {
+  const base=useStore();
+  const stamp = new Date().toISOString();
+  const me:Profile={id:'preview-a',name:'Alex',couple_id:'preview',last_seen_at:stamp,created_at:stamp};
+  const partner:Profile={...me,id:'preview-b',name:'Sam'};
+  const sample:Store={
+    ...base, uid:me.id, me, partner, members:[me,partner], partnerName:partner.name,
+    coupleId:'preview', couple:null, warmth:340, meter:meterInfo(340),level:levelInfo(4820),xp:4820,
+    streak:{streak:12,doneToday:true,freezeUsedThisWeek:false},
+    hearts:[{id:'preview-heart',couple_id:'preview',doer_id:me.id,logged_by:partner.id,kind:'appreciation',action_key:null,label:'Made dinner together',points:5,warmth:5,note:'Thank you for making dinner tonight.',ref_heart_id:null,created_at:stamp}],
+    togetherDays:[{id:'preview-together',couple_id:'preview',day:base.day,note:'A little time together',created_by:me.id,created_at:stamp}],
+    chores:['Dishes','Take out the trash','Feed the cats'].map((name,i)=>({id:'preview-chore-'+i,couple_id:'preview',name,assignee_id:i===0?me.id:partner.id,points:3,times_per_week:1,created_at:stamp,freq:'daily',days:[],owner:'person',next_assignee_id:null,once_on:null,archived:false})),
+    nameOf:(id)=>id===me.id?me.name:partner.name, colorOf:(id)=>id===me.id?'pink':'orange',
+    weeklyCount:()=>3, rewardFor:(id)=>({couple_id:'preview',user_id:id,title:'Movie night',target:5,updated_at:stamp}),
+    checksFor:()=>[],myHeartsHalved:false,
+  };
+  return <Ctx.Provider value={sample}>{children}</Ctx.Provider>;
+}
+
 function lsGet(k: string) { try { return localStorage.getItem(k); } catch { return null; } }
 function lsSet(k: string, v: string) { try { localStorage.setItem(k, v); } catch { /* ignore */ } }
 

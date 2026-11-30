@@ -1,7 +1,7 @@
 // One bottom nav for every theme: same labels, same positions, same behavior. Styled by theme tokens.
 import { motion } from 'framer-motion';
 import { createPortal } from 'react-dom';
-import { HomeIcon, PlusIcon, HeartIcon, SunIcon } from './Icons';
+import { HomeIcon, HeartIcon, SunIcon, ListIcon } from './Icons';
 import { useTheme } from '../themes/ThemeProvider';
 
 export type Tab = 'today' | 'plans' | 'more' | 'hearts';
@@ -16,27 +16,27 @@ export default function TabBar({ tab, onTab, onPlus }: { tab: Tab; onTab: (t: Ta
   const { edition } = useTheme();
   const item = (t: Tab, label: string, Icon: (p: { size?: number }) => React.ReactNode) => (
     <button onClick={() => onTab(t)} aria-current={tab === t ? 'page' : undefined}
-      className="flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold tracking-wide"
+      className={`theme-nav-item flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold tracking-wide ${tab === t ? "is-active" : ""}`}
       style={{ color: tab === t ? 'var(--t-nav-active)' : 'var(--t-nav-ink)' }}>
       <Icon size={24} />
       <span>{label}</span>
     </button>
   );
   return createPortal(
-    <nav className="tg-nav safe-bottom fixed inset-x-0 bottom-0 z-30 backdrop-blur-xl" data-family={edition.family}
+    <nav className="tg-nav theme-nav safe-bottom fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[480px]" data-family={edition.family}
       style={{ background: 'var(--t-nav)', borderTop: '1px solid color-mix(in srgb, var(--t-nav-ink) 25%, transparent)' }}>
       <div className="mx-auto flex max-w-[480px] items-center px-2 pt-1.5 pb-1">
+        {item('hearts', 'Home', HomeIcon)}
         {item('today', 'Today', SunIcon)}
-        {item('plans', 'Dates', CalendarHeart)}
         <div className="flex flex-1 justify-center">
           <motion.button onClick={onPlus} aria-label="Quick add"
-            className="tg-plus -mt-6 flex h-14 w-14 items-center justify-center rounded-full bg-pink text-on-accent"
-            style={{ boxShadow: '0 8px 24px -4px color-mix(in srgb, var(--t-accent) 70%, transparent), 0 0 0 4px var(--t-bg)' }}>
-            <PlusIcon size={28} />
+            className="theme-heart-button flex min-h-[52px] w-full flex-col items-center justify-center gap-0.5 text-[11px] font-semibold"
+            style={{ color: 'var(--t-nav-ink)' }}>
+            <HeartIcon size={24} filled={false} /><span>Heart</span>
           </motion.button>
         </div>
-        {item('more', 'Our Life', HomeIcon)}
-        {item('hearts', 'Us', HeartIcon)}
+        {item('plans', 'Dates', CalendarHeart)}
+        {item('more', 'Our Life', ListIcon)}
       </div>
     </nav>,
     document.body,
