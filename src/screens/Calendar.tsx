@@ -25,7 +25,7 @@ export default function Calendar() {
       const day = addDays(s.day,i);
       const plans = s.plans.filter(p => p.status === 'planned' && p.at && dayOf(p.at) === day);
       const chores = i === 0 ? due.filter(o => !o.done).map(o => ({chore:o.chore,occ:o.occ,assigned:o.assignedTo})) : future.filter(o => o.day === day && !s.choreDone.some(d => d.chore_id === o.chore.id && d.occ === o.occ)).map(o => ({chore:o.chore,occ:o.occ,assigned:assigneeOf(o.chore)}));
-      const studied = s.studyDays.some(d => d.day === day);
+      const studied = s.studyDays.some(d => d.day === day && d.done_by);
       return <section key={day} className="card space-y-2">
         <h2 className="font-semibold">{i === 0 ? 'Today · ' : ''}{prettyDay(day)}</h2>
         {plans.map(p => <button key={p.id} onClick={() => nav(`plans/plan/${p.id}`)} className="flex w-full items-center gap-2 min-h-11 text-left"><HeartIcon size={18} className="text-pink shrink-0" /><span className="flex-1">{p.surprise && !p.revealed_at ? 'Surprise date' : p.title || 'Date night'} <span className="text-xs text-sub">{p.at && timeOf(p.at)}</span></span></button>)}

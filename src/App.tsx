@@ -46,6 +46,8 @@ export default function App() {
   const [logOpen, setLogOpen] = useState(false);
   const [preset, setPreset] = useState<LogPreset | undefined>();
   const [stageDone, setStageDone] = useState(true);
+  const [offline, setOffline] = useState(!navigator.onLine);
+  useEffect(() => { const sync = () => setOffline(!navigator.onLine); window.addEventListener('online', sync); window.addEventListener('offline', sync); return () => { window.removeEventListener('online', sync); window.removeEventListener('offline', sync); }; }, []);
 
   useEffect(() => {
     const on = () => setLoc(readRoute());
@@ -79,6 +81,7 @@ export default function App() {
   return (
     <div className="mx-auto min-h-full max-w-[480px]">
       <main className="safe-top px-4 pb-32">
+        {offline && <p className="card mb-3 text-sm" role="status">You’re offline. Existing information may be out of date; reconnect before saving changes.</p>}
         <Suspense fallback={<div className="card py-8 text-center text-sub" role="status">Opening…</div>}>
         <AnimatePresence initial={false}>
           <motion.div key={route + sub.join('/')} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} transition={{ duration: 0.12 }}>

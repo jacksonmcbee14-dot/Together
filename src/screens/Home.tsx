@@ -8,6 +8,7 @@ import { timeAgo } from '../lib/time';
 import { METER_MAX, TIERS } from '../config';
 import type { Heart } from '../lib/api';
 import FeedItem from '../components/FeedItem';
+import { describe } from '../lib/heartDescription';
 import { useTheme } from '../themes/ThemeProvider';
 import { MeterVisual } from '../themes/meters';
 import { StreakNumber, ThemeHero } from '../themes/decor';
@@ -304,12 +305,3 @@ export function HeartDetail({ heart, onClose }: { heart: Heart | null; onClose: 
   );
 }
 
-export function describe(h: Heart, nameOf: (id: string) => string) {
-  switch (h.kind) {
-    case 'appreciation': return `${nameOf(h.logged_by)} appreciated ${nameOf(h.doer_id)}`;
-    case 'felt': return `${nameOf(h.logged_by)} felt it`;
-    case 'chore': return `${nameOf(h.doer_id)} checked off a chore`;
-    case 'challenge': return 'Weekly challenge complete';
-    default: return `${nameOf(h.doer_id)} did this`;
-  }
-}

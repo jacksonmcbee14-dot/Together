@@ -1,4 +1,27 @@
-// Together service worker: push reminders only (no offline caching, so the app never goes stale).
+// Network-first app shell; only public static files are cached. Never cache Supabase requests or user data.
+const CACHE = 'together-public-v2';
+const base = new URL(self.registration.scope);
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) return;
+  const asset = /\/(assets|themes)\//.test(url.pathname) || /\.(webmanifest|png|webp|woff2)$/.test(url.pathname);
+  if (req.mode !== 'navigate' && !asset) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      if (asset) { const found = await cache.match(req); if (found) return found; }
+      const response = await fetch(req);
+      if (response.ok && response.type === 'basic') await cache.put(req, response.clone());
+      return response;
+    } catch (error) {
+      const found = await cache.match(req);
+      if (found) return found;
+      throw error;
+    }
+  })());
+});
+self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('together-public-') && key !== CACHE).map(key => caches.delete(key))))));
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('push', (e) => {
