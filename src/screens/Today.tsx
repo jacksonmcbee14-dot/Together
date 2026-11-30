@@ -3,7 +3,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useStore } from '../state/store';
 import { useTheme } from '../themes/ThemeProvider';
-import { BookIcon, CartIcon, CheckIcon, ChevronIcon, FlameIcon, GearIcon, HeartIcon, ListIcon, PinIcon, SparkIcon, StarIcon } from '../components/Icons';
+import { BookIcon, CalendarIcon, CartIcon, CheckIcon, ChevronIcon, FlameIcon, GearIcon, HeartIcon, ListIcon, PinIcon, SparkIcon, StarIcon } from '../components/Icons';
 import { asset } from '../themes/registry';
 import { ParticleIcon } from '../themes/decor';
 import { dayWord, hintSentence, isPast, nav, timeOf } from '../lib/together';
@@ -125,11 +125,12 @@ export default function Today() {
         </div>
       </section>
       <div className="grid grid-cols-3 gap-2" aria-label="Quick access">
-        {([{path:'groceries',label:'Groceries',Icon:CartIcon},{path:'chores',label:'Chores',Icon:ListIcon},{path:'plans',label:'Find a date',Icon:HeartIcon}]).map(({path,label,Icon}) => <button key={path} onClick={() => nav(path)} className="today-shortcut surface flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl border border-line bg-card px-1 text-xs font-semibold"><Icon size={20} className="text-pink" />{label}</button>)}
+        {([{path:'groceries',label:'Groceries',Icon:CartIcon},{path:'chores',label:'Chores',Icon:ListIcon},{path:'calendar',label:'Our week',Icon:CalendarIcon}]).map(({path,label,Icon}) => <button key={path} onClick={() => nav(path)} className="today-shortcut surface flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl border border-line bg-card px-1 text-xs font-semibold"><Icon size={20} className="text-pink" />{label}</button>)}
       </div>
-      {!s.partner && s.couple && <div className="card"><p className="font-semibold">Invite your partner</p><p className="mt-1 text-sm text-sub">Share this code to start together.</p><button className="btn btn-pink mt-3 w-full" onClick={() => { const message = `Join me on Together: ${location.origin}${import.meta.env.BASE_URL} — code ${s.couple?.code}`; if (navigator.share) void navigator.share({text:message}).catch(() => {}); else void navigator.clipboard?.writeText(message); }}>{s.couple.code} · Share invite</button></div>}
+      {!s.partner && s.couple && <div className="card"><p className="font-semibold">Invite your partner</p><p className="mt-1 text-sm text-sub">Share this code to start together.</p><button className="btn btn-pink mt-3 w-full" onClick={() => { const message = `Join me on Together: ${location.origin}${import.meta.env.BASE_URL}#/today?join=${encodeURIComponent(s.couple?.code ?? '')}`; if (navigator.share) void navigator.share({text:message}).catch(() => {}); else void navigator.clipboard?.writeText(message); }}>{s.couple.code} · Share invite</button></div>}
       {choreActions.msg && <p className="rounded-xl bg-pink/15 px-3 py-2 text-sm" style={{ color: 'var(--t-bg-ink)' }} onClick={() => choreActions.setMsg('')}>{choreActions.msg}</p>}
 
+      <button className="btn btn-ghost w-full" onClick={() => nav('checkin')}><HeartIcon size={18} /> Check in with each other</button>
       {allDone && (
         <motion.div initial={reducedMotion ? false : { scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="card relative overflow-hidden py-6 text-center">
           {!reducedMotion && Array.from({ length: 8 }, (_, i) => (

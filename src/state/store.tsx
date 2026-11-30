@@ -44,6 +44,8 @@ function useStoreValue() {
   const [members, setMembers] = useState<Profile[]>([]);
   const [couple, setCouple] = useState<Couple | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [retryCount, setRetryCount] = useState(0);
 
   const [hearts, setHearts] = useState<Heart[]>([]);
   const [daily, setDaily] = useState<DailyWarmth[]>([]);
@@ -133,14 +135,15 @@ function useStoreValue() {
   }, [coupleId]);
 
   useEffect(() => {
-    setLoading(true);
-    loadProfile().finally(() => { if (!uid) setLoading(false); });
-  }, [loadProfile, uid]);
+    setLoading(true); setLoadError('');
+    loadProfile().catch(() => { setLoadError('Could not connect to Together. Check your connection and try again.'); setLoading(false); });
+  }, [loadProfile, uid, retryCount]);
 
   const loadPrefs = useCallback(async () => { if (uid) setPrefs(await api.getPrefs(uid)); }, [uid]);
   const loadAll = useCallback(async () => {
     if (!loaders) return;
-    await Promise.all([...Object.values(loaders).map((f) => f()), loadPrefs()]);
+    const results = await Promise.allSettled([...Object.values(loaders).map((f) => f()), loadPrefs()]);
+    if (results.some((r) => r.status === 'rejected')) throw new Error('Some information could not be refreshed.');
   }, [loaders, loadPrefs]);
   const patchPrefs = async (p: Partial<api.Prefs>) => {
     if (!uid) return;
@@ -157,9 +160,9 @@ function useStoreValue() {
       await loadAll();
       if (cancelled) return;
       setLoading(false);
-    })().catch((e) => { console.error(e); setLoading(false); });
+    })().catch((e) => { if (!cancelled) { console.error(e); setLoadError('Some information could not be loaded. Please try again.'); setLoading(false); } });
     return () => { cancelled = true; };
-  }, [loaders, uid, loadAll]);
+  }, [loaders, uid, loadAll, retryCount]);
 
   // Show hearts the partner sent while the app was closed (once per load).
   useEffect(() => {
@@ -186,9 +189,10 @@ function useStoreValue() {
     if (loaders) loadAll().catch(() => {});
   }, [day, loaders, loadAll]);
 
-  // Catch up on anything missed while the phone was locked.
+  // Catch up after a meaningful background interval; realtime covers short tab switches.
   useEffect(() => {
-    const onVis = () => { if (document.visibilityState === 'visible' && loaders) loadAll().catch(() => {}); };
+    let hiddenAt = document.visibilityState === 'hidden' ? Date.now() : 0;
+    const onVis = () => { if (document.visibilityState === 'hidden') hiddenAt = Date.now(); else if (loaders && Date.now() - hiddenAt > 30_000) loadAll().catch(() => {}); };
     document.addEventListener('visibilitychange', onVis);
     return () => document.removeEventListener('visibilitychange', onVis);
   }, [loaders, loadAll]);
@@ -368,7 +372,7 @@ function useStoreValue() {
 
   return {
     // session
-    session, authReady, uid, loading, profile, members, me, partner, partnerName, couple, coupleId, stage, actions,
+    session, authReady, uid, loading, loadError, retryLoad: () => setRetryCount((n) => n + 1), profile, members, me, partner, partnerName, couple, coupleId, stage, actions,
     reloadProfile: loadProfile, reloaders: loaders,
     // data
     hearts, togetherDays, chores, checks, rewards, groceries, favorites, challenge, challengeDef, day,

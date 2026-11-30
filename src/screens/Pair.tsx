@@ -6,14 +6,16 @@ import { HeartIcon } from '../components/Icons';
 
 export default function Pair() {
   const { me, reloadProfile } = useStore();
-  const [mode, setMode] = useState<'choose' | 'join'>('choose');
-  const [code, setCode] = useState('');
+  const invite = new URLSearchParams(location.hash.split('?')[1] ?? '').get('join')?.toUpperCase() ?? '';
+  const initialCode = /^[A-Z0-9]{6}$/.test(invite) ? invite : '';
+  const [mode, setMode] = useState<'choose' | 'join'>(initialCode ? 'join' : 'choose');
+  const [code, setCode] = useState(initialCode);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
 
   const run = async (fn: () => Promise<unknown>) => {
     setErr(''); setBusy(true);
-    try { await fn(); await reloadProfile(); } catch (e) { setErr(e instanceof Error ? e.message : String(e)); } finally { setBusy(false); }
+    try { await fn(); if (location.hash.includes('?join=')) history.replaceState(null, '', '#/today'); await reloadProfile(); } catch (e) { setErr(e instanceof Error ? e.message : String(e)); } finally { setBusy(false); }
   };
 
   return (

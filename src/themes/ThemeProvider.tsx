@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import { applyToDocument, getEdition, getFamily, storedThemeId, vocabOf, DEFAULT_THEME } from './registry';
 import type { Edition, Family, Vocab } from './types';
 import * as api from '../lib/api';
@@ -48,7 +48,7 @@ export function ThemeProvider({ uid, children }: { uid: string | null; children:
     api.getPrefs(uid).then((p) => {
       if (!alive || !p) return;
       if (p.theme) setSavedId(p.theme);
-      if (p.favorite_themes?.length) {
+      if (p.favorite_themes) {
         setFavorites(p.favorite_themes);
         try { localStorage.setItem(FAV_KEY, JSON.stringify(p.favorite_themes)); } catch { /* ignore */ }
       }
@@ -58,7 +58,7 @@ export function ThemeProvider({ uid, children }: { uid: string | null; children:
 
   const activeId = previewId ?? savedId;
   const edition = getEdition(activeId);
-  useEffect(() => { applyToDocument(edition, !previewId); }, [edition, previewId]);
+  useLayoutEffect(() => { applyToDocument(edition, !previewId); }, [edition, previewId]);
 
   const persist = useCallback((theme: string, favs: string[]) => {
     if (uid) api.savePrefs(uid, { theme, favorite_themes: favs }).catch(() => {});

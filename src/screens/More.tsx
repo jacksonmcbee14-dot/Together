@@ -1,6 +1,6 @@
 // More: every other part of Together, one tap away.
 import { useStore } from '../state/store';
-import { BookIcon, CartIcon, ChevronIcon, GearIcon, HeartIcon, ListIcon, TrophyIcon } from '../components/Icons';
+import { BookIcon, CalendarIcon, CartIcon, ChevronIcon, GearIcon, HeartIcon, ListIcon, TrophyIcon } from '../components/Icons';
 import { ScreenHeader } from '../components/ui';
 import { nav } from '../lib/together';
 import { useStudyToday } from './Study';
@@ -11,6 +11,7 @@ export default function More() {
   const study = useStudyToday();
   const chores = useOccurrencesToday().filter((o) => !o.done).length;
   const rows: [string, string, string, typeof HeartIcon][] = [
+    ['calendar', 'Our week', 'Dates, routines & chores in one place', CalendarIcon],
     ['chores', 'Chores', chores ? `${chores} due today` : 'All caught up', ListIcon],
     ['study', 'Come, Follow Me', study.done ? 'Studied today' : study.week ? `“${study.week.title}”` : 'Tonight’s study', BookIcon],
     ['memories', 'Our memories', 'Your dates, notes and photos', HeartIcon],

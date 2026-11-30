@@ -18,6 +18,8 @@ import QuickAdd from './components/QuickAdd';
 const Groceries = lazy(() => import('./screens/Groceries'));
 const Weekly = lazy(() => import('./screens/Weekly'));
 const Settings = lazy(() => import('./screens/Settings'));
+const Calendar = lazy(() => import('./screens/Calendar'));
+const CheckIn = lazy(() => import('./screens/CheckIn'));
 import ThemeGallery, { PreviewBar } from './screens/ThemeGallery';
 import LogHeart, { type LogPreset } from './screens/LogHeart';
 import TabBar, { type Tab } from './components/TabBar';
@@ -27,15 +29,15 @@ import { HeartIcon } from './components/Icons';
 /** The app scrolls inside #root (never the page), so iOS Safari's toolbars can't shift the fixed nav. */
 const scrollTop = () => document.getElementById('root')?.scrollTo({ top: 0 });
 
-type Route = 'today' | 'plans' | 'memories' | 'more' | 'study' | 'chores' | 'hearts' | 'groceries' | 'weekly' | 'settings' | 'themes';
-const ROUTES: Route[] = ['today', 'plans', 'memories', 'more', 'study', 'chores', 'hearts', 'groceries', 'weekly', 'settings', 'themes'];
+type Route = 'today' | 'plans' | 'memories' | 'more' | 'study' | 'chores' | 'hearts' | 'groceries' | 'weekly' | 'settings' | 'themes' | 'calendar' | 'checkin';
+const ROUTES: Route[] = ['today', 'plans', 'memories', 'more', 'study', 'chores', 'hearts', 'groceries', 'weekly', 'settings', 'themes', 'calendar', 'checkin'];
 /** #/plans/round/<id> → { route: 'plans', sub: ['round', '<id>'] } */
 const readRoute = (): { route: Route; sub: string[] } => {
   const parts = location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean);
   const r = (parts[0] === 'home' ? 'today' : parts[0]) as Route;
   return ROUTES.includes(r) ? { route: r, sub: parts.slice(1) } : { route: 'today', sub: [] };
 };
-const tabFor = (r: Route): Tab => (r === 'today' || r === 'plans' ? r : r === 'hearts' || r === 'memories' || r === 'weekly' ? 'hearts' : 'more');
+const tabFor = (r: Route): Tab => (r === 'today' || r === 'plans' ? r : r === 'hearts' || r === 'memories' || r === 'weekly' || r === 'checkin' ? 'hearts' : 'more');
 
 export default function App() {
   const s = useStore();
@@ -63,6 +65,7 @@ export default function App() {
   const openLog = (p?: LogPreset) => { setPreset(p); setLogOpen(true); };
 
   if (!configured) return <Center>Missing Supabase settings. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.</Center>;
+  if (s.loadError && s.session && !s.loading) return <Center><div className="card space-y-3"><p role="alert">{s.loadError}</p><button className="btn btn-pink w-full" onClick={s.retryLoad}>Try again</button></div></Center>;
   if (!s.authReady || (s.session && s.loading)) return <Splash />;
   if (!s.session) return <Auth />;
   if (!s.couple) return <Pair />;
@@ -84,7 +87,9 @@ export default function App() {
             {route === 'memories' && <Memories sub={sub} />}
             {route === 'more' && <More />}
             {route === 'study' && <Study />}
-            {route === 'hearts' && <><div className="mb-3 grid grid-cols-2 gap-2"><button className="btn btn-ghost" onClick={() => go('memories')}>Our memories</button><button className="btn btn-ghost" onClick={() => go('settings')}>Settings & themes</button></div><Home onSettings={() => go('settings')} onWeekly={() => go('weekly')} onNav={(r) => { location.hash = `#/${r}`; scrollTop(); }} onLog={() => openLog()} /></>}
+            {route === 'calendar' && <Calendar />}
+            {route === 'checkin' && <CheckIn />}
+            {route === 'hearts' && <><div className="mb-3 grid grid-cols-2 gap-2"><button className="btn btn-ghost" onClick={() => go('memories')}>Our memories</button><button className="btn btn-ghost" onClick={() => go('checkin')}>Check in</button></div><Home onSettings={() => go('settings')} onWeekly={() => go('weekly')} onNav={(r) => { location.hash = `#/${r}`; scrollTop(); }} onLog={() => openLog()} /></>}
             {route === 'chores' && <Chores sub={sub} />}
             {route === 'groceries' && <Groceries onLog={openLog} />}
             {route === 'weekly' && <Weekly />}
