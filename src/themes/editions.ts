@@ -163,7 +163,7 @@ export const EDITIONS: Edition[] = [
     description: 'Cockpit chrome, an analog meter with colour bands, odometer streak and mission patches.',
     source: 'Space Age detail mockup (cockpit)',
     palette: dark({ bg: '#1a0f0a', bgImage: TEX.stars, bgInk: '#f6e6c8', bgSub: '#d0a77a', card: '#f1e2c2', card2: '#e6d1a8', line: '#7a4a2a55', ink: '#2a160c', sub: '#7a5232', sub2: '#4e3018', accent: '#d9541e', accent2: '#f0a83a', onAccent: '#fff1de', onAccent2: '#2a160c', input: '#fff8ea', sheet: '#efdfbd', nav: '#2a1810', navInk: '#d0a77a', navActive: '#f0a83a', track: '#2a160c22' }),
-    fonts: { google: ['Lobster', 'Bungee', 'Space+Grotesk:wght@400;500;700'], logo: 'Lobster', display: 'Bungee', body: 'Space Grotesk', upper: true, displayAdjust: 0.46 },
+    fonts: { google: ['Lobster', 'Bungee', 'Space+Grotesk:wght@400;500;700', 'Oswald:wght@500;600;700'], logo: 'Lobster', display: 'Bungee', body: 'Space Grotesk', upper: true, displayAdjust: 0.46 },
     card: 'chrome', radius: 18, meter: { kind: 'gauge', variant: 'bands' }, streak: 'odometer',
     hero: { src: A + 'space-age/hero-mission.webp', frame: 'window', wordmark: false },
     decor: [A + 'space-age/rocket.webp'],

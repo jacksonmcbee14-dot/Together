@@ -1,0 +1,26 @@
+{
+ "source": "/root/.claude/uploads/0e0e8015-e123-5705-906f-69784b0336be/2eb3a17b-image.png",
+ "out": "/home/user/together/public/themes/space-age/plates",
+ "screens": [
+  {"box": [20, 22, 592, 1288], "plates": [
+   {"name": "top", "y": [0, 778], "erase": [
+     {"box": [60, 8, 130, 38], "mode": "light"}, {"box": [420, 8, 530, 38], "mode": "light"},
+     {"box": [205, 3, 365, 43], "mode": "box", "pad": 0},
+     {"box": [0, 0, 50, 50], "mode": "dark", "pad": 3}, {"box": [522, 0, 572, 50], "mode": "dark", "pad": 3},
+     {"poly": [[424, 580], [440, 594], [370, 666], [350, 648]]},
+     {"box": [200, 648, 365, 698], "mode": "light", "pad": 2},
+     {"box": [170, 713, 395, 746], "mode": "light", "pad": 2}]},
+   {"name": "stats", "y": [778, 980], "erase": [
+     {"box": [45, 866, 152, 910], "mode": "light", "pad": 2},
+     {"box": [222, 851, 348, 890], "mode": "light", "pad": 2},
+     {"box": [208, 901, 367, 925], "mode": "color", "pad": 2},
+     {"box": [418, 900, 518, 965], "mode": "dark", "pad": 2}]},
+   {"name": "tiles", "y": [980, 1128]},
+   {"name": "nav", "y": [1128, 1266], "erase": [
+     {"box": [25, 1146, 122, 1225], "mode": "color", "pad": 3},
+     {"box": [20, 1146, 552, 1230], "mode": "light", "pad": 2},
+     {"box": [180, 1244, 390, 1262], "mode": "light", "pad": 2},
+     {"box": [0, 1216, 50, 1266], "mode": "dark", "pad": 3}, {"box": [522, 1216, 572, 1266], "mode": "dark", "pad": 3}]}
+  ]}
+ ]
+}

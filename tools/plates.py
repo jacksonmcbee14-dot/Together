@@ -64,6 +64,11 @@ for screen in spec['screens']:
         img = scr.copy()
         total = np.zeros(img.shape[:2], np.uint8)
         for e in plate.get('erase', []):
+            if 'poly' in e:
+                mk = np.zeros(img.shape[:2], np.uint8)
+                cv2.fillPoly(mk, [np.array(e['poly'], np.int32)], 255)
+                total |= mk
+                continue
             mk = mask_for(img[:, :, ::-1], e['box'], e['mode'], e.get('pad', 2))
             if 'ring' in e: mk = apply_ring(mk, e['ring']).astype(np.uint8)
             total |= mk

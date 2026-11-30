@@ -5,11 +5,16 @@ import { ScrapbookNav } from '../themes/plates/Scrapbook';
 import { AmericanaNav } from '../themes/plates/Americana';
 import { RecordNav } from '../themes/plates/RecordStore';
 import { ParkNav } from '../themes/plates/NationalPark';
+import { SpaceNav } from '../themes/plates/SpaceAge';
 
 export type Tab = 'home' | 'chores' | 'groceries' | 'weekly';
 
 export default function TabBar({ tab, route, onTab, onPlus, onSettings }: { tab: Tab; route?: string; onTab: (t: Tab) => void; onPlus: () => void; onSettings?: () => void }) {
   const { vocab, edition } = useTheme();
+  if (edition.id === 'sa-mission') {
+    const active = route === 'home' ? 'home' : route === 'weekly' ? 'weekly' : route === 'settings' || route === 'themes' ? 'settings' : 'other';
+    return <SpaceNav active={active} onHome={() => onTab('home')} onMissions={() => onTab('weekly')} onLog={onPlus} onRewards={() => onTab('weekly')} onSettings={() => onSettings?.()} />;
+  }
   if (edition.id === 'np-alpine') {
     const active = route === 'home' ? 'home' : route === 'weekly' ? 'weekly' : route === 'groceries' ? 'groceries' : route === 'settings' || route === 'themes' ? 'settings' : 'other';
     return <ParkNav active={active} onHome={() => onTab('home')} onHeart={onPlus} onAdventure={() => onTab('weekly')} onGroceries={() => onTab('groceries')} onMore={() => onSettings?.()} />;
