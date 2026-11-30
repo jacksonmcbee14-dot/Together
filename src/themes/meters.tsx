@@ -200,8 +200,8 @@ function Journey({ warmth, style, stops }: MeterProps & { style: 'trail' | 'coas
           return (
             <g key={s}>
               <circle cx={p.x} cy={p.y} r="6" fill={reached ? 'var(--t-accent)' : 'var(--t-card)'} stroke="var(--t-accent)" strokeWidth="2" />
-              <text x={style === 'trail' ? p.x : p.x + (p.x > 150 ? -12 : 12)} y={style === 'trail' ? p.y + (i % 2 ? -12 : 20) : p.y + 4}
-                textAnchor={style === 'trail' ? 'middle' : p.x > 150 ? 'end' : 'start'} fontSize="10" fontWeight="700" fill="var(--t-ink)" style={{ fontFamily: 'var(--t-font-body)' }}>
+              <text x={style === 'trail' ? p.x + (i === 0 ? -6 : i === n - 1 ? 6 : 0) : p.x + (p.x > 150 ? -12 : 12)} y={style === 'trail' ? p.y + (i % 2 ? -12 : 20) : p.y + 4}
+                textAnchor={style === 'trail' ? (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') : p.x > 150 ? 'end' : 'start'} fontSize="10" fontWeight="700" fill="var(--t-ink)" style={{ fontFamily: 'var(--t-font-body)' }}>
                 {s}{style === 'coast' ? ` · ${Math.round((i / (n - 1)) * METER_MAX)}` : ''}
               </text>
             </g>
