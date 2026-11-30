@@ -5,6 +5,7 @@ import { allFamilies, asset, editionsOf, ensureFont, fontHref, FEATURED, getEdit
 import type { Edition, Family } from '../themes/types';
 import { ChevronIcon, CheckIcon, StarIcon } from '../components/Icons';
 import { Segmented } from '../components/ui';
+import { ThemeScene } from '../themes/ThemeScene';
 import { buzz } from '../lib/haptics';
 
 type Tab = 'featured' | 'favorites' | 'all';
@@ -23,13 +24,7 @@ export default function ThemeGallery({ onBack, onPreview }: { onBack: () => void
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center gap-2">
-        <button onClick={family ? () => setFamily(null) : onBack} className="-ml-2 flex h-11 w-11 items-center justify-center rounded-full" aria-label="Back"><ChevronIcon /></button>
-        <div>
-          <p className="label !text-[color:var(--t-bg-sub)]">{family ? `${editionsOf(family.id).length} editions` : 'Appearance'}</p>
-          <h1 className="display text-[34px]">{family ? family.name : 'Choose your world'}</h1>
-        </div>
-      </div>
+      <ThemeScene title={family ? family.name : "Choose your world"} subtitle={family ? undefined : "Appearance"} right={<button onClick={family ? () => setFamily(null) : onBack} className="btn btn-ghost !px-3" aria-label="Back"><ChevronIcon /></button>} />
 
       <AnimatePresence mode="wait">
         {family ? (

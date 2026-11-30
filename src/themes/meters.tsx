@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useId } from 'react';
 import { METER_MAX, TIERS } from '../config';
 import type { MeterSpec } from './types';
+import { asset } from './registry';
 
 export type MeterProps = { warmth: number; idx: number; name: string; reduced?: boolean };
 
@@ -109,6 +110,7 @@ function Ring({ warmth, name, style, icon }: MeterProps & { style: 'stamp' | 'ba
 // ───────────── Record store: turntable / record / glow ─────────────
 function Vinyl({ warmth, name, variant, reduced }: MeterProps & { variant: 'turntable' | 'record' | 'glow' }) {
   const f = frac(warmth);
+  const id = useId().replace(/:/g, '');
   const R = 62;
   const disc = (
     <div className="relative" style={{ width: 190, height: 190 }}>
@@ -122,7 +124,7 @@ function Vinyl({ warmth, name, variant, reduced }: MeterProps & { variant: 'turn
         </svg>
       )}
       <svg viewBox="0 0 190 190" className="absolute inset-0" style={{ animation: reduced ? undefined : 'tg-spin 6s linear infinite' }}>
-        <defs><radialGradient id="vinyl-face"><stop offset="0" stopColor="#17120e"/><stop offset=".65" stopColor="#1b1715"/><stop offset=".86" stopColor="#302721"/><stop offset="1" stopColor="#0c0908"/></radialGradient></defs><circle cx="95" cy="95" r="80" fill="url(#vinyl-face)" stroke="#483d30" strokeWidth="1.7" />
+        <defs><radialGradient id={`vinyl-face-${id}`}><stop offset="0" stopColor="#17120e"/><stop offset=".65" stopColor="#1b1715"/><stop offset=".86" stopColor="#302721"/><stop offset="1" stopColor="#0c0908"/></radialGradient></defs><circle cx="95" cy="95" r="80" fill={`url(#vinyl-face-${id})`} stroke="#483d30" strokeWidth="1.7" />
         {Array.from({ length: 28 }, (_, i) => <circle key={i} cx="95" cy="95" r={36 + i * 1.55} fill="none" stroke={i % 3 === 0 ? "#604c393e" : "#0b090799"} strokeWidth=".65" />)}
         <path d="M40 60 A 64 64 0 0 1 95 31" stroke="#ffffff22" strokeWidth="6" fill="none" />
         <circle cx="95" cy="95" r="36" fill="#f3e1b6" />
@@ -141,29 +143,24 @@ function Vinyl({ warmth, name, variant, reduced }: MeterProps & { variant: 'turn
     </div>
   );
   if (variant !== 'turntable') return <div className="flex justify-center">{disc}</div>;
-  // Tonearm swings in as warmth grows (rest → end of record)
-  const arm = 4 + f * 26;
+  // The illustration is the cabinet and vinyl; the warmth arc and label are live.
   return (
-    <div className="relative mx-auto rounded-[14px] p-3" style={{ width: 268, background: 'var(--t-print-grain), repeating-linear-gradient(3deg,#6f3d20 0 2px,#9b5d34 3px 5px,#5c3018 6px 10px), linear-gradient(160deg,#7a4a26,#4a2a14)', boxShadow: 'inset 0 0 0 2px #b57e49, inset 0 0 0 5px #44210d, inset 0 0 16px #0009, 0 10px 22px -10px rgba(0,0,0,.7)' }}>
-      <svg viewBox="0 0 244 214" className="absolute inset-3" style={{ width: 244, height: 214 }}>
-        <circle cx="98" cy="107" r="100" fill="#1d1410" />
-        <circle cx="98" cy="107" r={R + 33} fill="none" stroke="var(--t-track)" strokeWidth="5" />
-        <motion.circle cx="98" cy="107" r={R + 33} fill="none" stroke="var(--t-accent2)" strokeWidth="5" strokeLinecap="round"
-          strokeDasharray={2 * Math.PI * (R + 33)} transform="rotate(-90 98 107)" initial={{ strokeDashoffset: 2 * Math.PI * (R + 33) }}
-          animate={{ strokeDashoffset: 2 * Math.PI * (R + 33) * (1 - f) }} transition={spring} />
-        <circle cx="226" cy="190" r="6" fill="#c9b08a" /><circle cx="226" cy="190" r="2.5" fill="#e0703a" />
+    <div className="record-deck relative mx-auto aspect-square w-full select-none" style={{ containerType: 'inline-size' }}>
+      <img src={asset('themes/record-store/turntable.jpg')} alt="" className="absolute inset-0 h-full w-full rounded-lg object-cover" />
+      <svg viewBox="0 0 1254 1254" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+        <defs><linearGradient id={`recordWarmth-${id}`} x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#a63718"/><stop offset=".55" stopColor="#e66a20"/><stop offset="1" stopColor="#ffc14b"/></linearGradient></defs>
+        <path d="M 128 558 A 438 458 0 0 1 918 282" fill="none" stroke="#241811" strokeWidth="62" strokeLinecap="butt" />
+        <motion.path d="M 128 558 A 438 458 0 0 1 918 282" fill="none" stroke={`url(#recordWarmth-${id})`} strokeWidth="40" strokeLinecap="butt" pathLength="1" strokeDasharray="1 1" initial={false} animate={{ strokeDashoffset: 1-f }} transition={spring} />
       </svg>
-      <div className="relative" style={{ width: 244, height: 214 }}>
-        <div className="absolute" style={{ left: 3, top: 12 }}>{disc}</div>
-        <motion.svg viewBox="0 0 60 170" className="absolute" style={{ right: 6, top: 4, width: 60, height: 170, transformOrigin: '42px 18px' }}
-          initial={{ rotate: 0 }} animate={{ rotate: arm }} transition={spring}>
-          <circle cx="42" cy="18" r="13" fill="#c9b08a" stroke="#7a6040" strokeWidth="2" />
-          <circle cx="42" cy="18" r="5" fill="#5a4630" />
-          <path d="M42 18 L 40 120 L 22 150" stroke="#d8c39c" strokeWidth="5" fill="none" strokeLinecap="round" />
-          <rect x="12" y="146" width="18" height="12" rx="2" fill="#a88a5a" transform="rotate(-35 21 152)" />
-        </motion.svg>
+      <div className="absolute left-[27%] top-[28%] flex w-[36%] flex-col items-center justify-center text-center text-[#73320f]" style={{ lineHeight: 1.1 }}>
+        <p style={{ fontFamily: "'Shrikhand', var(--t-font-logo)", fontSize: '5.3cqw' }}>Together</p>
+        <p className="font-bold tracking-widest" style={{ fontSize: '2.3cqw' }}>WARMTH</p>
+        <p className="font-black" style={{ fontSize: '5.2cqw' }}>{warmth} / {METER_MAX}</p>
       </div>
-      <p className="mt-1 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-[#e8cfa0]">33⅓ RPM · Side A</p>
+      <div className="absolute left-[27%] top-[52%] flex h-[10%] w-[36%] flex-col items-center justify-center text-center text-[#ffe1a8]">
+        <p className="font-bold leading-none" style={{ fontFamily: "'Shrikhand', var(--t-font-logo)", fontSize: name.length > 16 ? '3.3cqw' : '4.4cqw' }}>{name.replace(' Together', '')}</p>
+        <p className="font-bold tracking-widest" style={{ fontSize: '2.4cqw' }}>TIER</p>
+      </div>
     </div>
   );
 }

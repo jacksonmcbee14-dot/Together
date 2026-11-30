@@ -415,3 +415,54 @@ html[data-family="pixel-adventure"] :is(.card,.theme-sheet,.edition-meter,.btn,.
   z-index:55; max-width:480px; margin-inline:auto; padding:0 8px;
 }
 .theme-preview-bar .surface {background:var(--t-card); border:2px solid var(--t-line); color:var(--t-ink); border-radius:var(--t-radius); box-shadow:0 4px 18px #0008;}
+
+html[data-family="scrapbook"] .theme-scene {
+  background:var(--t-print-grain),linear-gradient(135deg,var(--t-bg),color-mix(in srgb,var(--t-bg) 60%,var(--t-accent2)));
+}
+html[data-family="scrapbook"] .theme-scene-art {opacity:.28;}
+html[data-family="scrapbook"] .theme-scene-sign {
+  width:100%; transform:rotate(-1deg); clip-path:var(--control-edge);
+  background-color:var(--t-card); background-image:var(--t-paper-grain),linear-gradient(110deg,#b482402d,transparent,#b482402d);
+  border:0; color:var(--t-ink); border-radius:0;
+}
+html[data-family="scrapbook"] .theme-scene-sign h1 {font-family:var(--t-font-display); font-weight:var(--t-display-weight)}
+html[data-family="national-park"] .theme-scene {min-height:174px;}
+html[data-family="italian-riviera"] .theme-scene-sign {border:0; outline:0; background:var(--t-bg); color:var(--t-bg-ink); transform:none;}
+html[data-family="italian-riviera"] .theme-scene-sign h1 {font-family:var(--t-font-logo);}
+html[data-family="americana"] .theme-scene-sign {background:color-mix(in srgb,var(--t-bg) 85%,#111);}
+html[data-family="art-deco"] .theme-scene-sign {border:4px double var(--t-accent); outline:1px solid var(--t-accent); outline-offset:-9px; border-radius:0;}
+html[data-family="pixel-adventure"] .theme-scene-sign {background:var(--t-card);color:var(--t-ink);box-shadow:5px 5px 0 #0009;}
+html[data-family]:not([data-family="classic"]) .theme-pages :is(.divide-y.bg-card,.divide-y.bg-card2) {
+  background-image:var(--t-paper-grain),var(--control-finish);
+  border-radius:var(--control-radius,4px);border-color:var(--control-rim,var(--t-line));
+}
+.edition-art-panel:has(.edition-art) .edition-meter {position:relative;margin:-26px 7px 7px;border:1px solid var(--t-line);border-radius:var(--t-radius);box-shadow:0 5px 10px #0003;}
+html[data-family="art-deco"] .edition-art-panel:has(.edition-art) .edition-meter {border-radius:0;border:3px double var(--t-accent);}
+html[data-family="record-store"] .record-deck {filter:drop-shadow(0 7px 8px #0007);}
+
+/* The film's panoramic crop is letterboxed in the source; frame the actual scene. */
+html[data-edition="if-frames"] .edition-art { aspect-ratio:4.3 / 1; transform:none; }
+html[data-edition="if-frames"] .edition-art-panel { isolation:isolate; }
+html[data-edition="if-frames"] .edition-meter { z-index:1; }
+html[data-edition="if-frames"] .theme-scene-art { transform:scale(1.27); }
+
+html[data-family]:not([data-family="classic"]) .theme-check {border-radius:var(--control-radius,3px);}
+html[data-family="scrapbook"] .theme-check {border:2px solid var(--t-accent); border-radius:2px;}
+html[data-family="national-park"] .theme-check {border-radius:3px;box-shadow:inset 0 0 0 1px var(--t-card);}
+html[data-family="space-age"] .theme-check {border:3px double var(--t-accent2);border-radius:8px;box-shadow:inset 0 2px 3px #0004;}
+html[data-family="pixel-adventure"] .theme-check {border-radius:0;box-shadow:2px 2px #0006;}
+html[data-family]:not([data-family="classic"]) .theme-challenge-glow {display:none;}
+html[data-family="scrapbook"] .theme-reward-ticket,html[data-family="italian-riviera"] .theme-reward-ticket,html[data-family="americana"] .theme-reward-ticket {
+  border:2px solid var(--t-accent);outline:1px dashed var(--t-line);outline-offset:-7px;
+  padding-inline:22px; border-radius:3px;
+  -webkit-mask:radial-gradient(circle 6px at left center,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at right center,transparent 97%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 6px at left center,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at right center,transparent 97%,#000) right/51% 100% no-repeat;
+}
+html[data-family="national-park"] .theme-reward-ticket {border:3px double var(--t-accent);outline:1px solid var(--t-line);outline-offset:-8px;padding:20px;}
+html[data-family="space-age"] .theme-reward-ticket {border:3px double var(--t-accent2);border-radius:14px 14px 28px 28px;}
+html[data-family="record-store"] .theme-reward-ticket {border-left:7px solid var(--t-accent);border-radius:4px;}
+
+.edition-art {max-height:360px;object-fit:cover;}
+html[data-family]:not([data-family="classic"]):not([data-family="pixel-adventure"]) body {
+  background-image:var(--t-print-grain),var(--t-bg-image);
+}

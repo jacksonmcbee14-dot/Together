@@ -10,7 +10,7 @@ import { addDays, weekStart } from '../lib/time';
 
 export default function Weekly() {
   const { members, rewardFor, weeklyCount, colorOf, uid, challengeDef, challenge, bumpChallenge, day } = useStore();
-  const { vocab } = useTheme();
+  const { vocab, family } = useTheme();
   const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
   const progress = challenge?.progress ?? 0;
@@ -24,15 +24,15 @@ export default function Weekly() {
       <ScreenHeader title={vocab.weekly} />
       <p className="-mt-3 text-sm text-sub">Fresh week starts {resets}, midnight.</p>
 
-      <div className="card relative overflow-hidden !p-5">
-        <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-pink/25 blur-3xl" />
+      <div className="theme-challenge-card card relative overflow-hidden !p-5">
+        <div className="theme-challenge-glow pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-pink/25 blur-3xl" />
         <p className="label relative flex items-center gap-1.5 text-pink"><SparkIcon size={14} /> {vocab.challenge}</p>
         <h2 className="display relative mt-2 text-[40px]">{challengeDef.title}</h2>
         <p className="relative mt-1 text-sub2">{challengeDef.detail}</p>
         <p className="relative mt-1 text-sm text-sub">Complete it for +{CHALLENGE_POINTS} each.</p>
         <div className="relative mt-5 flex items-center gap-2">
           {Array.from({ length: challengeDef.target }).map((_, i) => (
-            <motion.span key={i} animate={{ scale: i < progress ? 1 : 0.9 }} className={`flex h-11 flex-1 items-center justify-center rounded-2xl border ${i < progress ? 'border-pink bg-pink text-on-accent' : 'border-line bg-track text-transparent'}`}>
+            <motion.span key={i} animate={{ scale: i < progress ? 1 : 0.9 }} className={`theme-check flex h-11 flex-1 items-center justify-center rounded-2xl border ${i < progress ? 'border-pink bg-pink text-on-accent' : 'border-line bg-track text-transparent'}`}>
               <CheckIcon size={20} />
             </motion.span>
           ))}
@@ -59,9 +59,9 @@ export default function Weekly() {
         const earned = n >= r.target;
         const mine = m.id === uid;
         return (
-          <div key={m.id} className={`card ${earned ? (colorOf(m.id) === 'pink' ? 'border-pink/60 glow-pink' : 'border-orange/60 glow-orange') : ''}`}>
+          <div key={m.id} className={`theme-reward-ticket card ${earned ? (colorOf(m.id) === 'pink' ? 'border-pink/60 glow-pink' : 'border-orange/60 glow-orange') : ''}`}>
             <div className="flex items-center gap-3">
-              <Avatar name={m.name} color={colorOf(m.id)} />
+              {family.id === "classic" ? <Avatar name={m.name} color={colorOf(m.id)} /> : <TrophyIcon size={32} className="shrink-0 text-pink" />}
               <div className="min-w-0 flex-1">
                 <p className="text-xs text-sub">{mine ? 'Your reward' : `${m.name}’s reward`}</p>
                 <p className="truncate font-semibold">{r.title}</p>

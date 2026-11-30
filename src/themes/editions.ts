@@ -35,7 +35,7 @@ export const EDITIONS: Edition[] = [
     fonts: { google: ['Lobster', 'Caveat:ital,wght@0,600;0,700;1,500', 'Courier+Prime:wght@400;700', 'Special+Elite'], logo: 'Lobster', display: 'Caveat', body: 'Courier Prime', upper: false, displayAdjust: 0.42, displayWeight: 700 },
     card: 'torn', radius: 4, meter: { kind: 'heartSketch' }, streak: 'handwritten',
     hero: { src: A + 'scrapbook/hero-full.jpg', frame: 'bleed', wordmark: true, focus: '50% 40%' },
-    decor: [A + 'scrapbook/polaroid-mountain.webp', A + 'scrapbook/polaroid-campfire.webp', A + 'scrapbook/polaroid-lake.webp'],
+    decor: [A + 'scrapbook/polaroid-mountain.jpg', A + 'scrapbook/polaroid-campfire.jpg', A + 'scrapbook/polaroid-lake.webp'],
     preview: A + 'scrapbook/preview-sunset.webp', swatches: ['#5a2e1f', '#8e2a22', '#d9822b', '#f1e4c8', '#b98f62'],
   },
   {
@@ -45,7 +45,7 @@ export const EDITIONS: Edition[] = [
     palette: light({ bg: '#efe3cb', bgImage: TEX.cream, card: '#fbf4e4', card2: '#f3e7cd', line: '#8a5a3a33', ink: '#4a2618', sub: '#8a6a50', sub2: '#5e3a28', accent: '#9c3324', accent2: '#e0912f', input: '#fffaf0', sheet: '#f8efdc', nav: '#fbf4e4', track: '#9c332418' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Satisfy', 'Kalam:wght@400;700', 'Lora:wght@400;600'], logo: 'Satisfy', display: 'Kalam', body: 'Lora', upper: false, displayAdjust: 0.46, displayWeight: 700 },
     card: 'paper', radius: 6, meter: { kind: 'gauge', variant: 'arch' }, streak: 'handwritten',
-    hero: { src: A + 'scrapbook/hero-notebook.webp', frame: 'polaroid', wordmark: true },
+    hero: { src: A + 'scrapbook/hero-notebook.jpg', frame: 'polaroid', wordmark: true },
     preview: A + 'scrapbook/preview-notebook.webp', swatches: ['#4a2618', '#9c3324', '#c46a2c', '#e0912f', '#fbf4e4', '#5f6b3a'],
   },
   {
@@ -55,7 +55,7 @@ export const EDITIONS: Edition[] = [
     palette: light({ bg: '#d8c3a0', bgImage: TEX.kraft, bgInk: '#3d2015', card: '#f4e8d0', card2: '#eadbbb', line: '#6b3a2244', ink: '#3d2015', sub: '#7d5c44', sub2: '#5a3826', accent: '#7e2d1f', accent2: '#c8792a', input: '#fbf3e3', sheet: '#f2e5ca', nav: '#f4e8d0', track: '#7e2d1f1c' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Lobster', 'Lobster+Two:ital,wght@1,700', 'Special+Elite'], logo: 'Lobster', display: 'Lobster Two', body: 'Special Elite', upper: false, displayAdjust: 0.46 },
     card: 'ticket', radius: 6, meter: { kind: 'ring', style: 'sketch', icon: 'heart' }, streak: 'typewriter',
-    hero: { src: A + 'scrapbook/hero-longway.webp', frame: 'postcard', wordmark: true },
+    hero: { src: A + 'scrapbook/hero-longway.jpg', frame: 'postcard', wordmark: true },
     preview: A + 'scrapbook/preview-longway.webp', swatches: ['#5a2a1b', '#7e2d1f', '#c8792a', '#e9c27a', '#f4e8d0', '#6b7a4a'],
   },
 
@@ -67,7 +67,7 @@ export const EDITIONS: Edition[] = [
     palette: dark({ bg: '#3b2112', bgImage: TEX.walnut, bgInk: '#fbeed3', bgSub: '#e7c79a', card: '#f3e4c4', card2: '#e9d4aa', line: '#5a321933', ink: '#3a1f10', sub: '#7a5532', sub2: '#5a3a1e', accent: '#c4521d', accent2: '#e7a32b', onAccent: '#fff3df', onAccent2: '#2e1a08', input: '#fff8ea', sheet: '#f1e0bc', nav: '#f3e4c4', navInk: '#6a4628', navActive: '#c4521d', track: '#3a1f1022', good: '#5d7a2e' }),
     fonts: { google: ['Shrikhand', 'Fraunces:opsz,wght,SOFT@9..144,900,100', 'DM+Sans:wght@400;500;600;700', 'Nunito+Sans:wght@500;700'], logo: 'Shrikhand', display: 'Fraunces', body: 'DM Sans', upper: false, displayAdjust: 0.5, displayWeight: 900 },
     card: 'sleeve', radius: 14, meter: { kind: 'vinyl', variant: 'turntable' }, streak: 'default',
-    decor: [A + 'record-store/album-sunset.webp', A + 'record-store/album-rainbow.webp'],
+    decor: [A + 'record-store/album-sunset.jpg', A + 'record-store/album-rainbow.webp'],
     preview: A + 'record-store/preview-golden.webp', swatches: ['#3b2112', '#c4521d', '#e7a32b', '#f3e4c4', '#7a3a1a'],
   },
   {
@@ -77,8 +77,8 @@ export const EDITIONS: Edition[] = [
     palette: dark({ bg: '#2a170c', bgImage: TEX.darkwood, bgInk: '#fbe9c6', bgSub: '#d9b27a', card: '#4a2a16', card2: '#5a341c', line: '#e7b25a33', ink: '#fbe9c6', sub: '#d9b27a', sub2: '#f0d3a0', accent: '#e8a73a', accent2: '#c8401f', onAccent: '#2a170c', onAccent2: '#fff0dc', input: '#00000033', sheet: '#3a2112', nav: '#2a170cf0', navInk: '#d9b27a', navActive: '#e8a73a', track: '#00000066' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Fraunces:ital,opsz,wght@1,9..144,900', 'Bagel+Fat+One', 'Work+Sans:wght@400;500;700'], logo: 'Fraunces', display: 'Bagel Fat One', body: 'Work Sans', upper: false, displayAdjust: 0.5 },
     card: 'sleeve', radius: 12, meter: { kind: 'vinyl', variant: 'record' }, streak: 'default',
-    hero: { src: A + 'record-store/album-sunset.webp', frame: 'sleeve', wordmark: true },
-    decor: [A + 'record-store/album-sunset.webp', A + 'record-store/album-rainbow.webp'],
+    hero: { src: A + 'record-store/album-sunset.jpg', frame: 'sleeve', wordmark: true },
+    decor: [A + 'record-store/album-sunset.jpg', A + 'record-store/album-rainbow.webp'],
     preview: A + 'record-store/preview-sidea.webp', swatches: ['#2a170c', '#c8401f', '#e8a73a', '#f0d3a0', '#fbe9c6'],
   },
   {
@@ -88,7 +88,7 @@ export const EDITIONS: Edition[] = [
     palette: dark({ bg: '#1c100a', bgImage: TEX.darkwood, bgInk: '#f6e3c4', bgSub: '#c9a27a', card: '#2c1a10', card2: '#3a2416', line: '#e0872f33', ink: '#f6e3c4', sub: '#c9a27a', sub2: '#e8cfaa', accent: '#e0872f', accent2: '#f0c46a', onAccent: '#1c100a', onAccent2: '#1c100a', sheet: '#24150c', nav: '#1c100af0', navInk: '#c9a27a', navActive: '#e0872f' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Shrikhand', 'Abril+Fatface', 'Work+Sans:wght@400;500;700'], logo: 'Shrikhand', display: 'Abril Fatface', body: 'Work Sans', upper: false, displayAdjust: 0.48 },
     card: 'rounded', radius: 16, meter: { kind: 'vinyl', variant: 'glow' }, streak: 'default',
-    hero: { src: A + 'record-store/hero-afterhours.webp', frame: 'sleeve', wordmark: true },
+    hero: { src: A + 'record-store/hero-afterhours.jpg', frame: 'sleeve', wordmark: true },
     preview: A + 'record-store/preview-afterhours.webp', swatches: ['#1c100a', '#5a2a14', '#e0872f', '#f0c46a', '#f6e3c4'],
   },
 
@@ -110,7 +110,7 @@ export const EDITIONS: Edition[] = [
     palette: light({ bg: '#e9dfc4', bgImage: TEX.sky, card: '#f6eed8', card2: '#ece0bf', line: '#5a4a2a33', ink: '#33301f', sub: '#6f6648', sub2: '#4c4630', accent: '#b5562a', accent2: '#e0a33a', input: '#fffaf0', sheet: '#f4ebd2', nav: '#6b4a2b', navInk: '#efdcb6', navActive: '#ffd27a', track: '#33301f18', good: '#4a7a3a' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Kaushan+Script', 'Arvo:wght@400;700', 'Nunito+Sans:wght@400;600;700'], logo: 'Kaushan Script', display: 'Arvo', body: 'Nunito Sans', upper: false, displayWeight: 700, displayAdjust: 0.5 },
     card: 'parchment', radius: 10, meter: { kind: 'sign' }, streak: 'stamp',
-    hero: { src: A + 'national-park/hero-campfire.webp', frame: 'bleed', wordmark: true },
+    hero: { src: A + 'national-park/hero-campfire.jpg', frame: 'bleed', wordmark: true },
     preview: A + 'national-park/preview-campfire.webp', swatches: ['#e9b23a', '#3d6b3a', '#b5562a', '#6fa8c8', '#f6eed8'],
   },
   {
@@ -120,7 +120,7 @@ export const EDITIONS: Edition[] = [
     palette: dark({ bg: '#18271d', bgImage: TEX.forest, bgInk: '#efe4c6', bgSub: '#b8b08c', card: '#243a2b', card2: '#2c4634', line: '#d9c79a33', ink: '#efe4c6', sub: '#b8b08c', sub2: '#d6cba6', accent: '#d9832f', accent2: '#e8c46a', onAccent: '#1a1408', onAccent2: '#1a1408', sheet: '#1f3225', nav: '#152219f2', navInk: '#b8b08c', navActive: '#e8c46a' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Yellowtail', 'Alfa+Slab+One', 'Barlow:wght@400;500;600'], logo: 'Yellowtail', display: 'Alfa Slab One', body: 'Barlow', upper: true, displayAdjust: 0.5, displayTracking: '0.02em' },
     card: 'rounded', radius: 12, meter: { kind: 'ring', style: 'badge', icon: 'mountain' }, streak: 'stamp',
-    hero: { src: A + 'national-park/hero-outdoors.webp', frame: 'window', wordmark: true },
+    hero: { src: A + 'national-park/hero-outdoors.jpg', frame: 'window', wordmark: true },
     preview: A + 'national-park/preview-outdoors.webp', swatches: ['#18271d', '#3d5a3a', '#d9832f', '#e8c46a', '#efe4c6'],
   },
 
@@ -133,7 +133,7 @@ export const EDITIONS: Edition[] = [
     fonts: { google: ['Playfair+Display:ital,wght@0,600;1,700;1,800', 'Lora:wght@400;600', 'Libre+Baskerville:wght@700', 'Lato:wght@600;700'], logo: 'Playfair Display', display: 'Playfair Display', body: 'Lora', upper: false, displayWeight: 700 },
     card: 'postcard', radius: 12, meter: { kind: 'journey', style: 'coast', stops: ['Sorrento', 'Ravello', 'Praiano', 'Positano', 'Amalfi'] }, streak: 'default',
     hero: { src: A + 'italian-riviera/poster.jpg', frame: 'postcard', wordmark: true },
-    decor: [A + 'italian-riviera/postcard.webp'],
+    decor: [A + 'italian-riviera/postcard.jpg'],
     preview: A + 'italian-riviera/preview-dolce.webp', swatches: ['#123757', '#2f6fa0', '#e8b830', '#b8322a', '#f7edd3', '#6b7a3a'],
   },
   {
@@ -143,7 +143,7 @@ export const EDITIONS: Edition[] = [
     palette: light({ bg: '#dfeef3', bgImage: TEX.sky, card: '#fffaf0', card2: '#f6eed8', line: '#2a5a8033', ink: '#1f3a55', sub: '#5c7086', sub2: '#34506b', accent: '#2f6fa0', accent2: '#e8b830', onAccent: '#ffffff', input: '#ffffff', sheet: '#fdf7ea', nav: '#fffaf0', navInk: '#5c7086', navActive: '#2f6fa0', track: '#1f3a5518', good: '#5a8a3a' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Cormorant+Garamond:ital,wght@1,600;1,700', 'Great+Vibes', 'Lato:wght@400;700'], logo: 'Great Vibes', display: 'Cormorant Garamond', body: 'Lato', upper: false, displayWeight: 700, displayAdjust: 0.46 },
     card: 'rounded', radius: 18, meter: { kind: 'gauge', variant: 'lemon' }, streak: 'default',
-    hero: { src: A + 'italian-riviera/hero-amalfi.webp', frame: 'bleed', wordmark: true },
+    hero: { src: A + 'italian-riviera/hero-amalfi.jpg', frame: 'bleed', wordmark: true },
     preview: A + 'italian-riviera/preview-amalfi.webp', swatches: ['#2f6fa0', '#e8b830', '#e0882a', '#3d7a4a', '#fffaf0'],
   },
   {
@@ -153,7 +153,7 @@ export const EDITIONS: Edition[] = [
     palette: light({ bg: '#2a5d8c', bgImage: TEX.riviera, bgInk: '#fdf4dc', bgSub: '#e9d8a8', card: '#fbf2dc', card2: '#f1e3bf', line: '#2a5d8c33', ink: '#1e3a5a', sub: '#5d6f84', sub2: '#33506e', accent: '#c0392b', accent2: '#2a5d8c', onAccent: '#fff6e6', onAccent2: '#ffffff', input: '#fffaf0', sheet: '#f8eed4', nav: '#fbf2dc', navInk: '#5d6f84', navActive: '#c0392b', track: '#1e3a5a18' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Lobster+Two:ital,wght@1,700', 'Libre+Baskerville:ital,wght@0,400;1,400;0,700', 'Libre+Franklin:wght@400;600'], logo: 'Lobster Two', display: 'Libre Baskerville', body: 'Libre Franklin', upper: false, displayAdjust: 0.5, displayWeight: 700 },
     card: 'postcard', radius: 6, meter: { kind: 'ring', style: 'stamp', icon: 'heart' }, streak: 'stamp',
-    hero: { src: A + 'italian-riviera/hero-postcards.webp', frame: 'postcard', wordmark: true },
+    hero: { src: A + 'italian-riviera/hero-postcards.jpg', frame: 'postcard', wordmark: true },
     preview: A + 'italian-riviera/preview-postcards.webp', swatches: ['#2a5d8c', '#e8b830', '#c0392b', '#3d6b4a', '#fbf2dc'],
   },
 
@@ -176,7 +176,7 @@ export const EDITIONS: Edition[] = [
     palette: dark({ bg: '#0e1730', bgImage: `${TEX.stars}, linear-gradient(180deg,#14224a,#0b1226)`, card: '#1a2648', card2: '#22305a', line: '#f0a83a33', ink: '#f5ead2', sub: '#a9b3cc', sub2: '#d6dbe8', bgInk: '#f5ead2', bgSub: '#a9b3cc', accent: '#f08a2c', accent2: '#f4c25a', onAccent: '#1a0f08', onAccent2: '#1a0f08', sheet: '#131e3c', nav: '#0b1226f2', navInk: '#a9b3cc', navActive: '#f4c25a' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Righteous', 'Exo+2:wght@400;600;700'], logo: 'Righteous', display: 'Righteous', body: 'Exo 2', upper: false, displayAdjust: 0.52 },
     card: 'chrome', radius: 20, meter: { kind: 'gauge', variant: 'thin' }, streak: 'odometer',
-    hero: { src: A + 'space-age/hero-mission.jpg', frame: 'window', wordmark: false, focus: '50% 70%' },
+    hero: { src: A + 'space-age/hero-cosmic.jpg', frame: 'window', wordmark: true, focus: '50% 50%' },
     preview: A + 'space-age/preview-cosmic.webp', swatches: ['#0e1730', '#1a2648', '#f08a2c', '#f4c25a', '#f5ead2'],
   },
   {
@@ -186,7 +186,7 @@ export const EDITIONS: Edition[] = [
     palette: dark({ bg: '#0c0d14', bgImage: TEX.stars, card: '#171a26', card2: '#20243a', line: '#e0612a33', ink: '#f3e6cc', sub: '#a8a49a', sub2: '#d9d1bd', bgInk: '#f3e6cc', bgSub: '#a8a49a', accent: '#e0612a', accent2: '#3a8fa8', onAccent: '#fff', onAccent2: '#fff', sheet: '#12141f', nav: '#0c0d14f2', navInk: '#a8a49a', navActive: '#e0612a' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Shrikhand', 'Audiowide', 'Space+Grotesk:wght@400;500;700'], logo: 'Shrikhand', display: 'Audiowide', body: 'Space Grotesk', upper: true, displayAdjust: 0.48 },
     card: 'rounded', radius: 22, meter: { kind: 'gauge', variant: 'dial' }, streak: 'odometer',
-    hero: { src: A + 'space-age/hero-future77.webp', frame: 'window', wordmark: true },
+    hero: { src: A + 'space-age/hero-future77.jpg', frame: 'window', wordmark: true },
     preview: A + 'space-age/preview-future77.webp', swatches: ['#0c0d14', '#e0612a', '#f0e3c8', '#3a8fa8', '#20243a'],
   },
 
@@ -199,7 +199,7 @@ export const EDITIONS: Edition[] = [
     fonts: { google: ['Yellowtail', 'Alfa+Slab+One', 'Kaushan+Script', 'Barlow:wght@400;500;600', 'Oswald:wght@500;600', 'Roboto+Slab:wght@700'], logo: 'Yellowtail', display: 'Alfa Slab One', body: 'Barlow', upper: false, displayAdjust: 0.5 },
     card: 'ticket', radius: 8, meter: { kind: 'gauge', variant: 'speedo' }, streak: 'neon',
     hero: { src: A + 'americana/hero-route66.jpg', frame: 'bleed', wordmark: false },
-    decor: [A + 'americana/diner.webp'],
+    decor: [A + 'americana/diner.jpg'],
     preview: A + 'americana/preview-route66.webp', swatches: ['#c8191f', '#2a9a9a', '#f6ead2', '#1a1a1a', '#d7dde2'],
   },
   {
@@ -209,7 +209,7 @@ export const EDITIONS: Edition[] = [
     palette: dark({ bg: '#140708', bgImage: `radial-gradient(ellipse at 50% -10%, rgba(255,60,60,.25), transparent 55%), linear-gradient(180deg,#24090b,#0d0405)`, card: '#22090c', card2: '#2e0d11', line: '#ff3b3b44', ink: '#ffeede', sub: '#d9a59a', sub2: '#f2cfc4', bgInk: '#ffeede', bgSub: '#d9a59a', accent: '#ff3b3b', accent2: '#35d0c8', onAccent: '#1a0405', onAccent2: '#05201e', sheet: '#1a0709', nav: '#0d0405f2', navInk: '#d9a59a', navActive: '#ff5a5a' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Monoton', 'Lilita+One', 'Barlow:wght@400;500;600'], logo: 'Monoton', display: 'Lilita One', body: 'Barlow', upper: false, displayAdjust: 0.52, logoSize: 40 },
     card: 'neon', radius: 16, meter: { kind: 'gauge', variant: 'neon' }, streak: 'neon',
-    hero: { src: A + 'americana/diner.webp', frame: 'neon', wordmark: true },
+    hero: { src: A + 'americana/diner.jpg', frame: 'neon', wordmark: true },
     preview: A + 'americana/preview-diner.webp', swatches: ['#140708', '#ff3b3b', '#35d0c8', '#f6ead2', '#1a1a1a'],
   },
   {
@@ -219,7 +219,7 @@ export const EDITIONS: Edition[] = [
     palette: dark({ bg: '#2a1830', bgImage: TEX.dusk, card: '#fbefdc', card2: '#f2e0c2', line: '#5a2a4033', ink: '#341a2a', sub: '#7a5a68', sub2: '#4c2c3c', bgInk: '#fff1e2', bgSub: '#f0c8c8', accent: '#d42a3a', accent2: '#1f6f7a', onAccent: '#fff4ea', onAccent2: '#ffffff', input: '#fffaf2', sheet: '#f9ecd8', nav: '#1c1022f2', navInk: '#f0c8c8', navActive: '#ff6a6a', track: '#341a2a18' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Pacifico', 'Kaushan+Script', 'Roboto+Slab:wght@400;600'], logo: 'Pacifico', display: 'Kaushan Script', body: 'Roboto Slab', upper: false, displayAdjust: 0.5 },
     card: 'ticket', radius: 10, meter: { kind: 'gauge', variant: 'dial' }, streak: 'neon',
-    hero: { src: A + 'americana/hero-sunset.webp', frame: 'bleed', wordmark: false, focus: '50% 30%' },
+    hero: { src: A + 'americana/hero-sunset.jpg', frame: 'bleed', wordmark: false, focus: '50% 30%' },
     preview: A + 'americana/preview-sunset.webp', swatches: ['#a8202e', '#1f6f7a', '#fbefdc', '#1c1022', '#e06a7a'],
   },
 
@@ -231,7 +231,7 @@ export const EDITIONS: Edition[] = [
     palette: dark({ bg: '#1d1b1a', bgImage: TEX.film, card: '#2a2725', card2: '#34302d', line: '#e9dcc433', ink: '#efe6d6', sub: '#a59d90', sub2: '#d6ccba', bgInk: '#efe6d6', bgSub: '#a59d90', accent: '#d08a8a', accent2: '#b9a26a', onAccent: '#1d1b1a', onAccent2: '#1d1b1a', sheet: '#24211f', nav: '#141312f2', navInk: '#a59d90', navActive: '#efe6d6' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Homemade+Apple', 'Special+Elite', 'Courier+Prime:wght@400;700'], logo: 'Homemade Apple', display: 'Special Elite', body: 'Courier Prime', upper: false, logoSize: 40 },
     card: 'film', radius: 2, meter: { kind: 'film' }, streak: 'typewriter',
-    hero: { src: A + 'indie-film/hero-frames.webp', frame: 'filmframe', wordmark: true },
+    hero: { src: A + 'indie-film/hero-frames.jpg', frame: 'filmframe', wordmark: true },
     preview: A + 'indie-film/preview-frames.webp', swatches: ['#1d1b1a', '#5a5048', '#8a7a6a', '#d08a8a', '#efe6d6'],
   },
   {
@@ -241,7 +241,7 @@ export const EDITIONS: Edition[] = [
     palette: light({ bg: '#d9d2c4', bgImage: TEX.filmLight, card: '#ece6da', card2: '#e2dacb', line: '#3a3a2a22', ink: '#2c2a24', sub: '#77705f', sub2: '#4c483c', accent: '#5d6447', accent2: '#a9786a', onAccent: '#f4f0e6', input: '#f6f2ea', sheet: '#ebe4d6', nav: '#2c2a24', navInk: '#bdb5a2', navActive: '#ece6da', track: '#2c2a2418' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Reenie+Beanie', 'Cormorant+Garamond:wght@500;600;700', 'Karla:wght@400;500;700'], logo: 'Reenie Beanie', display: 'Cormorant Garamond', body: 'Karla', upper: false, displayWeight: 600, displayAdjust: 0.46 },
     card: 'rounded', radius: 4, meter: { kind: 'ring', style: 'minimal', icon: 'mountain' }, streak: 'typewriter',
-    hero: { src: A + 'indie-film/hero-quiet.webp', frame: 'filmframe', wordmark: true },
+    hero: { src: A + 'indie-film/hero-quiet.jpg', frame: 'filmframe', wordmark: true },
     preview: A + 'indie-film/preview-quiet.webp', swatches: ['#2c2a24', '#5d6447', '#a9786a', '#c9b9a0', '#ece6da'],
   },
 
@@ -262,7 +262,7 @@ export const EDITIONS: Edition[] = [
     palette: dark({ bg: '#07130f', bgImage: TEX.deco, card: '#0f2119', card2: '#142c21', line: '#c9a24d66', ink: '#f1e4bd', sub: '#b6a272', sub2: '#ddcc9c', bgInk: '#f1e4bd', bgSub: '#b6a272', accent: '#c9a24d', accent2: '#8fbf9a', onAccent: '#07130f', onAccent2: '#07130f', sheet: '#0b1a14', nav: '#050e0bf2', navInk: '#b6a272', navActive: '#e3c46e', good: '#c9a24d' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Poiret+One', 'Marcellus+SC', 'Raleway:wght@400;500;700'], logo: 'Poiret One', display: 'Marcellus SC', body: 'Raleway', upper: false, displayTracking: '0.06em', displayAdjust: 0.5 },
     card: 'deco', radius: 0, meter: { kind: 'deco', variant: 'diamond' }, streak: 'deco',
-    hero: { src: A + 'art-deco/hero-emerald.webp', frame: 'deco', wordmark: true },
+    hero: { src: A + 'art-deco/hero-emerald.jpg', frame: 'deco', wordmark: true },
     preview: A + 'art-deco/preview-emerald.webp', swatches: ['#07130f', '#0f2119', '#c9a24d', '#8fbf9a', '#f1e4bd'],
   },
 
@@ -274,7 +274,7 @@ export const EDITIONS: Edition[] = [
     palette: dark({ bg: '#2a1d55', bgImage: TEX.pixelNight, card: '#f3e2b8', card2: '#e8d29e', line: '#3a2a5a', ink: '#2a1d3a', sub: '#6a5a7a', sub2: '#433456', bgInk: '#fff4d6', bgSub: '#d6c6f0', accent: '#e0443a', accent2: '#f2b23a', onAccent: '#fff4e0', onAccent2: '#2a1d3a', input: '#fff8e4', sheet: '#f3e2b8', nav: '#1d1440', navInk: '#d6c6f0', navActive: '#f2b23a', track: '#2a1d3a33', good: '#4a9a4a' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Press+Start+2P', 'Pixelify+Sans:wght@400;600;700', 'Silkscreen'], logo: 'Press Start 2P', display: 'Press Start 2P', body: 'Pixelify Sans', upper: true, displayAdjust: 0.36, logoSize: 28 },
     card: 'pixel', radius: 0, meter: { kind: 'pixel', variant: 'hearts' }, streak: 'pixel',
-    hero: { src: A + 'pixel-adventure/hero-cozy.webp', frame: 'pixel', wordmark: true, pixelated: true },
+    hero: { src: A + 'pixel-adventure/scene-cozy.png', frame: 'pixel', wordmark: true, pixelated: true },
     preview: A + 'pixel-adventure/preview-cozy.webp', swatches: ['#2a1d55', '#4a9a4a', '#f2b23a', '#e0443a', '#f3e2b8'],
   },
   {
@@ -284,7 +284,7 @@ export const EDITIONS: Edition[] = [
     palette: light({ bg: '#6fb4e8', bgImage: TEX.pixelDay, bgInk: '#1d2a5a', bgSub: '#2c3d70', card: '#fff1c4', card2: '#f7e2a0', line: '#1d2a5a', ink: '#1d2a5a', sub: '#4a5a8a', sub2: '#2c3d70', accent: '#e8384a', accent2: '#2a5ad0', onAccent: '#ffffff', onAccent2: '#ffffff', input: '#fffbe8', sheet: '#fff1c4', nav: '#1d2a5a', navInk: '#c9d6ff', navActive: '#ffd84a', track: '#1d2a5a22', good: '#2f9a3a' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Pixelify+Sans:wght@400;600;700', 'Silkscreen:wght@400;700'], logo: 'Pixelify Sans', display: 'Silkscreen', body: 'Pixelify Sans', upper: true, displayAdjust: 0.44, displayWeight: 700, logoSize: 46 },
     card: 'pixel', radius: 0, meter: { kind: 'pixel', variant: 'bigheart' }, streak: 'pixel',
-    hero: { src: A + 'pixel-adventure/hero-player2.webp', frame: 'pixel', wordmark: true, pixelated: true },
+    hero: { src: A + 'pixel-adventure/scene-player2.png', frame: 'pixel', wordmark: true, pixelated: true },
     preview: A + 'pixel-adventure/preview-player2.webp', swatches: ['#6fb4e8', '#7cc46a', '#ffd84a', '#e8384a', '#1d2a5a'],
   },
 ];

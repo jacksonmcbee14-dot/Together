@@ -31,7 +31,7 @@ export function cssVars(e: Edition): Record<string, string> {
   const p = e.palette;
   const f = e.fonts;
   return {
-    '--t-print-grain': noise(0.28, '0 0 0', 0.72), '--t-paper-grain': noise(0.37, '0 0 0', 0.86),
+    '--t-print-grain': noise(0.28, '0 0 0', 0.72), '--t-paper-grain': noise(0.24, '0.36 0.19 0.06', 0.86),
     '--t-bg': p.bg, '--t-bg-image': p.bgImage ?? 'none', '--t-bg-ink': p.bgInk, '--t-bg-sub': p.bgSub,
     '--t-card': p.card, '--t-card2': p.card2, '--t-line': p.line, '--t-ink': p.ink, '--t-sub': p.sub, '--t-sub2': p.sub2,
     '--t-accent': p.accent, '--t-accent2': p.accent2, '--t-on-accent': p.onAccent, '--t-on-accent2': p.onAccent2,

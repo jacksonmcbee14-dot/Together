@@ -210,7 +210,7 @@ export function ScrapbookHome({ onNav, onOpenHeart }: LayoutProps) {
         <div className="flex items-center gap-2"><CalendarIcon size={26} /><SectionTitle className="text-[30px]">Weekly Challenges</SectionTitle></div>
         <div className="mt-3 flex gap-3">
           <div className="min-w-0 flex-1"><WeekChecklist onNav={onNav} /></div>
-          <img src={img('themes/scrapbook/polaroid-mountain.webp')} alt="" className="w-[34%] self-start rotate-3 shadow-md" />
+          <img src={img('themes/scrapbook/polaroid-mountain.jpg')} alt="" className="w-[34%] self-start rotate-3 shadow-md" />
         </div>
       </div>
 
@@ -236,7 +236,7 @@ export function ScrapbookHome({ onNav, onOpenHeart }: LayoutProps) {
         <div className="mt-2 flex items-center gap-3">
           <div className="flex-1"><StreakNumber n={s.streak.streak} style="handwritten" /><span className="ml-2 text-3xl" style={{ fontFamily: 'var(--t-font-display)' }}>Days</span>
             <p className="mt-1 text-xs text-sub">{s.streak.freezeUsedThisWeek ? 'Freeze used this week' : 'Freeze available this week'}</p></div>
-          <img src={img('themes/scrapbook/polaroid-campfire.webp')} alt="" className="w-[38%] -rotate-3 shadow-md" />
+          <img src={img('themes/scrapbook/polaroid-campfire.jpg')} alt="" className="w-[38%] -rotate-3 shadow-md" />
         </div>
         <div className="mt-3"><TogetherAction /></div>
       </div>
@@ -288,12 +288,12 @@ export function AmericanaHome({ onNav, onOpenHeart }: LayoutProps) {
         <p className="mb-3 -rotate-1 text-[26px] text-pink" style={{ fontFamily: "'Kaushan Script', cursive" }}>{vocab.challenge}</p>
         <div className="flex gap-2">
           <div className="min-w-0 flex-1"><WeekChecklist onNav={onNav} /></div>
-          <img src={img('themes/americana/mesa.webp')} alt="" className="w-[36%] self-start mix-blend-multiply" />
+          <img src={img('themes/americana/mesa.jpg')} alt="" className="w-[36%] self-start mix-blend-multiply" />
         </div>
       </div>
       <div className="card"><TogetherAction /></div>
       <div className="card"><p className="label mb-1">{vocab.feed}</p><FeedList n={5} onOpenHeart={onOpenHeart} /></div>
-      <img src={img('themes/americana/road-car.webp')} alt="" className="w-full rounded-lg opacity-90" />
+      <img src={img('themes/americana/road-car.jpg')} alt="" className="w-full rounded-lg opacity-90" />
     </div>
   );
 }
@@ -319,7 +319,7 @@ export function RecordHome({ onNav, onOpenHeart }: LayoutProps) {
           <Gear onNav={onNav} className="!border-[#e7a32b] !bg-transparent !text-[#fbeed3]" />
         </div>
       </div>
-      <div style={{ zoom: 1.3 }}><MeterVisual spec={edition.meter} warmth={s.warmth} idx={s.meter.idx} name={s.meter.name} /></div>
+      <div><MeterVisual spec={edition.meter} warmth={s.warmth} idx={s.meter.idx} name={s.meter.name} /></div>
       <div className="surface flex items-center rounded-2xl bg-[#f3e4c4] px-4 py-3" style={{ boxShadow: '0 8px 18px -10px rgba(0,0,0,.7)' }}>
         <FlameIcon size={30} className="text-pink" />
         <div className="ml-2 flex-1"><p className="text-xs font-bold">Together Streak</p><p className="text-2xl" style={{ fontFamily: "'Fraunces', serif", fontWeight: 900 }}>{s.streak.streak} Days</p></div>
@@ -371,7 +371,7 @@ export function RivieraHome({ onNav, onOpenHeart }: LayoutProps) {
       <div className="card">
         <p className="text-[26px] italic" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 800 }}>{vocab.feed}</p>
         <FeedList n={5} onOpenHeart={onOpenHeart} />
-        <img src={img('themes/italian-riviera/postcard.webp')} alt="" className="mx-auto mt-3 w-[80%] rotate-2 shadow-lg" />
+        <img src={img('themes/italian-riviera/postcard.jpg')} alt="" className="mx-auto mt-3 w-[80%] rotate-2 shadow-lg" />
       </div>
     </div>
   );
@@ -417,7 +417,7 @@ export function ParkHome({ onNav, onOpenHeart }: LayoutProps) {
           <p className="display mt-1 text-[22px] text-[#efe2c2]">{s.challengeDef.title}</p>
           <p className="mt-1 text-sm text-[#cdbf9a]">{s.challenge?.completed_at ? 'Complete' : `${s.challenge?.progress ?? 0} / ${s.challengeDef.target}`}</p>
         </div>
-        <img src={img('themes/national-park/campfire.webp')} alt="" className="h-28 w-[42%] object-cover" />
+        <img src={img('themes/national-park/campfire.jpg')} alt="" className="h-28 w-[42%] object-cover" />
         <ArrowIcon className="absolute right-2 text-[#efe2c2]" />
       </button>
       <QuickTiles onNav={onNav} style="pill" />
@@ -505,7 +505,7 @@ export function BoardAHome({ onNav, onLog, onOpenHeart }: LayoutProps) {
         <span className="surface inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1.5 text-sm font-bold"><StarIcon size={16} filled className="text-orange" />{s.level.xp.toLocaleString()} XP</span>
       </div>
       <div className="edition-art-panel" data-frame={h?.frame ?? "deco"}>
-        {h && <img src={img(h.src)} alt="" className={`edition-art block aspect-[4/3.1] w-full object-cover ${h.pixelated ? 'pixelated' : ''}`} style={{ objectPosition: h.focus ?? '50% 35%' }} />}
+        {h && <img src={img(h.src)} alt="" className={`edition-art block w-full object-cover ${h.pixelated ? 'pixelated' : ''}`} style={{ objectPosition: h.focus ?? '50% 35%' }} />}
         <div className="edition-meter surface p-3">
           <MeterVisual spec={edition.meter} warmth={s.warmth} idx={s.meter.idx} name={s.meter.name} />
         </div>
@@ -534,7 +534,7 @@ function Medallion() {
   const f = Math.min(1, s.warmth / METER_MAX);
   const R = 120, C = 2 * Math.PI * R;
   if (edition.meter.kind === 'gauge' || edition.meter.kind === 'deco' || edition.meter.kind === 'pixel' || edition.meter.kind === 'vinyl') {
-    return <div className="edition-art-panel" data-frame={edition.hero?.frame ?? "deco"}>{edition.hero && <img src={img(edition.hero.src)} alt="" className="edition-art block aspect-[2/1] w-full object-cover" style={{ objectPosition: edition.hero.focus ?? "50% 35%" }} />}<div className="edition-meter surface p-3"><MeterVisual spec={edition.meter} warmth={s.warmth} idx={s.meter.idx} name={s.meter.name} /></div></div>;
+    return <div className="edition-art-panel" data-frame={edition.hero?.frame ?? "deco"}>{edition.hero && <img src={img(edition.hero.src)} alt="" className="edition-art block w-full object-cover" style={{ objectPosition: edition.hero.focus ?? "50% 35%" }} />}<div className="edition-meter surface p-3"><MeterVisual spec={edition.meter} warmth={s.warmth} idx={s.meter.idx} name={s.meter.name} /></div></div>;
   }
   return (
     <div className="relative mx-auto aspect-square w-[78%]">

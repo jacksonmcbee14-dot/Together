@@ -67,7 +67,7 @@ export function ChoreRow({ o, actions, compact = false }: { o: Occurrence; actio
   if (o.done) {
     return (
       <div className="flex min-h-12 items-center gap-3 py-2">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-pink text-on-accent"><CheckIcon size={16} /></span>
+        <span className="theme-check flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-pink text-on-accent"><CheckIcon size={16} /></span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sub line-through">{o.chore.name}</span>
           <span className="block text-xs text-sub">{s.nameOf(o.done.done_by)}{o.done.covered ? ` covered for ${s.nameOf(o.done.assigned_to ?? '')}` : ' did it'}</span>
@@ -80,7 +80,7 @@ export function ChoreRow({ o, actions, compact = false }: { o: Occurrence; actio
     <div className="py-2">
       <div className="flex items-center gap-3">
         <motion.button whileTap={{ scale: 0.85 }} aria-label={`Done: ${o.chore.name}`} onClick={() => actions.complete(o)}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-line text-transparent active:border-pink">
+          className="theme-check flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-line text-transparent active:border-pink">
           <CheckIcon size={18} />
         </motion.button>
         <span className="min-w-0 flex-1">
@@ -239,7 +239,7 @@ function AddChores({ open, onClose }: { open: boolean; onClose: () => void }) {
                 return (
                   <div key={c.name} className="flex min-h-12 items-center gap-3 py-1.5">
                     <button aria-pressed={!!p} onClick={() => toggle(c.name, c.freq, c.days)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
-                      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-2 ${p ? 'border-pink bg-pink text-on-accent' : 'border-line text-transparent'}`}><CheckIcon size={14} /></span>
+                      <span className={`theme-check flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-2 ${p ? 'border-pink bg-pink text-on-accent' : 'border-line text-transparent'}`}><CheckIcon size={14} /></span>
                       <span className="min-w-0"><span className="block">{c.name}</span>
                         <span className="block text-xs text-sub">{p ? `${freqLabel({ freq: p.freq, days: p.days, once_on: p.once_on })} · ${p.owner === 'either' ? 'Either of us' : p.owner === 'alternate' ? 'Alternate' : s.nameOf(p.assignee ?? '')}` : have ? 'Already on your list' : freqLabel({ freq: c.freq, days: c.days ?? [], once_on: null })}</span></span>
                     </button>

@@ -78,7 +78,7 @@ function List({ onLog }: { onLog: (p: LogPreset) => void }) {
               <motion.div key={g.id} layout initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}
                 className="flex items-center gap-3 border-b border-line/60 px-3 last:border-0">
                 <button onClick={() => toggle(g.id, !g.checked)} className="flex h-12 w-11 shrink-0 items-center justify-center" aria-label={g.checked ? 'Uncheck' : 'Check'}>
-                  <span className={`flex h-7 w-7 items-center justify-center rounded-full border-2 ${g.checked ? 'border-pink bg-pink text-on-accent' : 'border-line text-transparent'}`}><CheckIcon size={15} /></span>
+                  <span className={`theme-check flex h-7 w-7 items-center justify-center rounded-full border-2 ${g.checked ? 'border-pink bg-pink text-on-accent' : 'border-line text-transparent'}`}><CheckIcon size={15} /></span>
                 </button>
                 <button className="min-w-0 flex-1 py-2.5 text-left" onClick={() => toggle(g.id, !g.checked)}>
                   <p className={`truncate ${g.checked ? 'text-sub line-through' : 'font-medium'}`}>{g.name}{g.qty && <span className="font-normal text-sub"> · {g.qty}</span>}</p>
