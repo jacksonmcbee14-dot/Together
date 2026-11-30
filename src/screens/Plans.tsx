@@ -46,7 +46,7 @@ function PlansHub() {
   };
   return (
     <div className="space-y-4">
-      <ScreenHeader title="Plans" />
+      <ScreenHeader title="Dates" />
       <div className="card space-y-3">
         <p className="display text-[26px]">Pick our night</p>
         <p className="text-sm text-sub2">Five ideas, two private picks, one match.</p>

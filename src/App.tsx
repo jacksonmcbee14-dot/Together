@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useStore } from './state/store';
@@ -7,7 +7,7 @@ import * as api from './lib/api';
 import Auth from './screens/Auth';
 import Pair from './screens/Pair';
 import StagePicker from './screens/StagePicker';
-import Home from './screens/Home';
+const Home = lazy(() => import('./screens/Home'));
 import Chores from './screens/Chores';
 import Today from './screens/Today';
 import Plans from './screens/Plans';
@@ -15,9 +15,9 @@ import Memories from './screens/Memories';
 import Study from './screens/Study';
 import More from './screens/More';
 import QuickAdd from './components/QuickAdd';
-import Groceries from './screens/Groceries';
-import Weekly from './screens/Weekly';
-import Settings from './screens/Settings';
+const Groceries = lazy(() => import('./screens/Groceries'));
+const Weekly = lazy(() => import('./screens/Weekly'));
+const Settings = lazy(() => import('./screens/Settings'));
 import ThemeGallery, { PreviewBar } from './screens/ThemeGallery';
 import LogHeart, { type LogPreset } from './screens/LogHeart';
 import TabBar, { type Tab } from './components/TabBar';
@@ -35,7 +35,7 @@ const readRoute = (): { route: Route; sub: string[] } => {
   const r = (parts[0] === 'home' ? 'today' : parts[0]) as Route;
   return ROUTES.includes(r) ? { route: r, sub: parts.slice(1) } : { route: 'today', sub: [] };
 };
-const tabFor = (r: Route): Tab => (r === 'today' || r === 'plans' || r === 'memories' ? r : 'more');
+const tabFor = (r: Route): Tab => (r === 'today' || r === 'plans' ? r : r === 'hearts' || r === 'memories' || r === 'weekly' ? 'hearts' : 'more');
 
 export default function App() {
   const s = useStore();
@@ -56,6 +56,7 @@ export default function App() {
   }, [s.coupleId]);
 
   const go = (r: Route) => {
+    if (route === r && !sub.length) { scrollTop(); return; }
     location.hash = `#/${r}`;
     scrollTop();
   };
@@ -75,6 +76,7 @@ export default function App() {
   return (
     <div className="mx-auto min-h-full max-w-[480px]">
       <main className="safe-top px-4 pb-32">
+        <Suspense fallback={<div className="card py-8 text-center text-sub" role="status">Opening…</div>}>
         <AnimatePresence initial={false}>
           <motion.div key={route + sub.join('/')} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} transition={{ duration: 0.12 }}>
             {route === 'today' && <Today />}
@@ -82,14 +84,15 @@ export default function App() {
             {route === 'memories' && <Memories sub={sub} />}
             {route === 'more' && <More />}
             {route === 'study' && <Study />}
-            {route === 'hearts' && <Home onSettings={() => go('settings')} onWeekly={() => go('weekly')} onNav={(r) => { location.hash = `#/${r}`; scrollTop(); }} onLog={() => openLog()} />}
+            {route === 'hearts' && <><div className="mb-3 grid grid-cols-2 gap-2"><button className="btn btn-ghost" onClick={() => go('memories')}>Our memories</button><button className="btn btn-ghost" onClick={() => go('settings')}>Settings & themes</button></div><Home onSettings={() => go('settings')} onWeekly={() => go('weekly')} onNav={(r) => { location.hash = `#/${r}`; scrollTop(); }} onLog={() => openLog()} /></>}
             {route === 'chores' && <Chores sub={sub} />}
             {route === 'groceries' && <Groceries onLog={openLog} />}
             {route === 'weekly' && <Weekly />}
             {route === 'settings' && <Settings onBack={() => go('more')} onThemes={() => go('themes')} />}
-            {route === 'themes' && <ThemeGallery onBack={() => go('settings')} onPreview={() => go('today')} />}
+            {route === 'themes' && <ThemeGallery onBack={() => go('settings')} onPreview={() => go('hearts')} />}
           </motion.div>
         </AnimatePresence>
+        </Suspense>
       </main>
       <TabBar tab={tabFor(route)} onTab={(t) => go(t)} onPlus={() => setAddOpen(true)} />
       <QuickAdd open={addOpen} onClose={() => setAddOpen(false)} onLogHeart={() => openLog()} />

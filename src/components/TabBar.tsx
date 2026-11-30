@@ -1,10 +1,10 @@
 // One bottom nav for every theme: same labels, same positions, same behavior. Styled by theme tokens.
 import { motion } from 'framer-motion';
 import { createPortal } from 'react-dom';
-import { MoreIcon, PlusIcon, StarIcon, SunIcon } from './Icons';
+import { HomeIcon, PlusIcon, HeartIcon, SunIcon } from './Icons';
 import { useTheme } from '../themes/ThemeProvider';
 
-export type Tab = 'today' | 'plans' | 'memories' | 'more';
+export type Tab = 'today' | 'plans' | 'more' | 'hearts';
 
 const CalendarHeart = ({ size = 24 }: { size?: number }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -27,16 +27,16 @@ export default function TabBar({ tab, onTab, onPlus }: { tab: Tab; onTab: (t: Ta
       style={{ background: 'var(--t-nav)', borderTop: '1px solid color-mix(in srgb, var(--t-nav-ink) 25%, transparent)' }}>
       <div className="mx-auto flex max-w-[480px] items-center px-2 pt-1.5 pb-1">
         {item('today', 'Today', SunIcon)}
-        {item('plans', 'Plans', CalendarHeart)}
+        {item('plans', 'Dates', CalendarHeart)}
         <div className="flex flex-1 justify-center">
-          <motion.button onClick={onPlus} aria-label="Add a date idea, note or photo"
+          <motion.button onClick={onPlus} aria-label="Quick add"
             className="tg-plus -mt-6 flex h-14 w-14 items-center justify-center rounded-full bg-pink text-on-accent"
             style={{ boxShadow: '0 8px 24px -4px color-mix(in srgb, var(--t-accent) 70%, transparent), 0 0 0 4px var(--t-bg)' }}>
             <PlusIcon size={28} />
           </motion.button>
         </div>
-        {item('memories', 'Memories', StarIcon)}
-        {item('more', 'More', MoreIcon)}
+        {item('more', 'Our Life', HomeIcon)}
+        {item('hearts', 'Us', HeartIcon)}
       </div>
     </nav>,
     document.body,

@@ -13,14 +13,14 @@ export default function More() {
   const rows: [string, string, string, typeof HeartIcon][] = [
     ['chores', 'Chores', chores ? `${chores} due today` : 'All caught up', ListIcon],
     ['study', 'Come, Follow Me', study.done ? 'Studied today' : study.week ? `“${study.week.title}”` : 'Tonight’s study', BookIcon],
-    ['hearts', 'Our meter & hearts', `${s.meter.name} · ${s.warmth}/400 · level ${s.level.level}`, HeartIcon],
+    ['memories', 'Our memories', 'Your dates, notes and photos', HeartIcon],
     ['groceries', 'Groceries & meals', `${s.groceries.filter((g) => !g.checked).length} on the list`, CartIcon],
     ['weekly', 'Rewards & challenge', s.challengeDef.title, TrophyIcon],
     ['settings', 'Settings & themes', 'Theme, reminders, your names', GearIcon],
   ];
   return (
     <div className="space-y-4">
-      <ScreenHeader title="More" />
+      <ScreenHeader title="Our Life" />
       <div className="card !p-1">
         {rows.map(([to, label, sub, Icon]) => (
           <button key={to} onClick={() => nav(to)} className="flex min-h-16 w-full items-center gap-3 border-b border-line px-3 text-left last:border-0">

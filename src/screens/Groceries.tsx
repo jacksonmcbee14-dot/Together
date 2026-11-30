@@ -24,7 +24,7 @@ export default function Groceries({ onLog }: { onLog: (p: LogPreset) => void }) 
 }
 
 function List({ onLog }: { onLog: (p: LogPreset) => void }) {
-  const { groceries, setGroceries, coupleId, uid, nameOf, colorOf } = useStore();
+  const { groceries, setGroceries, coupleId, uid, nameOf, colorOf, reloaders } = useStore();
   const [name, setName] = useState('');
   const [qty, setQty] = useState('');
   const [err, setErr] = useState('');
@@ -45,16 +45,16 @@ function List({ onLog }: { onLog: (p: LogPreset) => void }) {
   const toggle = async (id: string, checked: boolean) => {
     setGroceries((g) => g.map((x) => (x.id === id ? { ...x, checked, checked_at: checked ? new Date().toISOString() : null } : x)));
     buzz(10);
-    await api.setGroceryChecked(id, checked).catch((e) => setErr(String(e)));
+    await api.setGroceryChecked(id, checked).catch(async (e) => { setErr('Could not save that change. Please try again.'); await reloaders?.grocery_items().catch(() => setErr(String(e))); });
   };
   const remove = async (id: string) => {
     setGroceries((g) => g.filter((x) => x.id !== id));
-    await api.deleteGrocery(id).catch((e) => setErr(String(e)));
+    await api.deleteGrocery(id).catch(async (e) => { setErr('Could not remove this item. Please try again.'); await reloaders?.grocery_items().catch(() => setErr(String(e))); });
   };
   const clear = async () => {
     if (!coupleId) return;
     setGroceries((g) => g.filter((x) => !x.checked));
-    await api.clearChecked(coupleId).catch((e) => setErr(String(e)));
+    await api.clearChecked(coupleId).catch(async (e) => { setErr('Could not clear the list. Please try again.'); await reloaders?.grocery_items().catch(() => setErr(String(e))); });
   };
 
   return (

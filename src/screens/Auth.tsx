@@ -38,17 +38,17 @@ export default function Auth() {
           <HeartIcon size={40} className="-ml-4 mt-2 text-orange drop-shadow-[0_0_14px_var(--t-accent2)]" />
         </motion.div>
         <h1 className="logo text-[64px] leading-[0.9]">Together</h1>
-        <p className="mt-3 text-sub2">Small things, done for each other, every day.</p>
+        <p className="mt-3 text-sub2">Small things, done for each other, every day.</p><p className="mt-3 text-sm text-sub2">Plan your nights, share the little things, and keep life in sync.</p>
       </div>
 
       <button className="btn btn-ghost mb-3 min-h-12 w-full" onClick={() => setDemo(true)}>Try a date round first</button>
       <form onSubmit={submit} className="card space-y-3">
         <Segmented value={mode} onChange={(m) => { setMode(m); setErr(''); }} options={[{ key: 'signup', label: 'Sign up' }, { key: 'signin', label: 'Sign in' }]} />
         {mode === 'signup' && (
-          <input className="input" placeholder="First name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" />
+          <input className="input" aria-label="First name" placeholder="First name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" />
         )}
-        <input className="input" type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" inputMode="email" autoCapitalize="none" required />
-        <input className="input" type="password" placeholder="Password (6+ characters)" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} minLength={6} required />
+        <input className="input" type="email" aria-label="Email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" inputMode="email" autoCapitalize="none" required />
+        <input className="input" type="password" aria-label="Password" placeholder="Password (6+ characters)" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} minLength={6} required />
         <ErrorText>{err}</ErrorText>
         <button className="btn btn-pink w-full" disabled={busy}>{busy ? 'One sec…' : mode === 'signup' ? 'Create account' : 'Sign in'}</button>
       </form>

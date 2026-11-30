@@ -197,3 +197,9 @@ html[data-card='deco'] .tg-plus { border-radius: 0; clip-path: polygon(50% 0, 10
 /* Scrapbook: hand-hatched progress bars */
 html[data-family='scrapbook'] .tg-bar { border: 2px solid var(--t-ink); background: transparent; }
 html[data-family='scrapbook'] .tg-bar > div { background: repeating-linear-gradient(115deg, var(--t-accent) 0 3px, transparent 3px 6px) !important; }
+
+/* Everyday surfaces stay readable while each edition retains its own ink, color and art. */
+.today-welcome, .today-shortcut { box-shadow: 0 3px 12px -8px #0008; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--t-accent); outline-offset: 3px; }
+@media (min-width: 600px) { #root { scrollbar-gutter: stable both-edges; } }
+@media (prefers-reduced-motion: reduce) { .tg-nav, .tg-plus { transform: none; } }

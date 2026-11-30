@@ -3,7 +3,8 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useStore } from '../state/store';
 import { useTheme } from '../themes/ThemeProvider';
-import { BookIcon, CheckIcon, ChevronIcon, FlameIcon, HeartIcon, PinIcon, SparkIcon, StarIcon } from '../components/Icons';
+import { BookIcon, CartIcon, CheckIcon, ChevronIcon, FlameIcon, GearIcon, HeartIcon, ListIcon, PinIcon, SparkIcon, StarIcon } from '../components/Icons';
+import { asset } from '../themes/registry';
 import { ParticleIcon } from '../themes/decor';
 import { dayWord, hintSentence, isPast, nav, timeOf } from '../lib/together';
 import { dayOf } from '../lib/time';
@@ -103,6 +104,8 @@ export default function Today() {
   const allDone = !open.length && done.length > 0;
   const dateLine = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/Denver' });
 
+  const hour = Number(new Intl.DateTimeFormat('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: 'America/Denver' }).format(new Date()));
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
   return (
     <div className="space-y-3">
       <div className="flex items-end justify-between gap-3 pt-1">
@@ -111,9 +114,20 @@ export default function Today() {
           <h1 className="logo text-[44px] leading-none" style={{ color: 'var(--t-bg-ink)', fontSize: Math.min(44, edition.fonts.logoSize ?? 44) }}>Today</h1>
         </div>
         <button onClick={() => nav('hearts')} className="surface flex min-h-11 items-center gap-2 rounded-full border border-line bg-card px-3 text-sm font-semibold">
-          <HeartIcon size={16} className="text-pink" /> {s.meter.name} <span className="text-sub">{s.warmth}</span>
+          <HeartIcon size={16} className="text-pink" /> Us
         </button>
       </div>
+      <section className="today-welcome surface relative overflow-hidden rounded-[var(--t-radius)] border border-line bg-card" aria-label="Your shared day">
+        {edition.hero && <img src={asset(edition.hero.src)} alt="" className={`h-28 w-full object-cover ${edition.hero.pixelated ? 'pixelated' : ''}`} style={{ objectPosition: edition.hero.focus ?? 'center' }} />}
+        <div className="flex items-center justify-between gap-3 p-4">
+          <div className="min-w-0"><p className="display text-2xl">{greeting}, {s.me?.name ?? 'there'}</p><p className="mt-1 text-sm text-sub">{open.length ? `${open.length} for you today` : 'Nothing needs your attention right now.'}</p></div>
+          <button aria-label="Settings and themes" onClick={() => nav('settings')} className="btn btn-ghost !w-11 !px-0"><GearIcon size={20} /></button>
+        </div>
+      </section>
+      <div className="grid grid-cols-3 gap-2" aria-label="Quick access">
+        {([{path:'groceries',label:'Groceries',Icon:CartIcon},{path:'chores',label:'Chores',Icon:ListIcon},{path:'plans',label:'Find a date',Icon:HeartIcon}]).map(({path,label,Icon}) => <button key={path} onClick={() => nav(path)} className="today-shortcut surface flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl border border-line bg-card px-1 text-xs font-semibold"><Icon size={20} className="text-pink" />{label}</button>)}
+      </div>
+      {!s.partner && s.couple && <div className="card"><p className="font-semibold">Invite your partner</p><p className="mt-1 text-sm text-sub">Share this code to start together.</p><button className="btn btn-pink mt-3 w-full" onClick={() => { const message = `Join me on Together: ${location.origin}${import.meta.env.BASE_URL} — code ${s.couple?.code}`; if (navigator.share) void navigator.share({text:message}).catch(() => {}); else void navigator.clipboard?.writeText(message); }}>{s.couple.code} · Share invite</button></div>}
       {choreActions.msg && <p className="rounded-xl bg-pink/15 px-3 py-2 text-sm" style={{ color: 'var(--t-bg-ink)' }} onClick={() => choreActions.setMsg('')}>{choreActions.msg}</p>}
 
       {allDone && (
@@ -129,9 +143,11 @@ export default function Today() {
       )}
       {!open.length && !done.length && <div className="card py-5 text-center"><p className="font-semibold">A quiet day</p><p className="text-sm text-sub">Nothing needs you right now.</p></div>}
 
+      {open.length > 0 && <h2 className="label" style={{color:'var(--t-bg-sub)'}}>Needs your attention</h2>}
       <AnimatePresence initial={false}>
-        {[...open, ...quiet].map((i) => (
+        {[...open, ...quiet].map((i, index) => (
           <motion.div key={i.key} initial={false} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }} className="relative">
+            {index === open.length && quiet.length > 0 && <p className="label mb-2" style={{color:'var(--t-bg-sub)'}}>Coming up & together</p>}
             {i.node}
             <button aria-label={pinned === i.key ? 'Unpin' : 'Pin to top'} onClick={() => s.patchPrefs({ pinned: pinned === i.key ? null : i.key })}
               className={`absolute right-1 top-1 flex h-10 w-10 items-center justify-center rounded-full ${pinned === i.key ? 'text-pink' : 'text-sub opacity-60'}`}>
