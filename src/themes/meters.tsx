@@ -415,7 +415,7 @@ function Diamond({ warmth, name }: MeterProps) {
 
 // ───────────── Pixel Adventure ─────────────
 const HEART_BITS = ['0110110', '1111111', '1111111', '0111110', '0011100', '0001000'];
-function PixelHeart({ fill, size = 26 }: { fill: number; size?: number }) {
+export function PixelHeart({ fill, size = 26 }: { fill: number; size?: number }) {
   const rows = HEART_BITS.length, cols = 7;
   return (
     <svg viewBox={`0 0 ${cols + 2} ${rows + 2}`} width={size} height={size * (rows + 2) / (cols + 2)} shapeRendering="crispEdges">
@@ -454,7 +454,7 @@ function PixelHearts({ warmth, name, reduced }: MeterProps) {
   );
 }
 
-function PixelBigHeart({ warmth, name }: MeterProps) {
+export function PixelBigHeart({ warmth, name }: MeterProps) {
   const f = frac(warmth);
   const bits = ['00110001100', '01111011110', '11111111111', '11111111111', '11111111111', '01111111110', '00111111100', '00011111000', '00001110000', '00000100000'];
   const rows = bits.length;

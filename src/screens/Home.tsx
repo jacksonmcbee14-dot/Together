@@ -18,6 +18,7 @@ import { ParkHomePlates } from '../themes/plates/NationalPark';
 import { SpaceHomePlates } from '../themes/plates/SpaceAge';
 import { RivieraHomePlates } from '../themes/plates/Riviera';
 import { BoardHome, hasBoard } from '../themes/plates/Boards';
+import { CozyQuestHome, PlayerTwoHome } from '../themes/plates/Pixel';
 import { AmericanaHome, BoardAHome, BoardBHome, ParkHome, RecordHome, RivieraHome, ScrapbookHome, SpaceHome } from '../themes/layouts';
 
 const LAYOUTS = { scrapbook: ScrapbookHome, americana: AmericanaHome, record: RecordHome, riviera: RivieraHome, park: ParkHome, space: SpaceHome, boardA: BoardAHome, boardB: BoardBHome } as const;
@@ -29,8 +30,9 @@ export default function Home({ onSettings, onWeekly, onNav, onLog }: { onSetting
   const [openHeart, setOpenHeart] = useState<Heart | null>(null);
   const Layout = edition.layout && edition.layout !== 'classic' ? LAYOUTS[edition.layout] : null;
   const Plates = edition.id === 'sb-sunset' ? ScrapbookHomePlates : edition.id === 'us-route66' ? AmericanaHomePlates : edition.id === 'rs-golden' ? RecordHomePlates : edition.id === 'np-alpine' ? ParkHomePlates : edition.id === 'sa-mission' ? SpaceHomePlates : edition.id === 'ir-dolce' ? RivieraHomePlates : null;
-  const Board = hasBoard(edition.id);
-  if (Layout || Plates || Board) {
+  const PixelHome = edition.id === 'px-cozy' ? CozyQuestHome : edition.id === 'px-player2' ? PlayerTwoHome : null;
+  const Board = !PixelHome && hasBoard(edition.id);
+  if (Layout || Plates || Board || PixelHome) {
     return (
       <div className="space-y-4">
         {!partner && couple && (
@@ -40,7 +42,7 @@ export default function Home({ onSettings, onWeekly, onNav, onLog }: { onSetting
             <button className="display mt-2 text-5xl tracking-[0.2em]" onClick={() => navigator.share?.({ text: `Join me on Together with code ${couple.code}` }).catch(() => {})}>{couple.code}</button>
           </div>
         )}
-        {Plates ? <Plates onNav={onNav} onOpenHeart={setOpenHeart} /> : Board ? <BoardHome onNav={onNav} onLog={onLog} onOpenHeart={setOpenHeart} /> : Layout && <Layout onNav={onNav} onLog={onLog} onOpenHeart={setOpenHeart} />}
+        {PixelHome ? <PixelHome onNav={onNav} onLog={onLog} onOpenHeart={setOpenHeart} /> : Plates ? <Plates onNav={onNav} onOpenHeart={setOpenHeart} /> : Board ? <BoardHome onNav={onNav} onLog={onLog} onOpenHeart={setOpenHeart} /> : Layout && <Layout onNav={onNav} onLog={onLog} onOpenHeart={setOpenHeart} />}
         <HeartDetail heart={openHeart} onClose={() => setOpenHeart(null)} />
       </div>
     );

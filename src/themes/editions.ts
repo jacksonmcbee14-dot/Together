@@ -272,7 +272,7 @@ export const EDITIONS: Edition[] = [
     description: 'Night sky over the cabin, the two of us with Priscilla and Dolly, a row of pixel hearts.',
     source: 'Collection board 1 · Pixel Adventure',
     palette: dark({ bg: '#2a1d55', bgImage: TEX.pixelNight, card: '#f3e2b8', card2: '#e8d29e', line: '#3a2a5a', ink: '#2a1d3a', sub: '#6a5a7a', sub2: '#433456', bgInk: '#fff4d6', bgSub: '#d6c6f0', accent: '#e0443a', accent2: '#f2b23a', onAccent: '#fff4e0', onAccent2: '#2a1d3a', input: '#fff8e4', sheet: '#f3e2b8', nav: '#1d1440', navInk: '#d6c6f0', navActive: '#f2b23a', track: '#2a1d3a33', good: '#4a9a4a' }),
-    fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Press+Start+2P', 'Pixelify+Sans:wght@400;600;700'], logo: 'Press Start 2P', display: 'Press Start 2P', body: 'Pixelify Sans', upper: true, displayAdjust: 0.36, logoSize: 28 },
+    fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Press+Start+2P', 'Pixelify+Sans:wght@400;600;700', 'Silkscreen'], logo: 'Press Start 2P', display: 'Press Start 2P', body: 'Pixelify Sans', upper: true, displayAdjust: 0.36, logoSize: 28 },
     card: 'pixel', radius: 0, meter: { kind: 'pixel', variant: 'hearts' }, streak: 'pixel',
     hero: { src: A + 'pixel-adventure/hero-cozy.webp', frame: 'pixel', wordmark: true, pixelated: true },
     preview: A + 'pixel-adventure/preview-cozy.webp', swatches: ['#2a1d55', '#4a9a4a', '#f2b23a', '#e0443a', '#f3e2b8'],

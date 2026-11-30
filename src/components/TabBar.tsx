@@ -13,7 +13,7 @@ export type Tab = 'home' | 'chores' | 'groceries' | 'weekly';
 
 export default function TabBar({ tab, route, onTab, onPlus, onSettings }: { tab: Tab; route?: string; onTab: (t: Tab) => void; onPlus: () => void; onSettings?: () => void }) {
   const { vocab, edition } = useTheme();
-  if (['sb-longway', 'rs-afterhours', 'np-outdoors', 'ir-postcards', 'sa-future77', 'us-sunset', 'if-quiet', 'ad-emerald', 'px-player2'].includes(edition.id)) {
+  if (['sb-longway', 'rs-afterhours', 'np-outdoors', 'ir-postcards', 'sa-future77', 'us-sunset', 'if-quiet', 'ad-emerald'].includes(edition.id)) {
     const active = route === 'home' ? 'home' : route === 'weekly' ? 'weekly' : route === 'settings' || route === 'themes' ? 'settings' : 'other';
     return <BoardNav id={edition.id} active={active} onHome={() => onTab('home')} onRewards={() => onTab('weekly')} onChallenges={() => onTab('chores')} onSettings={() => onSettings?.()} />;
   }
