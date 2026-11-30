@@ -35,8 +35,8 @@ const ROUTES: Route[] = ['today', 'plans', 'memories', 'more', 'study', 'chores'
 /** #/plans/round/<id> → { route: 'plans', sub: ['round', '<id>'] } */
 const readRoute = (): { route: Route; sub: string[] } => {
   const parts = location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean);
-  const r = (parts[0] === 'home' ? 'today' : parts[0]) as Route;
-  return ROUTES.includes(r) ? { route: r, sub: parts.slice(1) } : { route: 'today', sub: [] };
+  const r = (parts[0] === 'home' ? 'hearts' : parts[0]) as Route;
+  return ROUTES.includes(r) ? { route: r, sub: parts.slice(1) } : { route: 'hearts', sub: [] };
 };
 const tabFor = (r: Route): Tab => (r === 'today' || r === 'plans' ? r : r === 'hearts' || r === 'memories' || r === 'weekly' || r === 'checkin' ? 'hearts' : 'more');
 
@@ -71,7 +71,7 @@ export default function App() {
 
   const go = (r: Route) => {
     if (route === r && !sub.length) { scrollTop(); return; }
-    location.hash = `#/${r}`;
+    location.hash = r === 'hearts' ? '#/home' : `#/${r}`;
   };
   const openLog = (p?: LogPreset) => { setPreset(p); setLogOpen(true); };
 
@@ -90,7 +90,7 @@ export default function App() {
 
   return (
     <div className="mx-auto min-h-full max-w-[480px]">
-      <main className="safe-top px-4 pb-32">
+      <main data-route={route} className={`safe-top px-4 pb-32 ${route === "hearts" ? "theme-home" : "theme-pages"}`}>
         {offline && <p className="card mb-3 text-sm" role="status">You’re offline. Existing information may be out of date; reconnect before saving changes.</p>}
         <Suspense fallback={<div className="card py-8 text-center text-sub" role="status">Opening…</div>}>
         <AnimatePresence initial={false}>
@@ -102,7 +102,7 @@ export default function App() {
             {route === 'study' && <Study />}
             {route === 'calendar' && <Calendar />}
             {route === 'checkin' && <CheckIn />}
-            {route === 'hearts' && <><div className="mb-3 grid grid-cols-2 gap-2"><button className="btn btn-ghost" onClick={() => go('memories')}>Our memories</button><button className="btn btn-ghost" onClick={() => go('checkin')}>Check in</button></div><Home onSettings={() => go('settings')} onWeekly={() => go('weekly')} onNav={(r) => { location.hash = `#/${r}`; }} onLog={() => openLog()} /></>}
+            {route === 'hearts' && <><Home onSettings={() => go('settings')} onWeekly={() => go('weekly')} onNav={(r) => { location.hash = `#/${r}`; }} onLog={() => openLog()} /><section className="card theme-home-tools space-y-3"><h2 className="display text-2xl">Our life together</h2><div className="grid grid-cols-2 gap-2"><button className="btn btn-pink" onClick={() => go('today')}>Today</button><button className="btn btn-ghost" onClick={() => go('plans')}>Dates</button><button className="btn btn-ghost" onClick={() => go('memories')}>Memories</button><button className="btn btn-ghost" onClick={() => go('checkin')}>Check in</button><button className="btn btn-ghost" onClick={() => go('calendar')}>Our week</button><button className="btn btn-ghost" onClick={() => go('themes')}>Themes</button></div></section></>}
             {route === 'chores' && <Chores sub={sub} />}
             {route === 'groceries' && <Groceries onLog={openLog} />}
             {route === 'weekly' && <Weekly />}

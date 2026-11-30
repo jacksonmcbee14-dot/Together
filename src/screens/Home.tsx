@@ -17,7 +17,8 @@ import { AmericanaHomePlates } from '../themes/plates/Americana';
 import { RecordHomePlates } from '../themes/plates/RecordStore';
 import { ParkHomePlates } from '../themes/plates/NationalPark';
 import { SpaceHomePlates } from '../themes/plates/SpaceAge';
-import { FramedHome, FRAMED } from '../themes/plates/Framed';
+import { BoardHome, hasBoard } from '../themes/plates/Boards';
+import { RivieraHomePlates } from '../themes/plates/Riviera';
 import { CozyQuestHome, PlayerTwoHome } from '../themes/plates/Pixel';
 import { AmericanaHome, BoardAHome, BoardBHome, ParkHome, RecordHome, RivieraHome, ScrapbookHome, SpaceHome } from '../themes/layouts';
 
@@ -29,9 +30,9 @@ export default function Home({ onSettings, onWeekly, onNav, onLog }: { onSetting
   const { edition } = useTheme();
   const [openHeart, setOpenHeart] = useState<Heart | null>(null);
   const Layout = edition.layout && edition.layout !== 'classic' ? LAYOUTS[edition.layout] : null;
-  const Plates = edition.id === 'sb-sunset' ? ScrapbookHomePlates : edition.id === 'us-route66' ? AmericanaHomePlates : edition.id === 'rs-golden' ? RecordHomePlates : edition.id === 'np-alpine' ? ParkHomePlates : edition.id === 'sa-mission' ? SpaceHomePlates : null;
+  const Plates = edition.id === 'sb-sunset' ? ScrapbookHomePlates : edition.id === 'us-route66' ? AmericanaHomePlates : edition.id === 'rs-golden' ? RecordHomePlates : edition.id === 'np-alpine' ? ParkHomePlates : edition.id === 'sa-mission' ? SpaceHomePlates : edition.id === 'ir-dolce' ? RivieraHomePlates : null;
   const PixelHome = edition.id === 'px-cozy' ? CozyQuestHome : edition.id === 'px-player2' ? PlayerTwoHome : null;
-  const Board = !PixelHome && FRAMED.has(edition.id);
+  const Board = !PixelHome && hasBoard(edition.id);
   if (Layout || Plates || Board || PixelHome) {
     return (
       <div className="space-y-4">
@@ -42,7 +43,7 @@ export default function Home({ onSettings, onWeekly, onNav, onLog }: { onSetting
             <button className="display mt-2 text-5xl tracking-[0.2em]" onClick={() => navigator.share?.({ text: `Join me on Together with code ${couple.code}` }).catch(() => {})}>{couple.code}</button>
           </div>
         )}
-        {PixelHome ? <PixelHome onNav={onNav} onLog={onLog} onOpenHeart={setOpenHeart} /> : Plates ? <Plates onNav={onNav} onOpenHeart={setOpenHeart} /> : Board ? <FramedHome onNav={onNav} onLog={onLog} onOpenHeart={setOpenHeart} /> : Layout && <Layout onNav={onNav} onLog={onLog} onOpenHeart={setOpenHeart} />}
+        {PixelHome ? <PixelHome onNav={onNav} onLog={onLog} onOpenHeart={setOpenHeart} /> : Plates ? <Plates onNav={onNav} onOpenHeart={setOpenHeart} /> : Board ? <BoardHome onNav={onNav} onLog={onLog} onOpenHeart={setOpenHeart} /> : Layout && <Layout onNav={onNav} onLog={onLog} onOpenHeart={setOpenHeart} />}
         <HeartDetail heart={openHeart} onClose={() => setOpenHeart(null)} />
       </div>
     );

@@ -2,10 +2,13 @@
 import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
 import { useTheme } from '../themes/ThemeProvider';
+import { asset } from '../themes/registry';
 import { ParticleIcon } from '../themes/decor';
 
 export function Reveal({ title, blurb, children }: { title: string; blurb: string; children?: ReactNode }) {
-  const { family, reducedMotion } = useTheme();
+  const { edition, family, reducedMotion } = useTheme();
+  const art = edition.hero?.src ?? edition.decor?.[0];
+  const artwork = art ? `url(${asset(art)}) center/cover` : 'linear-gradient(160deg,var(--t-accent2),var(--t-accent))';
   const card = (
     <div className="card text-center">
       <p className="label">It’s a match</p>
@@ -25,7 +28,7 @@ export function Reveal({ title, blurb, children }: { title: string; blurb: strin
           initial={{ x: 0 }} animate={{ x: 110, rotate: 200 }} transition={{ duration: 1.2, ease: 'easeOut' }}>
           <div className="flex h-full items-center justify-center"><div className="h-14 w-14 rounded-full bg-pink" /></div>
         </motion.div>
-        <motion.div className="absolute left-0 top-0 h-48 w-48 rounded-sm shadow-xl" style={{ background: 'linear-gradient(160deg,var(--t-accent2),var(--t-accent))' }}
+        <motion.div className="absolute left-0 top-0 h-48 w-48 rounded-sm shadow-xl" style={{ background: artwork }}
           initial={{ x: 0 }} animate={{ x: -10 }} transition={{ duration: 1.2 }}>
           <p className="logo p-3 text-2xl" style={{ color: 'var(--t-on-accent)' }}>Side A</p>
         </motion.div>
@@ -36,7 +39,7 @@ export function Reveal({ title, blurb, children }: { title: string; blurb: strin
     stage = (
       <div className="mx-auto h-44 w-full max-w-[320px]" style={{ perspective: 900 }}>
         <motion.div className="relative h-full w-full" style={{ transformStyle: 'preserve-3d' }} initial={{ rotateY: 0 }} animate={{ rotateY: 180 }} transition={{ duration: 1.1, delay: 0.3 }}>
-          <div className="absolute inset-0 flex items-center justify-center rounded-md shadow-xl" style={{ backfaceVisibility: 'hidden', background: 'linear-gradient(135deg,var(--t-accent),var(--t-accent2))' }}>
+          <div className="absolute inset-0 flex items-center justify-center rounded-md shadow-xl" style={{ backfaceVisibility: 'hidden', background: artwork }}>
             <p className="logo text-4xl" style={{ color: 'var(--t-on-accent)' }}>Greetings!</p>
           </div>
           <div className="absolute inset-0 flex flex-col items-center justify-center rounded-md bg-[#fbf3de] p-4 text-center shadow-xl" style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)', color: '#2a1a10' }}>

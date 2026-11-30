@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useStore } from '../state/store';
 import { useTheme } from '../themes/ThemeProvider';
 import { BookIcon, CalendarIcon, CartIcon, CheckIcon, ChevronIcon, FlameIcon, GearIcon, HeartIcon, ListIcon, PinIcon, SparkIcon, StarIcon } from '../components/Icons';
-import { asset } from '../themes/registry';
+import { ThemeScene } from '../themes/ThemeScene';
 import { ParticleIcon } from '../themes/decor';
 import { dayWord, hintSentence, isPast, nav, timeOf } from '../lib/together';
 import { dayOf } from '../lib/time';
@@ -16,7 +16,7 @@ type DoneItem = { key: string; label: string; by?: string; undo?: () => void };
 
 export default function Today() {
   const s = useStore();
-  const { edition, family, reducedMotion } = useTheme();
+  const { family, reducedMotion } = useTheme();
   const study = useStudyToday();
   const chores = useOccurrencesToday();
   const choreActions = useChoreActions();
@@ -108,21 +108,10 @@ export default function Today() {
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
   return (
     <div className="space-y-3">
-      <div className="flex items-end justify-between gap-3 pt-1">
-        <div>
-          <p className="text-sm font-semibold" style={{ color: 'var(--t-bg-sub)' }}>{dateLine}</p>
-          <h1 className="logo text-[44px] leading-none" style={{ color: 'var(--t-bg-ink)', fontSize: Math.min(44, edition.fonts.logoSize ?? 44) }}>Today</h1>
-        </div>
-        <button onClick={() => nav('hearts')} className="surface flex min-h-11 items-center gap-2 rounded-full border border-line bg-card px-3 text-sm font-semibold">
-          <HeartIcon size={16} className="text-pink" /> Us
-        </button>
-      </div>
-      <section className="today-welcome surface relative overflow-hidden rounded-[var(--t-radius)] border border-line bg-card" aria-label="Your shared day">
-        {edition.hero && <img src={asset(edition.hero.src)} alt="" className={`h-28 w-full object-cover ${edition.hero.pixelated ? 'pixelated' : ''}`} style={{ objectPosition: edition.hero.focus ?? 'center' }} />}
-        <div className="flex items-center justify-between gap-3 p-4">
-          <div className="min-w-0"><p className="display text-2xl">{greeting}, {s.me?.name ?? 'there'}</p><p className="mt-1 text-sm text-sub">{open.length ? `${open.length} for you today` : 'Nothing needs your attention right now.'}</p></div>
-          <button aria-label="Settings and themes" onClick={() => nav('settings')} className="btn btn-ghost !w-11 !px-0"><GearIcon size={20} /></button>
-        </div>
+      <ThemeScene title="Today" subtitle={dateLine} right={<button aria-label="Settings and themes" onClick={() => nav('settings')} className="btn btn-ghost !w-11 !px-0"><GearIcon size={20}/></button>} />
+      <section className="card today-greeting">
+        <p className="display text-2xl">{greeting}, {s.me?.name ?? 'there'}</p>
+        <p className="mt-1 text-sm text-sub">{open.length ? `${open.length} for you today` : 'Nothing needs your attention right now.'}</p>
       </section>
       <div className="grid grid-cols-3 gap-2" aria-label="Quick access">
         {([{path:'groceries',label:'Groceries',Icon:CartIcon},{path:'chores',label:'Chores',Icon:ListIcon},{path:'calendar',label:'Our week',Icon:CalendarIcon}]).map(({path,label,Icon}) => <button key={path} onClick={() => nav(path)} className="today-shortcut surface flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl border border-line bg-card px-1 text-xs font-semibold"><Icon size={20} className="text-pink" />{label}</button>)}
