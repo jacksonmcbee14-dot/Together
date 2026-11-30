@@ -32,7 +32,8 @@
   --t-display-transform: uppercase; --t-display-adjust: none; --t-display-weight: 400; --t-display-tracking: 0.01em; --t-radius: 20px;
 }
 
-html, body, #root { min-height: 100%; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+#root { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; }
 body {
   margin: 0;
   background-color: var(--t-bg);

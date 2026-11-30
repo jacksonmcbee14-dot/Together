@@ -8,9 +8,11 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   const controls = useDragControls();
   useEffect(() => {
     if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = prev; };
+    const root = document.getElementById('root');
+    if (!root) return;
+    const prev = root.style.overflowY;
+    root.style.overflowY = 'hidden';
+    return () => { root.style.overflowY = prev; };
   }, [open]);
   return createPortal(
     <AnimatePresence>

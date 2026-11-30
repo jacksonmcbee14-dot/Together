@@ -17,6 +17,9 @@ import TabBar, { type Tab } from './components/TabBar';
 import { CelebrationScreen, HeartToast } from './components/Overlays';
 import { HeartIcon } from './components/Icons';
 
+/** The app scrolls inside #root (never the page), so iOS Safari's toolbars can't shift the fixed nav. */
+const scrollTop = () => document.getElementById('root')?.scrollTo({ top: 0 });
+
 type Route = Tab | 'settings' | 'themes';
 const ROUTES: Route[] = ['home', 'chores', 'groceries', 'weekly', 'settings', 'themes'];
 const readRoute = (): Route => {
@@ -43,7 +46,7 @@ export default function App() {
 
   const go = (r: Route) => {
     if (r !== route) location.hash = `#/${r}`;
-    window.scrollTo({ top: 0 });
+    scrollTop();
   };
   const openLog = (p?: LogPreset) => { setPreset(p); setLogOpen(true); };
 
@@ -63,7 +66,7 @@ export default function App() {
       <main className="safe-top px-4 pb-32">
         <AnimatePresence mode="wait">
           <motion.div key={route} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.16 }}>
-            {route === 'home' && <Home onSettings={() => go('settings')} onWeekly={() => go('weekly')} onNav={(r) => { location.hash = `#/${r}`; window.scrollTo({ top: 0 }); }} onLog={() => openLog()} />}
+            {route === 'home' && <Home onSettings={() => go('settings')} onWeekly={() => go('weekly')} onNav={(r) => { location.hash = `#/${r}`; scrollTop(); }} onLog={() => openLog()} />}
             {route === 'chores' && <Chores />}
             {route === 'groceries' && <Groceries onLog={openLog} />}
             {route === 'weekly' && <Weekly />}
