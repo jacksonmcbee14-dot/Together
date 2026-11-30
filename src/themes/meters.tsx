@@ -16,7 +16,7 @@ export function MeterVisual({ spec, ...p }: MeterProps & { spec: MeterSpec }) {
     case 'ring': return <Ring {...p} style={spec.style} icon={spec.icon} />;
     case 'vinyl': return <Vinyl {...p} variant={spec.variant} />;
     case 'journey': return <Journey {...p} style={spec.style} stops={spec.stops} />;
-    case 'gauge': return <Gauge {...p} variant={spec.variant} />;
+    case 'gauge': return spec.variant === 'bands' || spec.variant === 'speedo' ? <IllustratedGauge {...p} space={spec.variant === 'bands'}/> : <Gauge {...p} variant={spec.variant} />;
     case 'sign': return <Sign {...p} />;
     case 'film': return <Film {...p} />;
     case 'deco': return spec.variant === 'sunburst' ? <Sunburst {...p} /> : <Diamond {...p} />;
@@ -146,10 +146,10 @@ function Vinyl({ warmth, name, variant, reduced }: MeterProps & { variant: 'turn
   // The illustration is the cabinet and vinyl; the warmth arc and label are live.
   return (
     <div className="record-deck relative mx-auto aspect-square w-full select-none" style={{ containerType: 'inline-size' }}>
-      <img src={asset('themes/record-store/turntable.jpg')} alt="" className="absolute inset-0 h-full w-full rounded-lg object-cover" />
+      <img src={asset('themes/record-store/turntable-hd.jpg')} alt="" className="absolute inset-0 h-full w-full rounded-lg object-cover" />
       <svg viewBox="0 0 1254 1254" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
         <defs><linearGradient id={`recordWarmth-${id}`} x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#a63718"/><stop offset=".55" stopColor="#e66a20"/><stop offset="1" stopColor="#ffc14b"/></linearGradient></defs>
-        <path d="M 128 558 A 438 458 0 0 1 918 282" fill="none" stroke="#241811" strokeWidth="62" strokeLinecap="butt" />
+        <path d="M 128 558 A 438 458 0 0 1 918 282" fill="none" stroke="#b2844b20" strokeWidth="40" strokeLinecap="butt" />
         <motion.path d="M 128 558 A 438 458 0 0 1 918 282" fill="none" stroke={`url(#recordWarmth-${id})`} strokeWidth="40" strokeLinecap="butt" pathLength="1" strokeDasharray="1 1" initial={false} animate={{ strokeDashoffset: 1-f }} transition={spring} />
       </svg>
       <div className="absolute left-[27%] top-[28%] flex w-[36%] flex-col items-center justify-center text-center text-[#73320f]" style={{ lineHeight: 1.1 }}>
@@ -171,38 +171,41 @@ function Journey({ warmth, style, stops }: MeterProps & { style: 'trail' | 'coas
   const n = stops.length;
   const pt = (t: number) => style === 'trail'
     ? { x: 24 + t * 252, y: 118 - t * 80 + 12 * Math.sin(t * Math.PI * 3) }
-    : { x: 150 + 70 * Math.sin(t * Math.PI * 2.2 + 0.6), y: 180 - t * 160 };
+    : { x: 42 + t * 200 + 12 * Math.sin(t * Math.PI * 3), y: 284 - t * 252 };
   const path = Array.from({ length: 61 }, (_, i) => { const p = pt(i / 60); return `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`; }).join(' ');
   const me = pt(f);
   const here = Math.min(n - 1, Math.floor(f * (n - 1) + 1e-6));
-  const H = style === 'trail' ? 150 : 200;
+  const H = style === 'trail' ? 150 : 320;
+  const coast = style === 'coast';
   return (
     <div>
-      <svg viewBox={`0 0 300 ${H}`} className="w-full">
+      <svg viewBox={`0 0 300 ${H}`} className="w-full" style={coast ? {borderRadius: 5, overflow:"hidden"} : undefined}>
         {style === 'trail' ? (
           <>
             {[[40, 40], [70, 70], [120, 30], [200, 92], [240, 66], [150, 100], [260, 108]].map(([x, y], i) => (
-              <path key={i} d={`M${x} ${y} l7 -16 l7 16 z M${x + 2} ${y - 6} l5 -12 l5 12 z`} fill="var(--t-good)" opacity=".75" />
+              <path key={i} d={`M${x} ${y-21} l6 9 h-3 l7 8 h-4 l5 7 h-9 v4 h-4 v-4 h-9 l5-7 h-4 l7-8 h-3 z`} fill="var(--t-good)" opacity=".9" />
             ))}
             <path d="M6 122 l14 -18 l14 18 z" fill="var(--t-accent)" />
             <path d="M262 40 l14 -26 l14 26 z" fill="var(--t-ink)" opacity=".8" /><path d="M270 26 l6 -12 l6 12z" fill="#fff" opacity=".85" />
           </>
         ) : (
           <>
-            <rect x="0" y="0" width="300" height={H} fill="var(--t-accent2)" opacity=".08" />
+            <image href={asset("themes/italian-riviera/journey-map.jpg")} x="0" y="0" width="300" height={H} preserveAspectRatio="xMidYMid slice"/>
+            <rect width="300" height={H} fill="#123757" opacity=".16"/>
             {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M10 ${30 + i * 30} q 10 -6 20 0 t 20 0`} stroke="var(--t-ink)" opacity=".2" fill="none" />)}
             <path d="M40 150 l10 -18 l10 18 z M30 152 h40" stroke="var(--t-ink)" strokeWidth="1.5" fill="var(--t-card)" opacity=".6" />
           </>
         )}
-        <path d={path} fill="none" stroke="var(--t-accent)" strokeWidth="3" strokeDasharray="2 7" strokeLinecap="round" />
+        <path d={path} fill="none" stroke={coast ? "#ffdfab" : "var(--t-accent)"} strokeWidth="3" strokeDasharray="2 7" strokeLinecap="round" />
         {stops.map((s, i) => {
           const p = pt(i / (n - 1));
           const reached = i <= here;
           return (
             <g key={s}>
-              <circle cx={p.x} cy={p.y} r="6" fill={reached ? 'var(--t-accent)' : 'var(--t-card)'} stroke="var(--t-accent)" strokeWidth="2" />
+              <circle cx={p.x} cy={p.y} r="6" fill={reached ? "var(--t-accent)" : coast ? "#f7e5b9" : "var(--t-card)"} stroke={coast ? "#ffdfab" : "var(--t-accent)"} strokeWidth="2" />
+              {coast && <rect x={p.x>150?p.x-82:p.x+9} y={p.y-9} width="74" height="18" rx="3" fill="#f5e1ad" stroke="#b59459" strokeWidth=".6"/>}
               <text x={style === 'trail' ? p.x + (i === 0 ? -6 : i === n - 1 ? 6 : 0) : p.x + (p.x > 150 ? -12 : 12)} y={style === 'trail' ? p.y + (i % 2 ? 22 : -13) : p.y + 4}
-                textAnchor={style === 'trail' ? (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') : p.x > 150 ? 'end' : 'start'} fontSize="10" fontWeight="700" fill="var(--t-ink)" style={{ fontFamily: 'var(--t-font-body)' }}>
+                textAnchor={style === 'trail' ? (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') : p.x > 150 ? 'end' : 'start'} fontSize="10" fontWeight="700" fill={coast?"#1b3544":"var(--t-ink)"} style={{ fontFamily: 'var(--t-font-body)' }}>
                 {s}{style === 'coast' ? ` · ${Math.round((i / (n - 1)) * METER_MAX)}` : ''}
               </text>
             </g>
@@ -225,6 +228,38 @@ function Journey({ warmth, style, stops }: MeterProps & { style: 'trail' | 'coas
 }
 
 // ───────────── Gauges (Space Age / Americana / arches) ─────────────
+
+function IllustratedGauge({ warmth, name, space }: MeterProps & { space: boolean }) {
+  const id = useId().replace(/:/g, '');
+  const value = frac(warmth);
+  const cx = 768, cy = space ? 810 : 690;
+  const angle = (t:number) => (space ? 16 + 148*t : 180*t) * Math.PI/180;
+  const point = (t:number,r:number) => ({x:cx-r*Math.cos(angle(t)),y:cy-r*Math.sin(angle(t))});
+  const tip = point(value,space ? 525 : 510);
+  const pivot = {x:cx,y:space?665:630};
+  const face = space ? 'themes/space-age/gauge-face.jpg' : 'themes/americana/gauge-face.jpg';
+  return <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[8px]" style={{containerType:"inline-size"}}>
+    <img src={asset(face)} alt="" className="absolute inset-0 h-full w-full object-cover"/>
+    <svg viewBox="0 0 1536 1024" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id={`needle-${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={space?"#fff4cb":"#fff0c0"}/><stop offset=".4" stopColor={space?"#d1ad72":"#ff633d"}/><stop offset="1" stopColor={space?"#8d622e":"#a51d14"}/></linearGradient>
+        <path id={`title-${id}`} d="M 330 250 Q 768 -5 1206 250"/>
+      </defs>
+      {space && <text fill="#fbe5b6" fontSize="45" fontWeight="700" letterSpacing="8" style={{fontFamily:"var(--t-font-display)"}}><textPath href={`#title-${id}`} startOffset="50%" textAnchor="middle">RELATIONSHIP METER</textPath></text>}
+      {Array.from({length:41},(_,i)=>{const t=i/40;const a=point(t,space?602:565),b=point(t,space?(i%5===0?552:580):550),label=point(t,space?513:470);return <g key={i}>
+          {space&&<line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#291509" strokeWidth={i%5===0?6:3}/>}
+          {i%5===0&&<text x={label.x} y={label.y+16} textAnchor="middle" fontSize={space?40:48} fontWeight="700" fill={space?"#291509":"#ffe5af"} style={{fontFamily:"var(--t-font-display)"}}>{i*10}</text>}
+        </g>;})}
+      {!space&&<text x="768" y="410" textAnchor="middle" fill="#ffe1b1" fontSize="72" style={{fontFamily:"var(--t-font-logo)"}}>Relationship<tspan x="768" dy="84">Meter</tspan></text>}
+      <motion.line x1={pivot.x} y1={pivot.y} initial={false} animate={{x2:tip.x,y2:tip.y}} transition={spring} stroke="#1a0d08" strokeWidth="19" strokeLinecap="round"/>
+      <motion.line x1={pivot.x} y1={pivot.y} initial={false} animate={{x2:tip.x,y2:tip.y}} transition={spring} stroke={`url(#needle-${id})`} strokeWidth="13" strokeLinecap="round"/>
+      <circle cx={pivot.x} cy={pivot.y} r="23" fill="#b68d55" stroke="#f7dca8" strokeWidth="3"/>
+      <circle cx={pivot.x} cy={pivot.y} r="9" fill="#563b24"/>
+    </svg>
+    <div className="absolute inset-x-0 flex justify-center text-center font-black text-[#ffe5bc]" style={{top:space?"66.7%":"68.7%",fontSize:"6.2cqw",lineHeight:1.1,fontFamily:"var(--t-font-display)"}}>{warmth}<span style={{fontSize:"4.4cqw",alignSelf:"end",marginLeft:3}}> / {METER_MAX}</span></div>
+    <div className="absolute left-[24%] right-[24%] flex justify-center text-center font-bold uppercase text-[#ffe2b2]" style={{top:space?"81.5%":"83.5%",fontSize:name.length>17?"3.2cqw":"4.1cqw",lineHeight:1.05,fontFamily:"var(--t-font-display)",textShadow:space?"0 1px 3px #361709":"0 0 7px #ff4c2c"}}>{name}</div>
+  </div>;
+}
 function Gauge({ warmth, name, variant }: MeterProps & { variant: 'bands' | 'neon' | 'speedo' | 'dial' | 'thin' | 'arch' | 'lemon' }) {
   const id = useId().replace(/:/g, '');
   const f = frac(warmth);

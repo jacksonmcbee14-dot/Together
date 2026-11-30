@@ -25,7 +25,21 @@ assert.equal(fits({cost:0,minutes:20,quick:true,place:'out',energy:'low'},quick)
 const {EDITIONS}=load('src/themes/editions.ts');
 assert.equal(EDITIONS.length,25);
 assert.equal(new Set(EDITIONS.map(e=>e.id)).size,25);
+// Main artwork is displayed as wide as 480 CSS pixels on high-density phones.
+function rasterWidth(file) {
+  const data=fs.readFileSync(file);
+  if(data.subarray(1,4).toString()==='PNG')return data.readUInt32BE(16);
+  if(data.readUInt16BE(0)===0xffd8) {
+    for(let pos=2;pos+9<data.length;) {
+      const marker=data[pos+1];
+      if([0xc0,0xc1,0xc2].includes(marker))return data.readUInt16BE(pos+7);
+      pos+=2+data.readUInt16BE(pos+2);
+    }
+  }
+  throw new Error('Unsupported hero raster '+file);
+}
 for(const e of EDITIONS) {
+  if(e.hero) assert.ok(rasterWidth(path.join('public',e.hero.src))>=950,e.id+': hero should be high-resolution');
   assert.ok(e.palette.bg && e.palette.ink && e.fonts.body && e.meter.kind,'Complete theme '+e.id);
   for(const asset of [e.hero?.src,e.preview,...(e.decor??[])].filter(Boolean)){
     assert.ok(fs.existsSync(path.join('public',asset)),e.id+': missing '+asset);

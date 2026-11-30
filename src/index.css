@@ -466,3 +466,10 @@ html[data-family="record-store"] .theme-reward-ticket {border-left:7px solid var
 html[data-family]:not([data-family="classic"]):not([data-family="pixel-adventure"]) body {
   background-image:var(--t-print-grain),var(--t-bg-image);
 }
+
+html[data-edition="ad-golden"] .deco-sunburst-panel .edition-meter {
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:none;box-shadow:none;border:0;margin:0;padding:8px;
+}
+.deco-sunburst-panel .edition-meter > div {width:80%;}
+.deco-sunburst-panel .edition-art {aspect-ratio:3/2;}

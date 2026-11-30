@@ -203,14 +203,14 @@ export function ScrapbookHome({ onNav, onOpenHeart }: LayoutProps) {
         <div className="absolute inset-x-0 top-1 h-2.5" style={{ background: 'radial-gradient(circle, #e9dcc0 0 2.6px, transparent 3px) 0 0 / 15px 10px', opacity: 0.6 }} />
         <div className="absolute inset-x-0 bottom-1 h-2.5" style={{ background: 'radial-gradient(circle, #e9dcc0 0 2.6px, transparent 3px) 0 0 / 15px 10px', opacity: 0.6 }} />
         <span className="absolute -top-3 left-6 z-10 -rotate-3 bg-[#e8d49a] px-4 py-1 text-[26px]" style={{ fontFamily: 'var(--t-font-display)', fontWeight: 700, color: '#3b2116' }}>{vocab.feed}</span>
-        <div className="surface bg-[#f3e6c9] px-3 pt-3"><FeedList n={4} onOpenHeart={onOpenHeart} thumbs={['themes/scrapbook/thumb-fire.webp', 'themes/scrapbook/thumb-lake.webp']} /></div>
+        <div className="surface bg-[#f3e6c9] px-3 pt-3"><FeedList n={4} onOpenHeart={onOpenHeart} thumbs={['themes/scrapbook/polaroid-campfire.jpg', 'themes/scrapbook/polaroid-mountain.jpg']} /></div>
       </div>
 
       <div className="card">
         <div className="flex items-center gap-2"><CalendarIcon size={26} /><SectionTitle className="text-[30px]">Weekly Challenges</SectionTitle></div>
         <div className="mt-3 flex gap-3">
           <div className="min-w-0 flex-1"><WeekChecklist onNav={onNav} /></div>
-          <img src={img('themes/scrapbook/polaroid-mountain.jpg')} alt="" className="w-[34%] self-start rotate-3 shadow-md" />
+          <img src={img('themes/scrapbook/polaroid-mountain.jpg')} alt="" loading="lazy" decoding="async" className="w-[34%] self-start rotate-3 shadow-md" />
         </div>
       </div>
 
@@ -236,18 +236,18 @@ export function ScrapbookHome({ onNav, onOpenHeart }: LayoutProps) {
         <div className="mt-2 flex items-center gap-3">
           <div className="flex-1"><StreakNumber n={s.streak.streak} style="handwritten" /><span className="ml-2 text-3xl" style={{ fontFamily: 'var(--t-font-display)' }}>Days</span>
             <p className="mt-1 text-xs text-sub">{s.streak.freezeUsedThisWeek ? 'Freeze used this week' : 'Freeze available this week'}</p></div>
-          <img src={img('themes/scrapbook/polaroid-campfire.jpg')} alt="" className="w-[38%] -rotate-3 shadow-md" />
+          <img src={img('themes/scrapbook/polaroid-campfire.jpg')} alt="" loading="lazy" decoding="async" className="w-[38%] -rotate-3 shadow-md" />
         </div>
         <div className="mt-3"><TogetherAction /></div>
       </div>
 
       <div className="card relative overflow-hidden">
-        <div className="flex items-center gap-2"><img src={img('themes/scrapbook/mountain-doodle.webp')} alt="" className="h-9 mix-blend-multiply" /><SectionTitle className="text-[30px]">Lifetime XP</SectionTitle></div>
+        <div className="flex items-center gap-2"><img src={img('themes/scrapbook/mountain-doodle.jpg')} alt="" loading="lazy" decoding="async" className="h-9 mix-blend-multiply" /><SectionTitle className="text-[30px]">Lifetime XP</SectionTitle></div>
         <p className="mt-1 text-right text-2xl font-bold">{s.level.xp.toLocaleString()} XP</p>
         <div className="mt-2"><Bar value={s.level.progress} height={14} /></div>
         <p className="mt-1 text-xs text-sub">{vocab.level} {s.level.level} · {s.level.next - s.level.xp} XP to the next</p>
-        <img src={img('themes/scrapbook/trees-doodle.webp')} alt="" className="mt-2 w-full opacity-80 mix-blend-multiply" />
-        <img src={img('themes/scrapbook/flowers-b.webp')} alt="" className="absolute -bottom-2 -left-2 w-20 -rotate-12" />
+        <img src={img('themes/scrapbook/trees-doodle.jpg')} alt="" loading="lazy" decoding="async" className="mt-2 w-full opacity-80 mix-blend-multiply" />
+        <img src={img('themes/scrapbook/flowers-b.jpg')} alt="" loading="lazy" decoding="async" className="absolute -bottom-2 -left-2 w-20 -rotate-12" />
       </div>
     </div>
   );
@@ -262,13 +262,8 @@ export function AmericanaHome({ onNav, onOpenHeart }: LayoutProps) {
       <div className="relative -mx-4 -mt-3">
         <div className="relative aspect-[1/0.82] overflow-hidden"><img src={img(edition.hero!.src)} alt="" className="h-full w-full object-cover" /></div>
         <div className="absolute right-3 top-[max(env(safe-area-inset-top),10px)]"><Gear onNav={onNav} /></div>
-        <div className="relative -mt-24 px-3">
-          <div className="rounded-t-[140px] p-2" style={{ background: 'linear-gradient(180deg,#e9edf0,#8d939a 50%,#d4d7da)', boxShadow: '0 -6px 24px rgba(0,0,0,.5)' }}>
-            <div className="rounded-t-[130px] bg-[#7d1518] px-3 pb-3 pt-1">
-              <MeterVisual spec={edition.meter} warmth={s.warmth} idx={s.meter.idx} name={s.meter.name} />
-            </div>
-          </div>
-          <div className="h-3" style={{ background: 'conic-gradient(#111 25%, #eee 0 50%, #111 0 75%, #eee 0) 0 0 / 12px 12px' }} />
+        <div className="relative -mt-12 px-1">
+          <MeterVisual spec={edition.meter} warmth={s.warmth} idx={s.meter.idx} name={s.meter.name} />
         </div>
       </div>
       <div className="grid grid-cols-3 gap-2">
@@ -288,32 +283,32 @@ export function AmericanaHome({ onNav, onOpenHeart }: LayoutProps) {
         <p className="mb-3 -rotate-1 text-[26px] text-pink" style={{ fontFamily: "'Kaushan Script', cursive" }}>{vocab.challenge}</p>
         <div className="flex gap-2">
           <div className="min-w-0 flex-1"><WeekChecklist onNav={onNav} /></div>
-          <img src={img('themes/americana/mesa.jpg')} alt="" className="w-[36%] self-start mix-blend-multiply" />
+          <img src={img('themes/americana/mesa.jpg')} alt="" loading="lazy" decoding="async" className="w-[36%] self-start mix-blend-multiply" />
         </div>
       </div>
       <div className="card"><TogetherAction /></div>
       <div className="card"><p className="label mb-1">{vocab.feed}</p><FeedList n={5} onOpenHeart={onOpenHeart} /></div>
-      <img src={img('themes/americana/road-car.jpg')} alt="" className="w-full rounded-lg opacity-90" />
+      <img src={img('themes/americana/road-car.jpg')} alt="" loading="lazy" decoding="async" className="w-full rounded-lg opacity-90" />
     </div>
   );
 }
 
 // ───────────────────────── Record Store · Golden Grooves ─────────────────────────
-const RAINBOW = 'linear-gradient(180deg, transparent 0 18%, #e7a32b 18% 34%, #d9772a 34% 50%, #c4521d 50% 66%, #8a3416 66% 82%, transparent 82%)';
 export function RecordHome({ onNav, onOpenHeart }: LayoutProps) {
   const s = useStore();
   const { edition, vocab } = useTheme();
-  const tile = (bg: string, title: string, sub: ReactNode, go: string, extra?: ReactNode) => (
-    <motion.button whileTap={{ scale: 0.96 }} onClick={() => onNav(go)} className="relative min-h-[132px] overflow-hidden rounded-xl p-3 text-left" style={{ background: bg, boxShadow: 'inset 0 0 0 2px #2a170c55, 0 8px 16px -8px rgba(0,0,0,.7)' }}>
+  const tile = (art: string, title: string, sub: ReactNode, go: string, extra?: ReactNode) => (
+    <motion.button whileTap={{ scale: .96 }} onClick={() => onNav(go)} className="relative min-h-[132px] aspect-[3/2] overflow-hidden rounded-[5px] p-3 text-left shadow-md">
+      <img src={img('themes/record-store/' + art + '.jpg')} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover"/>
+      <p className="relative max-w-[90%] text-[26px] leading-none" style={{fontFamily:"'Shrikhand', cursive",color:art==="tile-groceries"?"#723017":"#ffe7ac",textShadow:art==="tile-groceries"?"0 1px #f6d9a5":"0 2px #3a1f10"}}>{title}</p>
       {extra}
-      <p className="relative text-[26px] leading-none" style={{ fontFamily: "'Shrikhand', cursive", color: '#fbeed3', textShadow: '0 2px 0 #3a1f10' }}>{title}</p>
-      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-[#2a170cd9] px-3 py-2 text-[13px] font-bold text-[#fbeed3]">{sub}<ArrowIcon size={14} /></div>
+      <div className="absolute inset-x-1 bottom-1 flex items-center justify-between bg-[#2a170cd9] px-2 py-2 text-[13px] font-bold text-[#fbeed3]">{sub}<ArrowIcon size={14}/></div>
     </motion.button>
   );
   return (
     <div className="space-y-4">
-      <div className="relative -mx-4 -mt-3 pb-1 pt-[max(env(safe-area-inset-top),10px)]" style={{ background: RAINBOW }}>
-        <div className="flex items-center justify-between px-4">
+      <div className="relative -mx-4 -mt-3 overflow-hidden pb-1 pt-[max(env(safe-area-inset-top),10px)]">
+        <svg viewBox="0 0 480 72" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-12 w-full"><path d="M0 8 H125 Q144 8 155 28 T193 48 H287 Q310 48 325 24 T363 8 H480" fill="none" stroke="#a4471f" strokeWidth="22"/><path d="M0 15 H125 Q144 15 155 35 T193 55 H287 Q310 55 325 31 T363 15 H480" fill="none" stroke="#d16c24" strokeWidth="13"/><path d="M0 22 H125 Q144 22 155 42 T193 62 H287 Q310 62 325 38 T363 22 H480" fill="none" stroke="#e8a136" strokeWidth="6"/></svg><div className="relative flex items-center justify-between px-4">
           <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#e7a32b] text-[#fbeed3]"><HeartIcon size={18} /></span>
           <p className="text-[48px] leading-none" style={{ fontFamily: "'Shrikhand', cursive", color: '#fbeed3', textShadow: '0 3px 0 #3a1f10' }}>Together</p>
           <Gear onNav={onNav} className="!border-[#e7a32b] !bg-transparent !text-[#fbeed3]" />
@@ -328,11 +323,10 @@ export function RecordHome({ onNav, onOpenHeart }: LayoutProps) {
         <div className="ml-2 flex-1"><p className="text-xs font-bold">Lifetime XP</p><p className="text-2xl" style={{ fontFamily: "'Fraunces', serif", fontWeight: 900 }}>{s.level.xp.toLocaleString()}</p></div>
       </div>
       <div className="grid grid-cols-2 gap-3">
-        {tile('linear-gradient(180deg,#2c3440,#1a1e24)', 'XP', <span>{s.level.xp} / {s.level.next}</span>, 'weekly',
-          <svg viewBox="0 0 160 120" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice"><circle cx="112" cy="52" r="22" fill="#f0a03a" /><path d="M0 110 L40 58 L60 76 L92 36 L130 84 L160 64 L160 120 L0 120 Z" fill="#e8dcc0" opacity=".9" /><path d="M0 120 L50 80 L80 98 L120 70 L160 96 L160 120 Z" fill="#3a2a20" /></svg>)}
-        {tile(`${RAINBOW.replace('180deg', '170deg')}, #c4521d`, 'Weekly Rewards', <span>{s.members.filter((m) => s.weeklyCount(m.id) >= s.rewardFor(m.id, m.name).target).length} earned</span>, 'weekly')}
-        {tile(`linear-gradient(165deg, transparent 40%, #e7a32b 40% 52%, #d9772a 52% 64%, #c4521d 64% 76%, transparent 76%), #4a2a16`, 'Chores', <span>{s.chores.filter((c) => s.checksFor(c.id).length < c.times_per_week).length} to do</span>, 'chores')}
-        {tile(`radial-gradient(circle at 70% 40%, #f0a03a 0 22%, transparent 23%), linear-gradient(160deg,#e7c25a,#d99a2b)`, 'Groceries', <span>{s.groceries.filter((g) => !g.checked).length} items</span>, 'groceries')}
+        {tile('tile-xp', 'XP', <span>{s.level.xp.toLocaleString()} / {s.level.next.toLocaleString()}</span>, 'weekly', <div className="relative mt-1 max-w-[75%]"><p className="text-xs font-bold text-[#ffe7ac]">Your progress</p><Bar value={s.level.progress} color="orange" height={7}/></div>)}
+        {tile('tile-rewards', 'Weekly Rewards', <span>{s.members.filter((m) => s.weeklyCount(m.id) >= s.rewardFor(m.id, m.name).target).length} earned</span>, 'weekly')}
+        {tile('tile-chores', 'Chores', <span>{s.chores.filter((c) => s.checksFor(c.id).length < c.times_per_week).length} to do</span>, 'chores')}
+        {tile('tile-groceries', 'Groceries', <span>{s.groceries.filter((g) => !g.checked).length} items</span>, 'groceries')}
       </div>
       <div className="card"><TogetherAction /></div>
       <div className="card"><p className="label mb-1">{vocab.feed}</p><FeedList n={5} onOpenHeart={onOpenHeart} /></div>
@@ -371,7 +365,7 @@ export function RivieraHome({ onNav, onOpenHeart }: LayoutProps) {
       <div className="card">
         <p className="text-[26px] italic" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 800 }}>{vocab.feed}</p>
         <FeedList n={5} onOpenHeart={onOpenHeart} />
-        <img src={img('themes/italian-riviera/postcard.jpg')} alt="" className="mx-auto mt-3 w-[80%] rotate-2 shadow-lg" />
+        <img src={img('themes/italian-riviera/postcard.jpg')} alt="" loading="lazy" decoding="async" className="mx-auto mt-3 w-[80%] rotate-2 shadow-lg" />
       </div>
     </div>
   );
@@ -417,7 +411,7 @@ export function ParkHome({ onNav, onOpenHeart }: LayoutProps) {
           <p className="display mt-1 text-[22px] text-[#efe2c2]">{s.challengeDef.title}</p>
           <p className="mt-1 text-sm text-[#cdbf9a]">{s.challenge?.completed_at ? 'Complete' : `${s.challenge?.progress ?? 0} / ${s.challengeDef.target}`}</p>
         </div>
-        <img src={img('themes/national-park/campfire.jpg')} alt="" className="h-28 w-[42%] object-cover" />
+        <img src={img('themes/national-park/campfire.jpg')} alt="" loading="lazy" decoding="async" className="h-28 w-[42%] object-cover" />
         <ArrowIcon className="absolute right-2 text-[#efe2c2]" />
       </button>
       <QuickTiles onNav={onNav} style="pill" />
@@ -445,13 +439,8 @@ export function SpaceHome({ onNav, onOpenHeart }: LayoutProps) {
       <div className="relative -mx-4 -mt-3">
         <img src={img(edition.hero!.src)} alt="" className="block aspect-[1/0.78] w-full object-cover" />
         <div className="absolute right-3 top-[max(env(safe-area-inset-top),10px)]"><Gear onNav={onNav} /></div>
-        <div className="relative -mt-20 px-3">
-          <div className="rounded-t-[150px] p-[6px]" style={{ background: 'linear-gradient(160deg,#f4f4f4,#8d939a 30%,#e8e8e8 55%,#6d7279 80%,#d4d7da)' }}>
-            <div className="rounded-t-[144px] bg-[#1d1512] px-2 pb-3 pt-2">
-              <p className="mb-[-6px] text-center text-[12px] font-bold uppercase tracking-[0.3em] text-[#f3e6cc]">Relationship Meter</p>
-              <MeterVisual spec={edition.meter} warmth={s.warmth} idx={s.meter.idx} name={s.meter.name} />
-            </div>
-          </div>
+        <div className="relative -mt-12 px-1">
+          <MeterVisual spec={edition.meter} warmth={s.warmth} idx={s.meter.idx} name={s.meter.name} />
         </div>
       </div>
       <div className="surface grid grid-cols-3 gap-2 rounded-2xl p-2" style={{ background: 'linear-gradient(#d9c7a0,#c9b58e)', border: '3px solid #9aa3ad' }}>
@@ -504,7 +493,7 @@ export function BoardAHome({ onNav, onLog, onOpenHeart }: LayoutProps) {
         <span className="surface inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1.5 text-sm font-bold"><FlameIcon size={16} className="text-orange" />{s.streak.streak} day streak</span>
         <span className="surface inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1.5 text-sm font-bold"><StarIcon size={16} filled className="text-orange" />{s.level.xp.toLocaleString()} XP</span>
       </div>
-      <div className="edition-art-panel" data-frame={h?.frame ?? "deco"}>
+      <div className={`edition-art-panel ${edition.id === "ad-golden" ? "deco-sunburst-panel" : ""}`} data-frame={h?.frame ?? "deco"}>
         {h && <img src={img(h.src)} alt="" className={`edition-art block w-full object-cover ${h.pixelated ? 'pixelated' : ''}`} style={{ objectPosition: h.focus ?? '50% 35%' }} />}
         <div className="edition-meter surface p-3">
           <MeterVisual spec={edition.meter} warmth={s.warmth} idx={s.meter.idx} name={s.meter.name} />

@@ -253,6 +253,7 @@ export const EDITIONS: Edition[] = [
     palette: dark({ bg: '#0c1f18', bgImage: TEX.deco, card: '#12291f', card2: '#173427', line: '#d4af5f55', ink: '#f3e7c4', sub: '#bfae7e', sub2: '#e2d3a6', bgInk: '#f3e7c4', bgSub: '#bfae7e', accent: '#d4af5f', accent2: '#e9cf8a', onAccent: '#0c1f18', onAccent2: '#0c1f18', sheet: '#0f241b', nav: '#08160ff2', navInk: '#bfae7e', navActive: '#e9cf8a', good: '#d4af5f' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Limelight', 'Josefin+Sans:wght@400;600;700'], logo: 'Limelight', display: 'Josefin Sans', body: 'Josefin Sans', upper: true, displayWeight: 700, displayTracking: '0.06em', displayAdjust: 0.46 },
     card: 'deco', radius: 0, meter: { kind: 'deco', variant: 'sunburst' }, streak: 'deco',
+    hero: { src: A + 'art-deco/hero-golden.jpg', frame: 'deco', wordmark: true },
     preview: A + 'art-deco/preview-golden.webp', swatches: ['#0c1f18', '#173427', '#d4af5f', '#e9cf8a', '#f3e7c4'],
   },
   {
@@ -274,7 +275,7 @@ export const EDITIONS: Edition[] = [
     palette: dark({ bg: '#2a1d55', bgImage: TEX.pixelNight, card: '#f3e2b8', card2: '#e8d29e', line: '#3a2a5a', ink: '#2a1d3a', sub: '#6a5a7a', sub2: '#433456', bgInk: '#fff4d6', bgSub: '#d6c6f0', accent: '#e0443a', accent2: '#f2b23a', onAccent: '#fff4e0', onAccent2: '#2a1d3a', input: '#fff8e4', sheet: '#f3e2b8', nav: '#1d1440', navInk: '#d6c6f0', navActive: '#f2b23a', track: '#2a1d3a33', good: '#4a9a4a' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Press+Start+2P', 'Pixelify+Sans:wght@400;600;700', 'Silkscreen'], logo: 'Press Start 2P', display: 'Press Start 2P', body: 'Pixelify Sans', upper: true, displayAdjust: 0.36, logoSize: 28 },
     card: 'pixel', radius: 0, meter: { kind: 'pixel', variant: 'hearts' }, streak: 'pixel',
-    hero: { src: A + 'pixel-adventure/scene-cozy.png', frame: 'pixel', wordmark: true, pixelated: true },
+    hero: { src: A + 'pixel-adventure/scene-cozy-hd.png', frame: 'pixel', wordmark: true, pixelated: true },
     preview: A + 'pixel-adventure/preview-cozy.webp', swatches: ['#2a1d55', '#4a9a4a', '#f2b23a', '#e0443a', '#f3e2b8'],
   },
   {
@@ -284,7 +285,7 @@ export const EDITIONS: Edition[] = [
     palette: light({ bg: '#6fb4e8', bgImage: TEX.pixelDay, bgInk: '#1d2a5a', bgSub: '#2c3d70', card: '#fff1c4', card2: '#f7e2a0', line: '#1d2a5a', ink: '#1d2a5a', sub: '#4a5a8a', sub2: '#2c3d70', accent: '#e8384a', accent2: '#2a5ad0', onAccent: '#ffffff', onAccent2: '#ffffff', input: '#fffbe8', sheet: '#fff1c4', nav: '#1d2a5a', navInk: '#c9d6ff', navActive: '#ffd84a', track: '#1d2a5a22', good: '#2f9a3a' }),
     fonts: { google: ['Nunito:ital,wght@0,600;0,700;0,800;1,700', 'Pixelify+Sans:wght@400;600;700', 'Silkscreen:wght@400;700'], logo: 'Pixelify Sans', display: 'Silkscreen', body: 'Pixelify Sans', upper: true, displayAdjust: 0.44, displayWeight: 700, logoSize: 46 },
     card: 'pixel', radius: 0, meter: { kind: 'pixel', variant: 'bigheart' }, streak: 'pixel',
-    hero: { src: A + 'pixel-adventure/scene-player2.png', frame: 'pixel', wordmark: true, pixelated: true },
+    hero: { src: A + 'pixel-adventure/scene-player2-hd.png', frame: 'pixel', wordmark: true, pixelated: true },
     preview: A + 'pixel-adventure/preview-player2.webp', swatches: ['#6fb4e8', '#7cc46a', '#ffd84a', '#e8384a', '#1d2a5a'],
   },
 ];

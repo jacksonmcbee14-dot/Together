@@ -119,7 +119,7 @@ export function CozyQuestHome({ onNav, onLog, onOpenHeart }: { onNav: (r: string
         <Box className="flex items-center gap-2 px-3 py-1.5"><Sprite rows={STAR} palette={P} size={20} /><span style={{ fontFamily: PX, fontWeight: 600, fontSize: 18 }}>{s.level.xp.toLocaleString()} XP</span></Box>
       </div>
       <div>
-        <Scene src="themes/pixel-adventure/scene-cozy.png" aspect="548 / 216" />
+        <Scene src="themes/pixel-adventure/scene-cozy-hd.png" aspect="548 / 216" />
         <Box className="relative z-10 mx-6 -mt-6 px-4 py-3">
           <div className="flex items-center justify-center gap-3">
             <PixelHeart fill={1} size={40} />
@@ -167,7 +167,7 @@ export function PlayerTwoHome({ onNav, onLog, onOpenHeart }: { onNav: (r: string
         <Gear onNav={onNav} />
       </div>
       <div className="relative">
-        <Scene src="themes/pixel-adventure/scene-player2.png" aspect="416 / 352" />
+        <Scene src="themes/pixel-adventure/scene-player2-hd.png" aspect="416 / 352" />
         <div className="absolute inset-x-0 top-1 flex justify-center pr-[18%]">
           <svg viewBox="0 0 13 12" className="h-[70px] w-[70px]" shapeRendering="crispEdges" style={{ filter: 'drop-shadow(3px 4px 0 rgba(0,0,0,.35))' }}>
             {bits.flatMap((r, y) => [...r].map((b, x) => b === '1' ? <rect key={`${x}-${y}`} x={x + 1} y={y + 1} width="1.02" height="1.02" fill={(bits.length - y) / bits.length <= f + 0.05 ? '#e8384a' : '#ffffffcc'} /> : null))}
