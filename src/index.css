@@ -34,8 +34,23 @@
 
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 #root { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; }
-/* Keep the bar painted in place (no subpixel shifts while scrolling or tapping). */
-.tg-nav { transform: translateZ(0); will-change: transform; }
+/* The app scrolls inside #root. Anchor its sibling tab bar to the visible
+   viewport so standalone Safari's fixed-position layer cannot lift it. */
+.tg-nav.theme-nav {
+  position: absolute;
+  bottom: auto;
+  top: 100%;
+  top: 100dvh;
+  translate: 0 -100%;
+}
+.tg-nav::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: env(safe-area-inset-bottom, 0px);
+  background: inherit;
+  pointer-events: none;
+}
 body {
   margin: 0;
   background-color: var(--t-bg);
