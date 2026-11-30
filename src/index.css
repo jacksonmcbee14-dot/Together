@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #150f2b;
+  --color-card: #221a42;
+  --color-card2: #2b2152;
+  --color-line: #3a2f63;
+  --color-ink: #f6f1ff;
+  --color-sub: #b4aad6;
+  --color-sub2: #d8d0f0;
+  --color-pink: #ff5c93;
+  --color-orange: #ffb04f;
+  --font-display: 'Anton', 'Impact', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --radius-card: 20px;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: #150f2b;
+  color: #f6f1ff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+* { box-sizing: border-box; }
+button { cursor: pointer; touch-action: manipulation; }
+input, textarea, select { font-size: 16px; } /* stops iOS zoom on focus */
+
+@layer components {
+  .card { @apply rounded-[20px] bg-card border border-line p-4; }
+  .display { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.01em; font-weight: 400; line-height: 0.95; }
+  .label { @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-sub; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 font-semibold transition active:scale-[0.97] disabled:opacity-40; }
+  .btn-pink { @apply bg-pink text-[#1a0d22]; }
+  .btn-orange { @apply bg-orange text-[#22160a]; }
+  .btn-ghost { @apply border border-line bg-card2 text-ink; }
+  .input { @apply min-h-11 w-full rounded-2xl border border-line bg-[#1b1438] px-4 py-3 text-ink placeholder:text-sub/70 outline-none focus:border-pink; }
+  .chip { @apply inline-flex min-h-11 items-center rounded-full border border-line bg-card2 px-3.5 text-sm font-medium text-sub2 transition active:scale-95; }
+  .chip-on { @apply border-pink bg-pink/15 text-ink; }
+}
+
+.safe-top { padding-top: max(env(safe-area-inset-top), 12px); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.glow-pink { box-shadow: 0 0 24px -4px rgba(255, 92, 147, 0.55); }
+.glow-orange { box-shadow: 0 0 24px -4px rgba(255, 176, 79, 0.55); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
