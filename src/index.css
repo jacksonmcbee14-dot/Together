@@ -41,6 +41,9 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
   bottom: auto;
   top: 100%;
   top: 100dvh;
+  /* The row already has bottom padding. Leave just enough extra clearance
+     for the gesture indicator on edge-to-edge displays. */
+  padding-bottom: clamp(0px, calc(env(safe-area-inset-bottom, 0px) - 16px), 18px);
   translate: 0 -100%;
 }
 .tg-nav::after {
