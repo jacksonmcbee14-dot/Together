@@ -1,0 +1,164 @@
+{
+ "source": "/root/.claude/uploads/0e0e8015-e123-5705-906f-69784b0336be/4004738c-image.png",
+ "out": "/home/user/together/public/themes/italian-riviera/plates",
+ "screens": [
+  {
+   "box": [
+    4,
+    18,
+    292,
+    640
+   ],
+   "plates": [
+    {
+     "name": "poster",
+     "y": [
+      0,
+      577
+     ],
+     "upscale": 3,
+     "erase": [
+      {
+       "box": [
+        24,
+        10,
+        58,
+        28
+       ],
+       "mode": "light"
+      },
+      {
+       "box": [
+        214,
+        10,
+        270,
+        28
+       ],
+       "mode": "light"
+      },
+      {
+       "box": [
+        98,
+        6,
+        190,
+        34
+       ],
+       "mode": "box",
+       "pad": 0
+      },
+      {
+       "box": [
+        76,
+        510,
+        212,
+        540
+       ],
+       "mode": "dark",
+       "pad": 1
+      },
+      {
+       "box": [
+        76,
+        542,
+        216,
+        562
+       ],
+       "mode": "dark",
+       "pad": 1
+      }
+     ]
+    },
+    {
+     "name": "nav",
+     "y": [
+      577,
+      622
+     ],
+     "upscale": 3,
+     "erase": [
+      {
+       "box": [
+        8,
+        579,
+        282,
+        620
+       ],
+       "mode": "color",
+       "pad": 1
+      },
+      {
+       "box": [
+        8,
+        579,
+        282,
+        620
+       ],
+       "mode": "light",
+       "pad": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "box": [
+    306,
+    18,
+    594,
+    640
+   ],
+   "plates": [
+    {
+     "name": "journey",
+     "y": [
+      32,
+      577
+     ],
+     "upscale": 3,
+     "erase": [
+      {
+       "box": [
+        148,
+        210,
+        170,
+        236
+       ],
+       "mode": "box",
+       "pad": 0
+      },
+      {
+       "box": [
+        86,
+        485,
+        212,
+        519
+       ],
+       "mode": "dark",
+       "pad": 1
+      },
+      {
+       "box": [
+        110,
+        520,
+        192,
+        541
+       ],
+       "mode": "dark",
+       "pad": 1
+      },
+      {
+       "box": [
+        52,
+        543,
+        244,
+        561
+       ],
+       "mode": "box",
+       "pad": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

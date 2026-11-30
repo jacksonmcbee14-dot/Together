@@ -78,7 +78,10 @@ for screen in spec['screens']:
             (x0c, y0c, x1c, y1c), (sx, sy) = c['box'], c['from']
             img[y0c:y1c, x0c:x1c] = img[sy:sy + (y1c - y0c), sx:sx + (x1c - x0c)]
         crop = img[y0:y1, x0:x1]
-        Image.fromarray(crop[:, :, ::-1]).save(f"{out_dir}/{name}.webp", quality=plate.get('q', 88))
+        out_img = Image.fromarray(crop[:, :, ::-1])
+        if plate.get('upscale'):
+            k = plate['upscale']; out_img = out_img.resize((out_img.width * k, out_img.height * k), Image.LANCZOS)
+        out_img.save(f"{out_dir}/{name}.webp", quality=plate.get('q', 88))
         manifest[name] = {'w': int(x1 - x0), 'h': int(y1 - y0)}
         print(name, manifest[name])
 

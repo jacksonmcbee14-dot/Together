@@ -130,7 +130,7 @@ export const EDITIONS: Edition[] = [
     description: 'Mediterranean navy, butter-yellow lemons and a coastal journey from Sorrento to Amalfi.',
     source: 'Italian Riviera detail mockup (8 screens)',
     palette: light({ bg: '#123757', bgImage: TEX.riviera, bgInk: '#fbf1d8', bgSub: '#e3cf9a', card: '#f7edd3', card2: '#efe0b8', line: '#16426a33', ink: '#1d3550', sub: '#5f6b78', sub2: '#34485e', accent: '#b8322a', accent2: '#e8b830', onAccent: '#fff5e4', onAccent2: '#2a2008', input: '#fffaf0', sheet: '#f6ebcf', nav: '#123757', navInk: '#d9c79a', navActive: '#f2c84a', track: '#1d355018', good: '#5a7a2a' }),
-    fonts: { google: ['Playfair+Display:ital,wght@0,600;1,700;1,800', 'Lora:wght@400;600'], logo: 'Playfair Display', display: 'Playfair Display', body: 'Lora', upper: false, displayWeight: 700 },
+    fonts: { google: ['Playfair+Display:ital,wght@0,600;1,700;1,800', 'Lora:wght@400;600', 'Libre+Baskerville:wght@700', 'Lato:wght@600;700'], logo: 'Playfair Display', display: 'Playfair Display', body: 'Lora', upper: false, displayWeight: 700 },
     card: 'postcard', radius: 12, meter: { kind: 'journey', style: 'coast', stops: ['Sorrento', 'Ravello', 'Praiano', 'Positano', 'Amalfi'] }, streak: 'default',
     hero: { src: A + 'italian-riviera/hero-dolce.webp', frame: 'postcard', wordmark: true },
     decor: [A + 'italian-riviera/postcard.webp'],
