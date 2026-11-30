@@ -12,13 +12,6 @@ import { describe } from '../lib/heartDescription';
 import { useTheme } from '../themes/ThemeProvider';
 import { MeterVisual } from '../themes/meters';
 import { StreakNumber, ThemeHero } from '../themes/decor';
-import { ScrapbookHomePlates } from '../themes/plates/Scrapbook';
-import { AmericanaHomePlates } from '../themes/plates/Americana';
-import { RecordHomePlates } from '../themes/plates/RecordStore';
-import { ParkHomePlates } from '../themes/plates/NationalPark';
-import { SpaceHomePlates } from '../themes/plates/SpaceAge';
-import { BoardHome, hasBoard } from '../themes/plates/Boards';
-import { RivieraHomePlates } from '../themes/plates/Riviera';
 import { CozyQuestHome, PlayerTwoHome } from '../themes/plates/Pixel';
 import { AmericanaHome, BoardAHome, BoardBHome, ParkHome, RecordHome, RivieraHome, ScrapbookHome, SpaceHome } from '../themes/layouts';
 
@@ -26,24 +19,15 @@ const LAYOUTS = { scrapbook: ScrapbookHome, americana: AmericanaHome, record: Re
 
 export default function Home({ onSettings, onWeekly, onNav, onLog }: { onSettings: () => void; onWeekly: () => void; onNav: (r: string) => void; onLog: () => void }) {
   const s = useStore();
-  const { me, partner, couple } = s;
+  const { me, partner } = s;
   const { edition } = useTheme();
   const [openHeart, setOpenHeart] = useState<Heart | null>(null);
   const Layout = edition.layout && edition.layout !== 'classic' ? LAYOUTS[edition.layout] : null;
-  const Plates = edition.id === 'sb-sunset' ? ScrapbookHomePlates : edition.id === 'us-route66' ? AmericanaHomePlates : edition.id === 'rs-golden' ? RecordHomePlates : edition.id === 'np-alpine' ? ParkHomePlates : edition.id === 'sa-mission' ? SpaceHomePlates : edition.id === 'ir-dolce' ? RivieraHomePlates : null;
   const PixelHome = edition.id === 'px-cozy' ? CozyQuestHome : edition.id === 'px-player2' ? PlayerTwoHome : null;
-  const Board = !PixelHome && hasBoard(edition.id);
-  if (Layout || Plates || Board || PixelHome) {
+  if (Layout || PixelHome) {
     return (
       <div className="space-y-4">
-        {!partner && couple && (
-          <div className="card border-orange/50">
-            <p className="label text-orange">Waiting for your partner</p>
-            <p className="mt-1 text-sub2">Send them this code to join:</p>
-            <button className="display mt-2 text-5xl tracking-[0.2em]" onClick={() => navigator.share?.({ text: `Join me on Together with code ${couple.code}` }).catch(() => {})}>{couple.code}</button>
-          </div>
-        )}
-        {PixelHome ? <PixelHome onNav={onNav} onLog={onLog} onOpenHeart={setOpenHeart} /> : Plates ? <Plates onNav={onNav} onOpenHeart={setOpenHeart} /> : Board ? <BoardHome onNav={onNav} onLog={onLog} onOpenHeart={setOpenHeart} /> : Layout && <Layout onNav={onNav} onLog={onLog} onOpenHeart={setOpenHeart} />}
+        {PixelHome ? <PixelHome onNav={onNav} onLog={onLog} onOpenHeart={setOpenHeart} /> : Layout && <Layout onNav={onNav} onLog={onLog} onOpenHeart={setOpenHeart} />}
         <HeartDetail heart={openHeart} onClose={() => setOpenHeart(null)} />
       </div>
     );
@@ -68,13 +52,6 @@ export default function Home({ onSettings, onWeekly, onNav, onLog }: { onSetting
         <ThemeHero edition={edition} right={gear} subtitle={names} />
       )}
 
-      {!partner && couple && (
-        <div className="card border-orange/50">
-          <p className="label text-orange">Waiting for your partner</p>
-          <p className="mt-1 text-sub2">Send them this code to join:</p>
-          <button className="display mt-2 text-5xl tracking-[0.2em]" onClick={() => navigator.share?.({ text: `Join me on Together with code ${couple.code}` }).catch(() => {})}>{couple.code}</button>
-        </div>
-      )}
 
       {classic ? <><StreakCard /><MeterCard /></> : <><MeterCard /><StreakCard /></>}
       <LevelCard />

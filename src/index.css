@@ -295,3 +295,35 @@ html[data-family="pixel-adventure"] .theme-scene-sign h1{font-size:clamp(19px,5v
 html[data-family="pixel-adventure"] .theme-scene-art{image-rendering:pixelated;}
 html[data-family="pixel-adventure"] .theme-nav{border-radius:0;}
 html[data-family="pixel-adventure"] .theme-nav-item,html[data-family="pixel-adventure"] .theme-heart-button,html[data-family="pixel-adventure"] .theme-pages .btn,html[data-family="pixel-adventure"] .theme-sheet .btn,html[data-family="pixel-adventure"] .theme-pages .input {border-radius:0;}
+
+/* Materials follow the document theme, including controls rendered in portals. */
+html[data-family="scrapbook"] {
+  --control-finish: repeating-linear-gradient(8deg,#84563009 0 1px,transparent 1px 3px),linear-gradient(108deg,#ab783022,transparent 45%,#af77282b);
+  --control-edge: polygon(0 3px,6% 1px,12% 3px,20% 0,32% 2px,48% 0,60% 3px,76% 1px,90% 3px,100% 0,calc(100% - 1px) 40%,100% calc(100% - 3px),91% 100%,79% calc(100% - 2px),67% 100%,55% calc(100% - 3px),38% 100%,25% calc(100% - 2px),14% 100%,0 calc(100% - 3px),2px 52%);
+}
+html[data-family="national-park"] { --control-finish: repeating-linear-gradient(3deg,#62471f10 0 1px,transparent 1px 6px); --control-radius: 5px; --control-rim: #887443; }
+html[data-family="record-store"] { --control-finish: repeating-linear-gradient(177deg,#652c0d15 0 1px,transparent 1px 5px); --control-radius: 6px; --control-rim: #b67637; }
+html[data-family="italian-riviera"] { --control-finish: linear-gradient(102deg,#d9ab5e25,transparent 45%,#bd823615); --control-radius: 4px; --control-rim: #aa8050; }
+html[data-family="space-age"] { --control-finish: linear-gradient(#fff3,transparent 24%,transparent 76%,#3e211d33); --control-rim: #b59476; --control-radius: 10px; }
+html[data-family="americana"] { --control-finish: linear-gradient(#fff3,transparent 40%,#8d312719); --control-rim: #af6250; --control-radius: 7px; }
+html[data-family="indie-film"] { --control-finish: repeating-linear-gradient(0deg,#32261d0a 0 1px,transparent 1px 3px); --control-rim: #786557; --control-radius: 2px; }
+html[data-family="art-deco"] { --control-finish: linear-gradient(135deg,#cba55335 0 3px,transparent 3px 7px,#cba55344 7px 8px,transparent 8px); --control-rim: #ae914b; --control-radius: 1px; }
+html[data-family="pixel-adventure"] { --control-finish: linear-gradient(0deg,#25163830 0 3px,transparent 3px); --control-rim: #47364e; --control-radius: 0px; }
+html[data-family]:not([data-family="classic"]) :where(.theme-sheet,.btn,.chip,.input,select,textarea,button.bg-card,button.bg-card2,.theme-nav-item.is-active) {
+  background-image: var(--control-finish);
+  border-radius: var(--control-radius,3px);
+  border-color: var(--control-rim,var(--t-line));
+}
+html[data-family="scrapbook"] :is(.card,.theme-sheet,.btn,.chip,.input,.surface,button.bg-card,button.bg-card2,.theme-nav-item.is-active) {
+  clip-path: var(--control-edge);
+  background-image: var(--control-finish);
+}
+html[data-family="scrapbook"] :where(.theme-pages,.theme-sheet,.theme-home) button:enabled:active {
+  background-color: color-mix(in srgb,var(--t-card) 84%,var(--t-accent));
+  color: var(--t-ink);
+  clip-path: var(--control-edge);
+}
+html[data-family]:not([data-family="classic"]) :is(button,input,select,textarea):focus-visible {
+  outline: 2px solid var(--t-nav-active);
+  outline-offset: -4px;
+}

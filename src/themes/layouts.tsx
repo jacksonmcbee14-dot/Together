@@ -438,7 +438,7 @@ export function SpaceHome({ onNav, onOpenHeart }: LayoutProps) {
   const chrome = { borderColor: '#b9bec4', background: 'linear-gradient(#f1e2c2,#e6d1a8)', boxShadow: 'inset 0 2px 6px rgba(0,0,0,.25), 0 6px 14px -6px rgba(0,0,0,.8)' };
   const tiles = [
     { label: 'Chores', I: ListIcon, go: 'chores' }, { label: 'Groceries', I: CartIcon, go: 'groceries' },
-    { label: 'Meals', I: MealIcon, go: 'groceries/meals' }, { label: 'Plans', I: CalendarIcon, go: 'weekly' },
+    { label: 'Meals', I: MealIcon, go: 'groceries/meals' }, { label: 'Plans', I: CalendarIcon, go: 'plans' },
   ];
   return (
     <div className="space-y-4">
