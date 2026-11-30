@@ -17,7 +17,7 @@ const light = (p: Partial<Palette> & Pick<Palette, 'bg' | 'card' | 'accent' | 'a
 export const EDITIONS: Edition[] = [
   // ───────────────────────── Classic ─────────────────────────
   {
-    id: 'classic', family: 'classic', name: 'Together Classic', tagline: 'Vice City night',
+    id: 'classic', family: 'classic', layout: 'classic', name: 'Together Classic', tagline: 'Vice City night',
     description: 'The original look: hot pink and sunset orange on a deep violet night.',
     source: 'Original app',
     palette: dark({ bg: '#150F2B', card: '#221A42', card2: '#2B2152', line: '#3A2F63', accent: '#FF5C93', accent2: '#FFB04F', input: '#1b1438', sheet: '#1c1538', track: '#140e2a', nav: '#150F2BE6' }),
@@ -28,18 +28,18 @@ export const EDITIONS: Edition[] = [
 
   // ───────────────────────── The Scrapbook ─────────────────────────
   {
-    id: 'sb-sunset', family: 'scrapbook', name: 'Sunset Memories', tagline: 'Our journey',
+    id: 'sb-sunset', family: 'scrapbook', layout: 'scrapbook', name: 'Sunset Memories', tagline: 'Our journey',
     description: 'The full scrapbook: us on the back of the SS at golden hour, torn notebook pages, tape and polaroids.',
     source: 'Scrapbook detail mockup (two phones)',
-    palette: light({ bg: '#b98f62', bgImage: TEX.kraft, bgInk: '#3a1d12', bgSub: '#5a3a26', card: '#f1e4c8', card2: '#e7d5b0', line: '#a8875f66', ink: '#3b2116', sub: '#7a5a44', sub2: '#5c3d2c', accent: '#8e2a22', accent2: '#d9822b', onAccent: '#f8ecd4', input: '#fbf3e2', sheet: '#efe1c3', nav: '#efe2c6', navInk: '#6b4a36', navActive: '#8e2a22', track: '#5c3d2c22' }),
-    fonts: { google: ['Lobster', 'Caveat:wght@600;700', 'Courier+Prime:wght@400;700'], logo: 'Lobster', display: 'Caveat', body: 'Courier Prime', upper: false, displayAdjust: 0.42, displayWeight: 700 },
+    palette: light({ bg: '#4a2416', bgImage: TEX.leather, bgInk: '#f3e6c9', bgSub: '#d9bf98', card: '#f1e4c8', card2: '#e7d5b0', line: '#a8875f66', ink: '#3b2116', sub: '#7a5a44', sub2: '#5c3d2c', accent: '#8e2a22', accent2: '#d9822b', onAccent: '#f8ecd4', input: '#fbf3e2', sheet: '#efe1c3', nav: '#efe2c6', navInk: '#6b4a36', navActive: '#8e2a22', track: '#5c3d2c22' }),
+    fonts: { google: ['Lobster', 'Caveat:ital,wght@0,600;0,700;1,500', 'Courier+Prime:wght@400;700', 'Special+Elite'], logo: 'Lobster', display: 'Caveat', body: 'Courier Prime', upper: false, displayAdjust: 0.42, displayWeight: 700 },
     card: 'torn', radius: 4, meter: { kind: 'heartSketch' }, streak: 'handwritten',
     hero: { src: A + 'scrapbook/hero-sunset.webp', frame: 'bleed', wordmark: true, focus: '50% 40%' },
     decor: [A + 'scrapbook/polaroid-mountain.webp', A + 'scrapbook/polaroid-campfire.webp', A + 'scrapbook/polaroid-lake.webp'],
     preview: A + 'scrapbook/preview-sunset.webp', swatches: ['#5a2e1f', '#8e2a22', '#d9822b', '#f1e4c8', '#b98f62'],
   },
   {
-    id: 'sb-notebook', family: 'scrapbook', name: 'Our Little Notebook', tagline: 'A nostalgic journey',
+    id: 'sb-notebook', family: 'scrapbook', layout: 'boardA', name: 'Our Little Notebook', tagline: 'A nostalgic journey',
     description: 'Cream journal pages, pressed flowers and a hand-inked arc meter. Lighter and airier.',
     source: 'Collection board 1 · The Scrapbook',
     palette: light({ bg: '#efe3cb', bgImage: TEX.cream, card: '#fbf4e4', card2: '#f3e7cd', line: '#8a5a3a33', ink: '#4a2618', sub: '#8a6a50', sub2: '#5e3a28', accent: '#9c3324', accent2: '#e0912f', input: '#fffaf0', sheet: '#f8efdc', nav: '#fbf4e4', track: '#9c332418' }),
@@ -49,7 +49,7 @@ export const EDITIONS: Edition[] = [
     preview: A + 'scrapbook/preview-notebook.webp', swatches: ['#4a2618', '#9c3324', '#c46a2c', '#e0912f', '#fbf4e4', '#5f6b3a'],
   },
   {
-    id: 'sb-longway', family: 'scrapbook', name: 'The Long Way Home', tagline: 'A love story in every detail',
+    id: 'sb-longway', family: 'scrapbook', layout: 'boardB', name: 'The Long Way Home', tagline: 'A love story in every detail',
     description: 'Collage layers, typewriter notes and a stamped ring meter. The most handmade of the three.',
     source: 'Collection board 2 · The Scrapbook',
     palette: light({ bg: '#d8c3a0', bgImage: TEX.kraft, bgInk: '#3d2015', card: '#f4e8d0', card2: '#eadbbb', line: '#6b3a2244', ink: '#3d2015', sub: '#7d5c44', sub2: '#5a3826', accent: '#7e2d1f', accent2: '#c8792a', input: '#fbf3e3', sheet: '#f2e5ca', nav: '#f4e8d0', track: '#7e2d1f1c' }),
@@ -61,17 +61,17 @@ export const EDITIONS: Edition[] = [
 
   // ───────────────────────── The Record Store ─────────────────────────
   {
-    id: 'rs-golden', family: 'record-store', name: 'Golden Grooves', tagline: 'Spin our love forever',
+    id: 'rs-golden', family: 'record-store', layout: 'record', name: 'Golden Grooves', tagline: 'Spin our love forever',
     description: 'Walnut cabinet, a spinning turntable meter, rainbow stripes and cream record-shop cards.',
     source: 'Record Store detail mockup (turntable)',
     palette: dark({ bg: '#3b2112', bgImage: TEX.walnut, bgInk: '#fbeed3', bgSub: '#e7c79a', card: '#f3e4c4', card2: '#e9d4aa', line: '#5a321933', ink: '#3a1f10', sub: '#7a5532', sub2: '#5a3a1e', accent: '#c4521d', accent2: '#e7a32b', onAccent: '#fff3df', onAccent2: '#2e1a08', input: '#fff8ea', sheet: '#f1e0bc', nav: '#f3e4c4', navInk: '#6a4628', navActive: '#c4521d', track: '#3a1f1022', good: '#5d7a2e' }),
-    fonts: { google: ['Shrikhand', 'Fraunces:opsz,wght,SOFT@9..144,900,100', 'DM+Sans:wght@400;500;700'], logo: 'Shrikhand', display: 'Fraunces', body: 'DM Sans', upper: false, displayAdjust: 0.5, displayWeight: 900 },
+    fonts: { google: ['Shrikhand', 'Fraunces:opsz,wght,SOFT@9..144,900,100', 'DM+Sans:wght@400;500;600;700', 'Nunito+Sans:wght@500;700'], logo: 'Shrikhand', display: 'Fraunces', body: 'DM Sans', upper: false, displayAdjust: 0.5, displayWeight: 900 },
     card: 'sleeve', radius: 14, meter: { kind: 'vinyl', variant: 'turntable' }, streak: 'default',
     decor: [A + 'record-store/album-sunset.webp', A + 'record-store/album-rainbow.webp'],
     preview: A + 'record-store/preview-golden.webp', swatches: ['#3b2112', '#c4521d', '#e7a32b', '#f3e4c4', '#7a3a1a'],
   },
   {
-    id: 'rs-sidea', family: 'record-store', name: 'Side A, Side B', tagline: 'Two sides, one record',
+    id: 'rs-sidea', family: 'record-store', layout: 'boardA', name: 'Side A, Side B', tagline: 'Two sides, one record',
     description: 'A record with a heart on the label, shelves of sleeves and warm mustard light.',
     source: 'Collection board 1 · The Record Store',
     palette: dark({ bg: '#2a170c', bgImage: TEX.darkwood, bgInk: '#fbe9c6', bgSub: '#d9b27a', card: '#4a2a16', card2: '#5a341c', line: '#e7b25a33', ink: '#fbe9c6', sub: '#d9b27a', sub2: '#f0d3a0', accent: '#e8a73a', accent2: '#c8401f', onAccent: '#2a170c', onAccent2: '#fff0dc', input: '#00000033', sheet: '#3a2112', nav: '#2a170cf0', navInk: '#d9b27a', navActive: '#e8a73a', track: '#00000066' }),
@@ -82,7 +82,7 @@ export const EDITIONS: Edition[] = [
     preview: A + 'record-store/preview-sidea.webp', swatches: ['#2a170c', '#c8401f', '#e8a73a', '#f0d3a0', '#fbe9c6'],
   },
   {
-    id: 'rs-afterhours', family: 'record-store', name: 'After Hours', tagline: 'Spin through life together',
+    id: 'rs-afterhours', family: 'record-store', layout: 'boardB', name: 'After Hours', tagline: 'Spin through life together',
     description: 'Lights low, one lamp on, a glowing ring around the record. The late-night pressing.',
     source: 'Collection board 2 · The Record Store',
     palette: dark({ bg: '#1c100a', bgImage: TEX.darkwood, bgInk: '#f6e3c4', bgSub: '#c9a27a', card: '#2c1a10', card2: '#3a2416', line: '#e0872f33', ink: '#f6e3c4', sub: '#c9a27a', sub2: '#e8cfaa', accent: '#e0872f', accent2: '#f0c46a', onAccent: '#1c100a', onAccent2: '#1c100a', sheet: '#24150c', nav: '#1c100af0', navInk: '#c9a27a', navActive: '#e0872f' }),
@@ -94,7 +94,7 @@ export const EDITIONS: Edition[] = [
 
   // ───────────────────────── National Park ─────────────────────────
   {
-    id: 'np-alpine', family: 'national-park', name: 'Alpine Escape', tagline: 'Our adventure together',
+    id: 'np-alpine', family: 'national-park', layout: 'park', name: 'Alpine Escape', tagline: 'Our adventure together',
     description: 'Big mountain poster art, parchment trail cards and a relationship trail from Basecamp to Summit.',
     source: 'National Park detail mockup',
     palette: light({ bg: '#1f3326', bgImage: TEX.forest, bgInk: '#f3e8cf', bgSub: '#cdbf9a', card: '#efe2c2', card2: '#e4d3ac', line: '#3c4a2a44', ink: '#2d2a1a', sub: '#6c6142', sub2: '#4a442c', accent: '#c4572a', accent2: '#d99b2b', onAccent: '#fff4e2', input: '#f9f0db', sheet: '#ece0c0', nav: '#22382a', navInk: '#cdbf9a', navActive: '#efe2c2', track: '#2d2a1a1f', good: '#3d6b3a' }),
@@ -104,7 +104,7 @@ export const EDITIONS: Edition[] = [
     preview: A + 'national-park/preview-alpine.webp', swatches: ['#1f3326', '#3d5a3a', '#c4572a', '#d99b2b', '#efe2c2'],
   },
   {
-    id: 'np-campfire', family: 'national-park', name: 'Campfire Club', tagline: 'Explore life together',
+    id: 'np-campfire', family: 'national-park', layout: 'boardA', name: 'Campfire Club', tagline: 'Explore life together',
     description: 'Daytime poster blues, a carved wooden meter sign and the warmth of a fire that grows with you.',
     source: 'Collection board 1 · National Park',
     palette: light({ bg: '#e9dfc4', bgImage: TEX.sky, card: '#f6eed8', card2: '#ece0bf', line: '#5a4a2a33', ink: '#33301f', sub: '#6f6648', sub2: '#4c4630', accent: '#b5562a', accent2: '#e0a33a', input: '#fffaf0', sheet: '#f4ebd2', nav: '#6b4a2b', navInk: '#efdcb6', navActive: '#ffd27a', track: '#33301f18', good: '#4a7a3a' }),
@@ -114,7 +114,7 @@ export const EDITIONS: Edition[] = [
     preview: A + 'national-park/preview-campfire.webp', swatches: ['#e9b23a', '#3d6b3a', '#b5562a', '#6fa8c8', '#f6eed8'],
   },
   {
-    id: 'np-outdoors', family: 'national-park', name: 'The Great Outdoors', tagline: 'Adventure together',
+    id: 'np-outdoors', family: 'national-park', layout: 'boardB', name: 'The Great Outdoors', tagline: 'Adventure together',
     description: 'Deep pine green, a park emblem meter and Adventure Together stamps.',
     source: 'Collection board 2 · National Park',
     palette: dark({ bg: '#18271d', bgImage: TEX.forest, bgInk: '#efe4c6', bgSub: '#b8b08c', card: '#243a2b', card2: '#2c4634', line: '#d9c79a33', ink: '#efe4c6', sub: '#b8b08c', sub2: '#d6cba6', accent: '#d9832f', accent2: '#e8c46a', onAccent: '#1a1408', onAccent2: '#1a1408', sheet: '#1f3225', nav: '#152219f2', navInk: '#b8b08c', navActive: '#e8c46a' }),
@@ -126,7 +126,7 @@ export const EDITIONS: Edition[] = [
 
   // ───────────────────────── Italian Riviera ─────────────────────────
   {
-    id: 'ir-dolce', family: 'italian-riviera', name: 'La Dolce Vita', tagline: 'La Riviera',
+    id: 'ir-dolce', family: 'italian-riviera', layout: 'riviera', name: 'La Dolce Vita', tagline: 'La Riviera',
     description: 'Mediterranean navy, butter-yellow lemons and a coastal journey from Sorrento to Amalfi.',
     source: 'Italian Riviera detail mockup (8 screens)',
     palette: light({ bg: '#123757', bgImage: TEX.riviera, bgInk: '#fbf1d8', bgSub: '#e3cf9a', card: '#f7edd3', card2: '#efe0b8', line: '#16426a33', ink: '#1d3550', sub: '#5f6b78', sub2: '#34485e', accent: '#b8322a', accent2: '#e8b830', onAccent: '#fff5e4', onAccent2: '#2a2008', input: '#fffaf0', sheet: '#f6ebcf', nav: '#123757', navInk: '#d9c79a', navActive: '#f2c84a', track: '#1d355018', good: '#5a7a2a' }),
@@ -137,7 +137,7 @@ export const EDITIONS: Edition[] = [
     preview: A + 'italian-riviera/preview-dolce.webp', swatches: ['#123757', '#2f6fa0', '#e8b830', '#b8322a', '#f7edd3', '#6b7a3a'],
   },
   {
-    id: 'ir-amalfi', family: 'italian-riviera', name: 'Amalfi Summer', tagline: 'La dolce vita, insieme',
+    id: 'ir-amalfi', family: 'italian-riviera', layout: 'boardA', name: 'Amalfi Summer', tagline: 'La dolce vita, insieme',
     description: 'Sun-washed sky, a lemon-wreath arch meter and terraces over the sea.',
     source: 'Collection board 1 · Italian Riviera',
     palette: light({ bg: '#dfeef3', bgImage: TEX.sky, card: '#fffaf0', card2: '#f6eed8', line: '#2a5a8033', ink: '#1f3a55', sub: '#5c7086', sub2: '#34506b', accent: '#2f6fa0', accent2: '#e8b830', onAccent: '#ffffff', input: '#ffffff', sheet: '#fdf7ea', nav: '#fffaf0', navInk: '#5c7086', navActive: '#2f6fa0', track: '#1f3a5518', good: '#5a8a3a' }),
@@ -147,7 +147,7 @@ export const EDITIONS: Edition[] = [
     preview: A + 'italian-riviera/preview-amalfi.webp', swatches: ['#2f6fa0', '#e8b830', '#e0882a', '#3d7a4a', '#fffaf0'],
   },
   {
-    id: 'ir-postcards', family: 'italian-riviera', name: 'Postcards from Italy', tagline: 'Enjoy the journey',
+    id: 'ir-postcards', family: 'italian-riviera', layout: 'boardB', name: 'Postcards from Italy', tagline: 'Enjoy the journey',
     description: 'A Vespa on the coast road, a postage-stamp meter and airmail edges.',
     source: 'Collection board 2 · Italian Riviera',
     palette: light({ bg: '#2a5d8c', bgImage: TEX.riviera, bgInk: '#fdf4dc', bgSub: '#e9d8a8', card: '#fbf2dc', card2: '#f1e3bf', line: '#2a5d8c33', ink: '#1e3a5a', sub: '#5d6f84', sub2: '#33506e', accent: '#c0392b', accent2: '#2a5d8c', onAccent: '#fff6e6', onAccent2: '#ffffff', input: '#fffaf0', sheet: '#f8eed4', nav: '#fbf2dc', navInk: '#5d6f84', navActive: '#c0392b', track: '#1e3a5a18' }),
@@ -159,7 +159,7 @@ export const EDITIONS: Edition[] = [
 
   // ───────────────────────── Space Age ─────────────────────────
   {
-    id: 'sa-mission', family: 'space-age', name: 'Mission Together', tagline: 'Our mission together',
+    id: 'sa-mission', family: 'space-age', layout: 'space', name: 'Mission Together', tagline: 'Our mission together',
     description: 'Cockpit chrome, an analog meter with colour bands, odometer streak and mission patches.',
     source: 'Space Age detail mockup (cockpit)',
     palette: dark({ bg: '#1a0f0a', bgImage: TEX.stars, bgInk: '#f6e6c8', bgSub: '#d0a77a', card: '#f1e2c2', card2: '#e6d1a8', line: '#7a4a2a55', ink: '#2a160c', sub: '#7a5232', sub2: '#4e3018', accent: '#d9541e', accent2: '#f0a83a', onAccent: '#fff1de', onAccent2: '#2a160c', input: '#fff8ea', sheet: '#efdfbd', nav: '#2a1810', navInk: '#d0a77a', navActive: '#f0a83a', track: '#2a160c22' }),
@@ -170,7 +170,7 @@ export const EDITIONS: Edition[] = [
     preview: A + 'space-age/preview-mission.webp', swatches: ['#1a0f0a', '#d9541e', '#f0a83a', '#f1e2c2', '#9aa3ad'],
   },
   {
-    id: 'sa-cosmic', family: 'space-age', name: 'Cosmic Lovers', tagline: 'Reach new heights together',
+    id: 'sa-cosmic', family: 'space-age', layout: 'boardA', name: 'Cosmic Lovers', tagline: 'Reach new heights together',
     description: 'Midnight navy, a crescent moon and a slim instrument dial glowing orange.',
     source: 'Collection board 1 · Space Age',
     palette: dark({ bg: '#0e1730', bgImage: `${TEX.stars}, linear-gradient(180deg,#14224a,#0b1226)`, card: '#1a2648', card2: '#22305a', line: '#f0a83a33', ink: '#f5ead2', sub: '#a9b3cc', sub2: '#d6dbe8', bgInk: '#f5ead2', bgSub: '#a9b3cc', accent: '#f08a2c', accent2: '#f4c25a', onAccent: '#1a0f08', onAccent2: '#1a0f08', sheet: '#131e3c', nav: '#0b1226f2', navInk: '#a9b3cc', navActive: '#f4c25a' }),
@@ -180,7 +180,7 @@ export const EDITIONS: Edition[] = [
     preview: A + 'space-age/preview-cosmic.webp', swatches: ['#0e1730', '#1a2648', '#f08a2c', '#f4c25a', '#f5ead2'],
   },
   {
-    id: 'sa-future77', family: 'space-age', name: 'Future ’77', tagline: 'Reach new heights. Together.',
+    id: 'sa-future77', family: 'space-age', layout: 'boardB', name: 'Future ’77', tagline: 'Reach new heights. Together.',
     description: 'Under the observation dome: black, burnt orange and teal, with a tri-colour gauge.',
     source: 'Collection board 2 · Space Age',
     palette: dark({ bg: '#0c0d14', bgImage: TEX.stars, card: '#171a26', card2: '#20243a', line: '#e0612a33', ink: '#f3e6cc', sub: '#a8a49a', sub2: '#d9d1bd', bgInk: '#f3e6cc', bgSub: '#a8a49a', accent: '#e0612a', accent2: '#3a8fa8', onAccent: '#fff', onAccent2: '#fff', sheet: '#12141f', nav: '#0c0d14f2', navInk: '#a8a49a', navActive: '#e0612a' }),
@@ -192,18 +192,18 @@ export const EDITIONS: Edition[] = [
 
   // ───────────────────────── Vintage Americana ─────────────────────────
   {
-    id: 'us-route66', family: 'americana', name: 'Route 66', tagline: 'Good times. Together.',
+    id: 'us-route66', family: 'americana', layout: 'americana', name: 'Route 66', tagline: 'Good times. Together.',
     description: 'Neon over the desert, a chrome speedometer with checkered flags and diner-ticket cards.',
     source: 'Vintage Americana detail mockup (diner + motel)',
     palette: light({ bg: '#7d1518', bgImage: TEX.diner, bgInk: '#fff2dc', bgSub: '#f0c7a8', card: '#f6ead2', card2: '#ecdcb8', line: '#7d151833', ink: '#3a1410', sub: '#7a4a3a', sub2: '#5a2a20', accent: '#c8191f', accent2: '#2a9a9a', onAccent: '#fff4e4', onAccent2: '#ffffff', input: '#fffaf0', sheet: '#f4e6c9', nav: '#8f1a1d', navInk: '#f0c7a8', navActive: '#ffffff', track: '#3a141018' }),
-    fonts: { google: ['Yellowtail', 'Alfa+Slab+One', 'Kaushan+Script', 'Barlow:wght@400;500;600'], logo: 'Yellowtail', display: 'Alfa Slab One', body: 'Barlow', upper: false, displayAdjust: 0.5 },
+    fonts: { google: ['Yellowtail', 'Alfa+Slab+One', 'Kaushan+Script', 'Barlow:wght@400;500;600', 'Oswald:wght@500;600', 'Roboto+Slab:wght@700'], logo: 'Yellowtail', display: 'Alfa Slab One', body: 'Barlow', upper: false, displayAdjust: 0.5 },
     card: 'ticket', radius: 8, meter: { kind: 'gauge', variant: 'speedo' }, streak: 'neon',
     hero: { src: A + 'americana/hero-route66.webp', frame: 'bleed', wordmark: false },
     decor: [A + 'americana/diner.webp'],
     preview: A + 'americana/preview-route66.webp', swatches: ['#c8191f', '#2a9a9a', '#f6ead2', '#1a1a1a', '#d7dde2'],
   },
   {
-    id: 'us-diner', family: 'americana', name: 'Midnight Diner', tagline: 'Open all night',
+    id: 'us-diner', family: 'americana', layout: 'boardA', name: 'Midnight Diner', tagline: 'Open all night',
     description: 'Red neon tubes on black chrome, checkerboard trim and a glowing arc meter.',
     source: 'Collection board 1 · Vintage Americana',
     palette: dark({ bg: '#140708', bgImage: `radial-gradient(ellipse at 50% -10%, rgba(255,60,60,.25), transparent 55%), linear-gradient(180deg,#24090b,#0d0405)`, card: '#22090c', card2: '#2e0d11', line: '#ff3b3b44', ink: '#ffeede', sub: '#d9a59a', sub2: '#f2cfc4', bgInk: '#ffeede', bgSub: '#d9a59a', accent: '#ff3b3b', accent2: '#35d0c8', onAccent: '#1a0405', onAccent2: '#05201e', sheet: '#1a0709', nav: '#0d0405f2', navInk: '#d9a59a', navActive: '#ff5a5a' }),
@@ -213,7 +213,7 @@ export const EDITIONS: Edition[] = [
     preview: A + 'americana/preview-diner.webp', swatches: ['#140708', '#ff3b3b', '#35d0c8', '#f6ead2', '#1a1a1a'],
   },
   {
-    id: 'us-sunset', family: 'americana', name: 'Sunset Boulevard', tagline: 'Road trips, not just chores',
+    id: 'us-sunset', family: 'americana', layout: 'boardB', name: 'Sunset Boulevard', tagline: 'Road trips, not just chores',
     description: 'A cherry-red classic outside the diner at dusk, purple-pink skies and a dashboard dial.',
     source: 'Collection board 2 · Vintage Americana',
     palette: dark({ bg: '#2a1830', bgImage: TEX.dusk, card: '#fbefdc', card2: '#f2e0c2', line: '#5a2a4033', ink: '#341a2a', sub: '#7a5a68', sub2: '#4c2c3c', bgInk: '#fff1e2', bgSub: '#f0c8c8', accent: '#d42a3a', accent2: '#1f6f7a', onAccent: '#fff4ea', onAccent2: '#ffffff', input: '#fffaf2', sheet: '#f9ecd8', nav: '#1c1022f2', navInk: '#f0c8c8', navActive: '#ff6a6a', track: '#341a2a18' }),
@@ -225,7 +225,7 @@ export const EDITIONS: Edition[] = [
 
   // ───────────────────────── Indie Film ─────────────────────────
   {
-    id: 'if-frames', family: 'indie-film', name: 'Our Story, Frame by Frame', tagline: 'Our story, frame by frame',
+    id: 'if-frames', family: 'indie-film', layout: 'boardA', name: 'Our Story, Frame by Frame', tagline: 'Our story, frame by frame',
     description: 'Charcoal and dusty rose, sprocket holes, typewriter titles and a film-strip meter.',
     source: 'Collection board 1 · Indie Film',
     palette: dark({ bg: '#1d1b1a', bgImage: TEX.film, card: '#2a2725', card2: '#34302d', line: '#e9dcc433', ink: '#efe6d6', sub: '#a59d90', sub2: '#d6ccba', bgInk: '#efe6d6', bgSub: '#a59d90', accent: '#d08a8a', accent2: '#b9a26a', onAccent: '#1d1b1a', onAccent2: '#1d1b1a', sheet: '#24211f', nav: '#141312f2', navInk: '#a59d90', navActive: '#efe6d6' }),
@@ -235,7 +235,7 @@ export const EDITIONS: Edition[] = [
     preview: A + 'indie-film/preview-frames.webp', swatches: ['#1d1b1a', '#5a5048', '#8a7a6a', '#d08a8a', '#efe6d6'],
   },
   {
-    id: 'if-quiet', family: 'indie-film', name: 'The Quiet Moments', tagline: 'Make memories',
+    id: 'if-quiet', family: 'indie-film', layout: 'boardB', name: 'The Quiet Moments', tagline: 'Make memories',
     description: 'Letterboxed, minimal and atmospheric. Faded olive, a single ring and lots of quiet.',
     source: 'Collection board 2 · Indie Film',
     palette: light({ bg: '#d9d2c4', bgImage: TEX.filmLight, card: '#ece6da', card2: '#e2dacb', line: '#3a3a2a22', ink: '#2c2a24', sub: '#77705f', sub2: '#4c483c', accent: '#5d6447', accent2: '#a9786a', onAccent: '#f4f0e6', input: '#f6f2ea', sheet: '#ebe4d6', nav: '#2c2a24', navInk: '#bdb5a2', navActive: '#ece6da', track: '#2c2a2418' }),
@@ -247,7 +247,7 @@ export const EDITIONS: Edition[] = [
 
   // ───────────────────────── Art Deco ─────────────────────────
   {
-    id: 'ad-golden', family: 'art-deco', name: 'The Golden Age', tagline: 'A timeless love',
+    id: 'ad-golden', family: 'art-deco', layout: 'boardA', name: 'The Golden Age', tagline: 'A timeless love',
     description: 'Emerald and champagne gold, a sunburst meter and symmetrical skyline geometry.',
     source: 'Collection board 1 · Art Deco',
     palette: dark({ bg: '#0c1f18', bgImage: TEX.deco, card: '#12291f', card2: '#173427', line: '#d4af5f55', ink: '#f3e7c4', sub: '#bfae7e', sub2: '#e2d3a6', bgInk: '#f3e7c4', bgSub: '#bfae7e', accent: '#d4af5f', accent2: '#e9cf8a', onAccent: '#0c1f18', onAccent2: '#0c1f18', sheet: '#0f241b', nav: '#08160ff2', navInk: '#bfae7e', navActive: '#e9cf8a', good: '#d4af5f' }),
@@ -256,7 +256,7 @@ export const EDITIONS: Edition[] = [
     preview: A + 'art-deco/preview-golden.webp', swatches: ['#0c1f18', '#173427', '#d4af5f', '#e9cf8a', '#f3e7c4'],
   },
   {
-    id: 'ad-emerald', family: 'art-deco', name: 'Emerald Society', tagline: 'A timeless love',
+    id: 'ad-emerald', family: 'art-deco', layout: 'boardB', name: 'Emerald Society', tagline: 'A timeless love',
     description: 'Tall geometric lettering, a diamond compass meter and gilded skyline frames.',
     source: 'Collection board 2 · Art Deco',
     palette: dark({ bg: '#07130f', bgImage: TEX.deco, card: '#0f2119', card2: '#142c21', line: '#c9a24d66', ink: '#f1e4bd', sub: '#b6a272', sub2: '#ddcc9c', bgInk: '#f1e4bd', bgSub: '#b6a272', accent: '#c9a24d', accent2: '#8fbf9a', onAccent: '#07130f', onAccent2: '#07130f', sheet: '#0b1a14', nav: '#050e0bf2', navInk: '#b6a272', navActive: '#e3c46e', good: '#c9a24d' }),
@@ -268,7 +268,7 @@ export const EDITIONS: Edition[] = [
 
   // ───────────────────────── Pixel Adventure ─────────────────────────
   {
-    id: 'px-cozy', family: 'pixel-adventure', name: 'Cozy Quest', tagline: 'Level up together',
+    id: 'px-cozy', family: 'pixel-adventure', layout: 'boardA', name: 'Cozy Quest', tagline: 'Level up together',
     description: 'Night sky over the cabin, the two of us with Priscilla and Dolly, a row of pixel hearts.',
     source: 'Collection board 1 · Pixel Adventure',
     palette: dark({ bg: '#2a1d55', bgImage: TEX.pixelNight, card: '#f3e2b8', card2: '#e8d29e', line: '#3a2a5a', ink: '#2a1d3a', sub: '#6a5a7a', sub2: '#433456', bgInk: '#fff4d6', bgSub: '#d6c6f0', accent: '#e0443a', accent2: '#f2b23a', onAccent: '#fff4e0', onAccent2: '#2a1d3a', input: '#fff8e4', sheet: '#f3e2b8', nav: '#1d1440', navInk: '#d6c6f0', navActive: '#f2b23a', track: '#2a1d3a33', good: '#4a9a4a' }),
@@ -278,7 +278,7 @@ export const EDITIONS: Edition[] = [
     preview: A + 'pixel-adventure/preview-cozy.webp', swatches: ['#2a1d55', '#4a9a4a', '#f2b23a', '#e0443a', '#f3e2b8'],
   },
   {
-    id: 'px-player2', family: 'pixel-adventure', name: 'Player Two', tagline: 'Level up together',
+    id: 'px-player2', family: 'pixel-adventure', layout: 'boardB', name: 'Player Two', tagline: 'Level up together',
     description: 'A bright overworld morning: big pixel heart, green hills and golden UI boxes.',
     source: 'Collection board 2 · Pixel Adventure',
     palette: light({ bg: '#6fb4e8', bgImage: TEX.pixelDay, bgInk: '#1d2a5a', bgSub: '#2c3d70', card: '#fff1c4', card2: '#f7e2a0', line: '#1d2a5a', ink: '#1d2a5a', sub: '#4a5a8a', sub2: '#2c3d70', accent: '#e8384a', accent2: '#2a5ad0', onAccent: '#ffffff', onAccent2: '#ffffff', input: '#fffbe8', sheet: '#fff1c4', nav: '#1d2a5a', navInk: '#c9d6ff', navActive: '#ffd84a', track: '#1d2a5a22', good: '#2f9a3a' }),

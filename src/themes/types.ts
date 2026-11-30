@@ -72,6 +72,8 @@ export type HeroSpec = {
   focus?: string;
 };
 
+export type HomeLayout = 'classic' | 'scrapbook' | 'americana' | 'record' | 'riviera' | 'park' | 'space' | 'boardA' | 'boardB';
+
 export type StreakStyle = 'default' | 'handwritten' | 'odometer' | 'neon' | 'pixel' | 'stamp' | 'deco' | 'typewriter';
 
 export type Particle = 'heart' | 'note' | 'pine' | 'lemon' | 'star' | 'film' | 'diamond' | 'pixelheart' | 'flower';
@@ -108,6 +110,8 @@ export type Edition = {
   meter: MeterSpec;
   hero?: HeroSpec;
   streak: StreakStyle;
+  /** Home composition (see src/themes/layouts.tsx) */
+  layout?: HomeLayout;
   preview: string;
   swatches: string[];
   /** Extra decorative image paths used by the edition (polaroids, album art…) */

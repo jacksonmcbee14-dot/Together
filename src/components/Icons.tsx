@@ -63,3 +63,15 @@ export const SparkIcon = ({ size = 18, className }: P) => (
 export const MinusIcon = ({ size = 18, className }: P) => (
   <svg {...base(size)} className={className} strokeWidth={2.6}><path d="M5 12h14" /></svg>
 );
+export const MealIcon = ({ size = 24, className }: P) => (
+  <svg {...base(size)} className={className}><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1.5-3 4-3 7h3v11" /></svg>
+);
+export const GiftIcon = ({ size = 24, className }: P) => (
+  <svg {...base(size)} className={className}><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7c-2-4-6-4-6-1.5S10 7 12 7zm0 0c2-4 6-4 6-1.5S14 7 12 7z" /></svg>
+);
+export const CalendarIcon = ({ size = 24, className }: P) => (
+  <svg {...base(size)} className={className}><rect x="3.5" y="5" width="17" height="15.5" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17h2M11 17h2" /></svg>
+);
+export const ArrowIcon = ({ size = 18, className }: P) => (
+  <svg {...base(size)} className={className}><path d="M9 5l7 7-7 7" /></svg>
+);

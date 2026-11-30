@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useDragControls } from 'framer-motion';
 import { useEffect, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { XIcon } from './Icons';
+import { useTheme } from '../themes/ThemeProvider';
 
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title?: string; children: ReactNode }) {
   const controls = useDragControls();
@@ -83,10 +84,74 @@ export function ErrorText({ children }: { children: ReactNode }) {
 }
 
 export function ScreenHeader({ title, right }: { title: string; right?: ReactNode }) {
-  return (
-    <div className="mb-4 flex items-end justify-between gap-3">
-      <h1 className="display min-w-0" style={{ fontSize: 'clamp(22px, 8vw, 40px)' }}>{title}</h1>
-      {right}
-    </div>
-  );
+  const { edition } = useTheme();
+  const fam = edition.family;
+  const r = right ? <div className="shrink-0">{right}</div> : null;
+  const wrap = (node: ReactNode) => <div className="mb-4 flex items-center justify-between gap-3">{node}{r}</div>;
+  const fit = { fontSize: 'clamp(26px, 9vw, 42px)' };
+  switch (fam) {
+    case 'scrapbook':
+      return wrap(
+        <h1 className="relative -rotate-2 bg-card px-4 py-1 text-[38px] text-pink shadow-[0_6px_14px_-8px_rgba(0,0,0,.6)]" style={{ fontFamily: 'var(--t-font-display)', fontWeight: 700 }}>
+          <span className="absolute -top-2 left-1/2 h-4 w-16 -translate-x-1/2 rotate-3 bg-[#e6d6a2]/85" />{title}
+        </h1>,
+      );
+    case 'record-store':
+      return wrap(
+        <div className="relative min-w-0 flex-1 py-2">
+          <div className="absolute inset-x-[-16px] top-1/2 h-9 -translate-y-1/2" style={{ background: 'linear-gradient(180deg,#e7a32b 0 25%,#d9772a 25% 50%,#c4521d 50% 75%,#8a3416 75%)', opacity: .9 }} />
+          <h1 className="logo relative truncate" style={{ ...fit, color: '#fbeed3', textShadow: '0 3px 0 #3a1f10' }}>{title}</h1>
+        </div>,
+      );
+    case 'national-park':
+      return wrap(
+        <div className="relative mx-auto -rotate-1 rounded-md px-5 py-2 text-center" style={{ background: 'repeating-linear-gradient(180deg,#7a4a26 0 9px,#6a3e1f 9px 10px)', boxShadow: 'inset 0 0 0 3px #4a2a12, 0 5px 0 #3a200c', color: '#ffe8be' }}>
+          <h1 className="display" style={{ ...fit, color: '#ffe8be', textShadow: '0 2px 0 #3a200c' }}>{title}</h1>
+        </div>,
+      );
+    case 'italian-riviera':
+      return wrap(
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate italic" style={{ ...fit, fontFamily: 'var(--t-font-logo)', fontWeight: 800, color: 'var(--t-bg-ink)' }}>{title}</h1>
+          <svg viewBox="0 0 120 14" className="h-3 w-28"><ellipse cx="10" cy="7" rx="7" ry="5" fill="#f2cf3a" /><path d="M16 5 q 8 -6 14 0 q -7 5 -14 0z" fill="#4a8a3a" /><line x1="34" y1="7" x2="118" y2="7" stroke="var(--t-accent2)" strokeWidth="1.5" /></svg>
+        </div>,
+      );
+    case 'space-age':
+      return wrap(
+        <div className="relative min-w-0 flex-1">
+          <h1 className="display truncate italic" style={{ ...fit, color: 'var(--t-bg-ink)', textShadow: '0 3px 0 var(--t-accent)' }}>{title}</h1>
+          <p className="text-[11px] font-bold uppercase tracking-[0.3em]" style={{ color: 'var(--t-accent2)' }}>✦ Retro flight deck ✦</p>
+        </div>,
+      );
+    case 'americana':
+      return wrap(
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate" style={{ ...fit, fontFamily: "'Yellowtail', 'Pacifico', cursive", color: '#fff4f0', textShadow: '0 0 6px var(--t-accent), 0 0 16px var(--t-accent), 0 0 30px var(--t-accent)' }}>{title}</h1>
+          <div className="mt-1 h-2 w-40" style={{ background: 'conic-gradient(#111 25%, #eee 0 50%, #111 0 75%, #eee 0) 0 0 / 8px 8px' }} />
+        </div>,
+      );
+    case 'indie-film':
+      return wrap(
+        <div className="min-w-0 flex-1">
+          <h1 className="display truncate" style={fit}>{title}</h1>
+          <div className="mt-1 h-2.5 w-full" style={{ background: 'radial-gradient(circle, var(--t-bg-sub) 0 2.2px, transparent 2.6px) 0 0 / 13px 10px', opacity: .5 }} />
+        </div>,
+      );
+    case 'art-deco':
+      return wrap(
+        <div className="flex min-w-0 flex-1 items-center gap-3">
+          <span className="h-px flex-1" style={{ background: 'var(--t-accent)' }} />
+          <h1 className="display truncate text-center" style={{ ...fit, color: 'var(--t-accent)' }}>{title}</h1>
+          <span className="h-px flex-1" style={{ background: 'var(--t-accent)' }} />
+        </div>,
+      );
+    case 'pixel-adventure':
+      return wrap(
+        <div className="surface min-w-0 flex-1 border-[3px] border-[#1a0f22] bg-card px-3 py-2" style={{ boxShadow: '4px 4px 0 rgba(0,0,0,.45)' }}>
+          <h1 className="display truncate text-[18px] text-pink">{title}</h1>
+        </div>,
+      );
+    default:
+      return wrap(<h1 className="display min-w-0" style={{ fontSize: 'clamp(22px, 8vw, 40px)' }}>{title}</h1>);
+  }
 }

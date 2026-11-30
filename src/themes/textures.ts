@@ -7,6 +7,7 @@ export const noise = (op = 0.15, tint = '0 0 0', freq = 0.85) =>
   `url("data:image/svg+xml;utf8,${enc(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 ${tint.split(' ')[0]} 0 0 0 0 ${tint.split(' ')[1]} 0 0 0 0 ${tint.split(' ')[2]} 0 0 0 ${op} 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>`)}")`;
 
 export const TEX = {
+  leather: `${noise(0.32)}, radial-gradient(ellipse at 50% 0%, rgba(160,80,40,.35), transparent 60%), radial-gradient(ellipse at 50% 110%, rgba(0,0,0,.45), transparent 60%)`,
   kraft: `${noise(0.22)}, radial-gradient(ellipse at 30% 0%, rgba(255,235,200,.45), transparent 55%), radial-gradient(ellipse at 80% 110%, rgba(70,30,10,.35), transparent 60%)`,
   cream: `${noise(0.12)}, radial-gradient(ellipse at 50% 0%, rgba(255,250,235,.6), transparent 60%), radial-gradient(ellipse at 50% 120%, rgba(120,80,40,.25), transparent 60%)`,
   walnut: `${noise(0.25)}, repeating-linear-gradient(92deg, rgba(0,0,0,.12) 0 2px, transparent 2px 9px, rgba(255,220,170,.04) 9px 11px, transparent 11px 25px), linear-gradient(180deg,#5a3219,#2e170b)`,

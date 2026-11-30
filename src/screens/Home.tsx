@@ -11,11 +11,35 @@ import FeedItem from '../components/FeedItem';
 import { useTheme } from '../themes/ThemeProvider';
 import { MeterVisual } from '../themes/meters';
 import { StreakNumber, ThemeHero } from '../themes/decor';
+import { ScrapbookHomePlates } from '../themes/plates/Scrapbook';
+import { AmericanaHomePlates } from '../themes/plates/Americana';
+import { RecordHomePlates } from '../themes/plates/RecordStore';
+import { AmericanaHome, BoardAHome, BoardBHome, ParkHome, RecordHome, RivieraHome, ScrapbookHome, SpaceHome } from '../themes/layouts';
 
-export default function Home({ onSettings, onWeekly }: { onSettings: () => void; onWeekly: () => void }) {
+const LAYOUTS = { scrapbook: ScrapbookHome, americana: AmericanaHome, record: RecordHome, riviera: RivieraHome, park: ParkHome, space: SpaceHome, boardA: BoardAHome, boardB: BoardBHome } as const;
+
+export default function Home({ onSettings, onWeekly, onNav, onLog }: { onSettings: () => void; onWeekly: () => void; onNav: (r: string) => void; onLog: () => void }) {
   const s = useStore();
   const { me, partner, couple } = s;
   const { edition } = useTheme();
+  const [openHeart, setOpenHeart] = useState<Heart | null>(null);
+  const Layout = edition.layout && edition.layout !== 'classic' ? LAYOUTS[edition.layout] : null;
+  const Plates = edition.id === 'sb-sunset' ? ScrapbookHomePlates : edition.id === 'us-route66' ? AmericanaHomePlates : edition.id === 'rs-golden' ? RecordHomePlates : null;
+  if (Layout || Plates) {
+    return (
+      <div className="space-y-4">
+        {!partner && couple && (
+          <div className="card border-orange/50">
+            <p className="label text-orange">Waiting for your partner</p>
+            <p className="mt-1 text-sub2">Send them this code to join:</p>
+            <button className="display mt-2 text-5xl tracking-[0.2em]" onClick={() => navigator.share?.({ text: `Join me on Together with code ${couple.code}` }).catch(() => {})}>{couple.code}</button>
+          </div>
+        )}
+        {Plates ? <Plates onNav={onNav} onOpenHeart={setOpenHeart} /> : Layout && <Layout onNav={onNav} onLog={onLog} onOpenHeart={setOpenHeart} />}
+        <HeartDetail heart={openHeart} onClose={() => setOpenHeart(null)} />
+      </div>
+    );
+  }
   const classic = edition.id === 'classic';
   const names = `${me?.name ?? ''}${partner ? ` & ${partner.name}` : ''}`;
   const gear = (

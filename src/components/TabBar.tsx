@@ -1,11 +1,26 @@
 import { motion } from 'framer-motion';
 import { CartIcon, HomeIcon, ListIcon, PlusIcon, TrophyIcon } from './Icons';
 import { useTheme } from '../themes/ThemeProvider';
+import { ScrapbookNav } from '../themes/plates/Scrapbook';
+import { AmericanaNav } from '../themes/plates/Americana';
+import { RecordNav } from '../themes/plates/RecordStore';
 
 export type Tab = 'home' | 'chores' | 'groceries' | 'weekly';
 
-export default function TabBar({ tab, onTab, onPlus }: { tab: Tab; onTab: (t: Tab) => void; onPlus: () => void }) {
+export default function TabBar({ tab, route, onTab, onPlus, onSettings }: { tab: Tab; route?: string; onTab: (t: Tab) => void; onPlus: () => void; onSettings?: () => void }) {
   const { vocab, edition } = useTheme();
+  if (edition.id === 'rs-golden') {
+    const active = route === 'home' ? 'home' : route === 'chores' ? 'chores' : route === 'weekly' ? 'weekly' : route === 'settings' || route === 'themes' ? 'settings' : 'other';
+    return <RecordNav active={active} onHome={() => onTab('home')} onLog={onPlus} onTasks={() => onTab('chores')} onRewards={() => onTab('weekly')} onTogether={() => onSettings?.()} />;
+  }
+  if (edition.id === 'us-route66') {
+    const active = route === 'home' ? 'home' : route === 'chores' ? 'chores' : route === 'weekly' ? 'weekly' : route === 'groceries' && location.hash.includes('meals') ? 'meals' : 'other';
+    return <AmericanaNav active={active} onHome={() => onTab('home')} onLog={onPlus} onChores={() => onTab('chores')} onMeals={() => { location.hash = '#/groceries/meals'; }} onRewards={() => onTab('weekly')} />;
+  }
+  if (edition.id === 'sb-sunset') {
+    const active = route === 'home' ? 'home' : route === 'weekly' ? 'weekly' : route === 'chores' ? 'chores' : route === 'settings' || route === 'themes' ? 'settings' : 'other';
+    return <ScrapbookNav active={active} onHome={() => onTab('home')} onLog={onPlus} onWeekly={() => onTab('weekly')} onChores={() => onTab('chores')} onSettings={() => onSettings?.()} />;
+  }
   const short = (s: string) => (s.length > 11 ? s.split(' ').slice(-1)[0] : s);
   const item = (t: Tab, label: string, Icon: typeof HomeIcon) => (
     <button onClick={() => onTab(t)} className="flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 text-[10px] font-semibold uppercase tracking-wider"

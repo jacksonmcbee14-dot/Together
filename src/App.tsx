@@ -63,7 +63,7 @@ export default function App() {
       <main className="safe-top px-4 pb-32">
         <AnimatePresence mode="wait">
           <motion.div key={route} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.16 }}>
-            {route === 'home' && <Home onSettings={() => go('settings')} onWeekly={() => go('weekly')} />}
+            {route === 'home' && <Home onSettings={() => go('settings')} onWeekly={() => go('weekly')} onNav={(r) => { location.hash = `#/${r}`; window.scrollTo({ top: 0 }); }} onLog={() => openLog()} />}
             {route === 'chores' && <Chores />}
             {route === 'groceries' && <Groceries onLog={openLog} />}
             {route === 'weekly' && <Weekly />}
@@ -72,7 +72,7 @@ export default function App() {
           </motion.div>
         </AnimatePresence>
       </main>
-      <TabBar tab={route === 'settings' || route === 'themes' ? 'home' : route} onTab={go} onPlus={() => openLog()} />
+      <TabBar tab={route === 'settings' || route === 'themes' ? 'home' : route} route={route} onTab={go} onPlus={() => openLog()} onSettings={() => go('settings')} />
       <LogHeart open={logOpen} onClose={() => setLogOpen(false)} preset={preset} />
       <HeartToast onSendBack={() => openLog({ who: 'partner' })} />
       <CelebrationScreen />

@@ -125,14 +125,18 @@ function Vinyl({ warmth, name, variant, reduced }: MeterProps & { variant: 'turn
         <circle cx="95" cy="95" r="80" fill="#121010" />
         {Array.from({ length: 16 }, (_, i) => <circle key={i} cx="95" cy="95" r={36 + i * 2.7} fill="none" stroke="#2a2626" strokeWidth=".7" />)}
         <path d="M40 60 A 64 64 0 0 1 95 31" stroke="#ffffff22" strokeWidth="6" fill="none" />
-        <circle cx="95" cy="95" r="33" fill="var(--t-accent2)" />
-        <circle cx="95" cy="95" r="33" fill="none" stroke="var(--t-accent)" strokeWidth="4" opacity=".7" />
+        <circle cx="95" cy="95" r="36" fill="#f3e1b6" />
+        <path d="M59 99 A 36 36 0 0 0 131 99 Z" fill="var(--t-accent2)" opacity=".85" />
+        <path d="M61 108 A 36 36 0 0 0 129 108 Z" fill="var(--t-accent)" opacity=".85" />
         <circle cx="95" cy="95" r="3" fill="#121010" />
       </svg>
-      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-[#2a160c]">
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="var(--t-accent)"><path d="M12 20.5s-7.5-4.4-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.8-9.3 9.2-9.3 9.2z" /></svg>
-        <span className="display text-[15px] leading-none" style={{ color: '#2a160c' }}>{warmth}/{METER_MAX}</span>
-        <span className="mt-0.5 max-w-[56px] text-center text-[7.5px] font-bold uppercase leading-tight" style={{ color: '#2a160c' }}>{name}</span>
+      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center" style={{ color: '#7a2a10' }}>
+        <span style={{ fontFamily: "'Shrikhand', var(--t-font-logo)", fontSize: 10, lineHeight: 1 }}>Together</span>
+        <span className="text-[5px] font-bold tracking-[0.2em]" style={{ color: '#3a1f10' }}>WARMTH</span>
+        <span className="text-[11px] font-bold leading-none" style={{ color: '#3a1f10' }}>{warmth}/{METER_MAX}</span>
+        <span className="h-[9px]" />
+        <span className="max-w-[58px] text-center leading-none" style={{ fontFamily: "'Shrikhand', var(--t-font-logo)", fontSize: name.length > 10 ? 7 : 10 }}>{name.replace(' Together', '')}</span>
+        <span className="text-[5px] font-bold tracking-[0.2em]" style={{ color: '#3a1f10' }}>TIER</span>
       </div>
     </div>
   );
@@ -169,12 +173,12 @@ function Journey({ warmth, style, stops }: MeterProps & { style: 'trail' | 'coas
   const f = frac(warmth);
   const n = stops.length;
   const pt = (t: number) => style === 'trail'
-    ? { x: 18 + t * 264, y: 112 - t * 74 + 14 * Math.sin(t * Math.PI * 3) }
+    ? { x: 24 + t * 252, y: 118 - t * 80 + 12 * Math.sin(t * Math.PI * 3) }
     : { x: 150 + 70 * Math.sin(t * Math.PI * 2.2 + 0.6), y: 180 - t * 160 };
   const path = Array.from({ length: 61 }, (_, i) => { const p = pt(i / 60); return `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`; }).join(' ');
   const me = pt(f);
   const here = Math.min(n - 1, Math.floor(f * (n - 1) + 1e-6));
-  const H = style === 'trail' ? 130 : 200;
+  const H = style === 'trail' ? 150 : 200;
   return (
     <div>
       <svg viewBox={`0 0 300 ${H}`} className="w-full">
@@ -200,7 +204,7 @@ function Journey({ warmth, style, stops }: MeterProps & { style: 'trail' | 'coas
           return (
             <g key={s}>
               <circle cx={p.x} cy={p.y} r="6" fill={reached ? 'var(--t-accent)' : 'var(--t-card)'} stroke="var(--t-accent)" strokeWidth="2" />
-              <text x={style === 'trail' ? p.x + (i === 0 ? -6 : i === n - 1 ? 6 : 0) : p.x + (p.x > 150 ? -12 : 12)} y={style === 'trail' ? p.y + (i % 2 ? -12 : 20) : p.y + 4}
+              <text x={style === 'trail' ? p.x + (i === 0 ? -6 : i === n - 1 ? 6 : 0) : p.x + (p.x > 150 ? -12 : 12)} y={style === 'trail' ? p.y + (i % 2 ? 22 : -13) : p.y + 4}
                 textAnchor={style === 'trail' ? (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') : p.x > 150 ? 'end' : 'start'} fontSize="10" fontWeight="700" fill="var(--t-ink)" style={{ fontFamily: 'var(--t-font-body)' }}>
                 {s}{style === 'coast' ? ` · ${Math.round((i / (n - 1)) * METER_MAX)}` : ''}
               </text>
@@ -236,6 +240,7 @@ function Gauge({ warmth, name, variant }: MeterProps & { variant: 'bands' | 'neo
   const needle = variant !== 'neon' && variant !== 'arch' && variant !== 'lemon';
   const ink = face === 'transparent' ? 'var(--t-ink)' : '#f3e6cc';
   return (
+    <div>
     <div className="relative">
       <svg viewBox="0 0 300 172" className="w-full">
         <defs>
@@ -278,20 +283,22 @@ function Gauge({ warmth, name, variant }: MeterProps & { variant: 'bands' | 'neo
         ); })}
         {variant === 'speedo' && <rect x={cx - 22} y={cy - 40} width="44" height="22" fill={`url(#ck${id})`} transform={`rotate(-8 ${cx} ${cy - 30})`} opacity=".9" />}
         {needle && (
-          <motion.g initial={{ rotate: 0 }} animate={{ rotate: 180 * f }} transition={spring} style={{ originX: `${cx}px`, originY: `${cy}px` }}>
-            <path d={`M${cx} ${cy - 4} L ${cx - R + 20} ${cy} L ${cx} ${cy + 4} Z`} fill={variant === 'dial' || variant === 'bands' ? 'var(--t-accent)' : '#e8322a'} />
-          </motion.g>
+          <g transform={`rotate(${180 * f} ${cx} ${cy})`} style={{ transition: 'transform 1.2s cubic-bezier(.2,.9,.3,1.2)' }}>
+            <path d={`M${cx} ${cy - 7} L ${cx - R + 14} ${cy} L ${cx} ${cy + 7} Z`} fill={variant === 'dial' || variant === 'bands' ? 'var(--t-accent)' : '#e8322a'} stroke="#00000055" strokeWidth="1" />
+          </g>
         )}
-        {needle && <circle cx={cx} cy={cy} r="9" fill={`url(#bz${id})`} stroke="#333" />}
+        {needle && <circle cx={cx} cy={cy} r="11" fill={`url(#bz${id})`} stroke="#333" />}
+        {needle && <text x={cx} y={cy - 34} textAnchor="middle" fontSize="30" fill={ink} style={{ fontFamily: 'var(--t-font-display)' }}>{warmth}<tspan fontSize="18" opacity=".7"> / {METER_MAX}</tspan></text>}
         {(variant === 'arch' || variant === 'lemon' || variant === 'thin') && (
           <path d={`M${cx} ${cy - 66} C ${cx - 7} ${cy - 76}, ${cx - 18} ${cy - 72}, ${cx - 16} ${cy - 62} C ${cx - 14} ${cy - 54}, ${cx} ${cy - 46}, ${cx} ${cy - 46} C ${cx} ${cy - 46}, ${cx + 14} ${cy - 54}, ${cx + 16} ${cy - 62} C ${cx + 18} ${cy - 72}, ${cx + 7} ${cy - 76}, ${cx} ${cy - 66} Z`} fill="var(--t-accent)" />
         )}
       </svg>
-      <div className="pointer-events-none absolute inset-x-0 bottom-1 flex flex-col items-center">
-        <span className="rounded-md px-3 py-0.5" style={needle ? { background: '#0d0d0d', border: '1px solid #ffffff33', color: '#f3e6cc' } : undefined}>
+      {!needle && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-1 flex flex-col items-center">
           <Score warmth={warmth} className="text-[26px]" />
-        </span>
-      </div>
+        </div>
+      )}
+    </div>
       <div className="mt-2 flex justify-center">
         <span className={`display rounded-full px-4 py-1.5 text-lg ${variant === 'neon' ? 'text-pink' : 'bg-pink text-on-accent'}`}
           style={variant === 'neon' ? { textShadow: '0 0 8px var(--t-accent), 0 0 18px var(--t-accent)', border: '1.5px solid var(--t-accent)', boxShadow: '0 0 12px var(--t-accent)' } : undefined}>
