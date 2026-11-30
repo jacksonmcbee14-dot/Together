@@ -10,7 +10,7 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      if (asset) { const found = await cache.match(req); if (found) return found; }
+      if (/\/assets\//.test(url.pathname)) { const found = await cache.match(req); if (found) return found; }
       const response = await fetch(req);
       if (response.ok && response.type === 'basic') await cache.put(req, response.clone());
       return response;

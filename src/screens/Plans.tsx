@@ -158,18 +158,20 @@ function NewRound({ quick }: { quick: boolean }) {
   const s = useStore();
   const [c, setC] = useDraft<Constraints>('round-setup', { budget: 1, minutes: 120, prefs: [] });
   const [err, setErr] = useState('');
+  const [starting, setStarting] = useState(false);
   const ideas = useMemo(() => allIdeas(s.customIdeas), [s.customIdeas]);
   const cons: Constraints = quick ? { budget: c.budget, minutes: 20, prefs: [], quick: true } : c;
   const pool = ideas.filter((i) => deal([i], cons, 1).length);
   const start = async () => {
-    if (!s.coupleId || !s.uid) return;
+    if (!s.coupleId || !s.uid || starting) return;
     const picked = deal(ideas, cons, 5);
     if (picked.length < 3) { setErr('Not enough ideas fit. Try a bigger budget or more time.'); return; }
+    setStarting(true); setErr('');
     try {
       const r = await api.v3.startRound({ couple_id: s.coupleId, started_by: s.uid, mode: 'pass', constraints: cons, ideas: picked.map((i) => i.id) });
       await s.reloaders?.date_rounds();
       nav(`plans/round/${r.id}`);
-    } catch (e) { setErr(String(e)); }
+    } catch (e) { setErr(String(e)); } finally { setStarting(false); }
   };
   const toggle = (p: Pref) => setC((x) => ({ ...x, prefs: x.prefs.includes(p) ? x.prefs.filter((y) => y !== p) : [...x.prefs, p] }));
   return (
@@ -195,7 +197,7 @@ function NewRound({ quick }: { quick: boolean }) {
         )}
         <p className="text-sm text-sub">{pool.length} ideas fit. We’ll deal you five.</p>
         <ErrorText>{err}</ErrorText>
-        <button className="btn btn-pink w-full" disabled={pool.length < 3} onClick={start}>Deal five ideas</button>
+        <button className="btn btn-pink w-full" disabled={pool.length < 3 || starting} onClick={start}>{starting ? 'Dealing…' : `Deal ${Math.min(5,pool.length)} ideas`}</button>
       </div>
     </div>
   );

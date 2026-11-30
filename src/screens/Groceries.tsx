@@ -28,6 +28,8 @@ function List({ onLog }: { onLog: (p: LogPreset) => void }) {
   const [name, setName] = useState('');
   const [qty, setQty] = useState('');
   const [err, setErr] = useState('');
+  const [recent, setRecent] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem(`tg-grocery-recent:${coupleId}`) || '[]'); } catch { return []; } });
+  const remember = (item: string) => setRecent(prev => { const next = [item,...prev.filter(p=>p.toLowerCase()!==item.toLowerCase())].slice(0,12); try { localStorage.setItem(`tg-grocery-recent:${coupleId}`, JSON.stringify(next)); } catch { /* ignore */ } return next; });
 
   const sorted = [...groceries].sort((a, b) => Number(a.checked) - Number(b.checked) || (a.checked ? (b.checked_at ?? '').localeCompare(a.checked_at ?? '') : a.created_at.localeCompare(b.created_at)));
   const checkedCount = groceries.filter((g) => g.checked).length;
@@ -39,7 +41,7 @@ function List({ onLog }: { onLog: (p: LogPreset) => void }) {
     try {
       const rows = await api.addGroceries([{ couple_id: coupleId, name: name.trim(), qty: qty.trim() || null, added_by: uid }]);
       setGroceries((g) => [...g.filter((x) => !rows.some((r: { id: string }) => r.id === x.id)), ...rows]);
-      setName(''); setQty(''); buzz(10);
+      remember(name.trim()); setName(''); setQty(''); buzz(10);
     } catch (e) { setErr(e instanceof Error ? e.message : String(e)); }
   };
   const toggle = async (id: string, checked: boolean) => {
@@ -65,6 +67,7 @@ function List({ onLog }: { onLog: (p: LogPreset) => void }) {
         <button className="btn btn-pink !w-11 !px-0" aria-label="Add" disabled={!name.trim()}><PlusIcon size={20} /></button>
       </form>
       <ErrorText>{err}</ErrorText>
+      {recent.filter(n => !groceries.some(g => !g.checked && g.name.toLowerCase() === n.toLowerCase())).length > 0 && <div className="mb-3 flex flex-wrap gap-2"><span className="self-center text-xs text-sub">Recently added</span>{recent.filter(n => !groceries.some(g => !g.checked && g.name.toLowerCase() === n.toLowerCase())).slice(0,5).map(n=><button key={n} className="chip" onClick={()=>setName(n)}>{n}</button>)}</div>}
 
       {!groceries.length && <div className="card py-10 text-center text-sub">The list is empty. Add something, or grab ingredients from Meals.</div>}
 

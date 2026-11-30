@@ -38,6 +38,13 @@ export const CHORE_LIBRARY: { category: string; chores: LibChore[] }[] = [
     { name: 'Tidy the living room', freq: 'daily' },
     { name: 'Make the bed', freq: 'daily' },
   ] },
+  { category: 'Together rituals', chores: [
+    { name: 'Pray together', freq: 'daily' },
+    { name: 'Take a walk together', freq: 'daily' },
+    { name: 'Read together', freq: 'daily' },
+    { name: 'Put phones away for a little while', freq: 'daily' },
+    { name: 'Weekly relationship check-in', freq: 'weekly' },
+  ] },
   { category: 'Home & errands', chores: [
     { name: 'Grocery run', freq: 'weekly' },
     { name: 'Water the plants', freq: 'weekdays', days: [1, 4] },
