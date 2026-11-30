@@ -3,6 +3,8 @@
 25 selectable appearances: **Together Classic** plus **24 editions** across **9 theme families**.
 Each person picks their own; the relationship data underneath is shared and never changes when you switch.
 
+![All 25 editions](screenshots/all-editions.png)
+
 ## How to use it
 - **Change theme:** Home → gear → **Theme Gallery** → *Featured*, *Favorites* or *All* → swipe editions → **Apply theme**.
 - **Preview first:** tap **Preview** on any edition. The whole app switches temporarily, with a bar at the top: **Apply** or **Back**.
@@ -91,6 +93,7 @@ All artwork in the app is cropped from your mockups (back-facing couples, scener
 | 13 | `public/themes/indie-film/hero-quiet.webp` | The Quiet Moments | 1600×760 | Camera on a tripod on a rock over a misty lake, muted olive tones | no |
 | 14 | `public/themes/art-deco/hero-emerald.webp` | Emerald Society | 1200×900 | Gold-line Art Deco skyline on emerald, symmetrical; no text | no |
 | 15 | `public/themes/art-deco/hero-golden.webp` *(new)* | The Golden Age | 1200×900 | Gold sunburst skyline, emerald background, no text | no |
+| 15b | `public/themes/space-age/hero-cosmic.webp` *(new)* | Cosmic Lovers | 1400×960 | Couple from behind on a moonlit ridge, crescent moon, navy sky with orange glow (currently reuses Mission Together's cockpit art) | no |
 | 16 | `public/themes/pixel-adventure/hero-cozy.webp` | Cozy Quest | 1280×800 (native pixel grid, upscaled ×4) | Pixel couple from behind on a hill at night with Priscilla and Dolly, cabin with lit window, stars | no |
 | 17 | `public/themes/pixel-adventure/hero-player2.webp` | Player Two | 1280×800 | Same pixel couple + cats on a sunny green hill, mountains | no |
 | 18 | `public/themes/pixel-adventure/sprites.png` *(new)* | Both pixel editions | 32×32 frames | Idle sprite sheets: Kaylee (long blonde hair), Jackson (thick brown hair), Priscilla, Dolly, for small idle animations | yes |
