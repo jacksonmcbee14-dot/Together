@@ -7,11 +7,16 @@ import { RecordNav } from '../themes/plates/RecordStore';
 import { ParkNav } from '../themes/plates/NationalPark';
 import { SpaceNav } from '../themes/plates/SpaceAge';
 import { RivieraNav } from '../themes/plates/Riviera';
+import { BoardNav } from '../themes/plates/Boards';
 
 export type Tab = 'home' | 'chores' | 'groceries' | 'weekly';
 
 export default function TabBar({ tab, route, onTab, onPlus, onSettings }: { tab: Tab; route?: string; onTab: (t: Tab) => void; onPlus: () => void; onSettings?: () => void }) {
   const { vocab, edition } = useTheme();
+  if (['sb-longway', 'rs-afterhours', 'np-outdoors', 'ir-postcards', 'sa-future77', 'us-sunset', 'if-quiet', 'ad-emerald', 'px-player2'].includes(edition.id)) {
+    const active = route === 'home' ? 'home' : route === 'weekly' ? 'weekly' : route === 'settings' || route === 'themes' ? 'settings' : 'other';
+    return <BoardNav id={edition.id} active={active} onHome={() => onTab('home')} onRewards={() => onTab('weekly')} onChallenges={() => onTab('chores')} onSettings={() => onSettings?.()} />;
+  }
   if (edition.id === 'ir-dolce') {
     const active = route === 'home' ? 'home' : route === 'chores' ? 'chores' : route === 'weekly' ? 'weekly' : route === 'groceries' && location.hash.includes('meals') ? 'meals' : 'other';
     return <RivieraNav active={active} onHome={() => onTab('home')} onChores={() => onTab('chores')} onMeals={() => { location.hash = '#/groceries/meals'; }} onRewards={() => onTab('weekly')} onMore={onPlus} />;

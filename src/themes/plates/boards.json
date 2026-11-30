@@ -1,0 +1,929 @@
+{
+ "sb-notebook": {
+  "board": 1,
+  "w": 271,
+  "h": 342,
+  "src": "themes/scrapbook/plates/sb-notebook-main.webp",
+  "chip1": [
+   17,
+   68,
+   85,
+   20
+  ],
+  "chip2": [
+   193,
+   68,
+   64,
+   20
+  ],
+  "score": [
+   94,
+   244,
+   82,
+   26
+  ],
+  "tier": [
+   98,
+   270,
+   74,
+   18
+  ],
+  "mode": "light",
+  "btnL": [
+   14,
+   296,
+   119,
+   38
+  ],
+  "btnR": [
+   139,
+   296,
+   118,
+   38
+  ],
+  "gear": [
+   225,
+   16,
+   32,
+   32
+  ]
+ },
+ "rs-sidea": {
+  "board": 1,
+  "w": 278,
+  "h": 342,
+  "src": "themes/record-store/plates/rs-sidea-main.webp",
+  "chip1": [
+   23,
+   66,
+   85,
+   22
+  ],
+  "chip2": [
+   199,
+   66,
+   64,
+   22
+  ],
+  "score": [
+   93,
+   177,
+   87,
+   23
+  ],
+  "tier": [
+   98,
+   202,
+   78,
+   19
+  ],
+  "mode": "dark",
+  "btnL": [
+   14,
+   286,
+   123,
+   40
+  ],
+  "btnR": [
+   143,
+   286,
+   121,
+   40
+  ],
+  "gear": [
+   232,
+   16,
+   32,
+   32
+  ]
+ },
+ "np-campfire": {
+  "board": 1,
+  "w": 264,
+  "h": 342,
+  "src": "themes/national-park/plates/np-campfire-main.webp",
+  "chip1": [
+   17,
+   66,
+   85,
+   22
+  ],
+  "chip2": [
+   193,
+   66,
+   64,
+   22
+  ],
+  "score": [
+   114,
+   232,
+   74,
+   23
+  ],
+  "tier": [
+   97,
+   256,
+   76,
+   17
+  ],
+  "mode": "light",
+  "btnL": [
+   14,
+   291,
+   120,
+   38
+  ],
+  "btnR": [
+   140,
+   291,
+   110,
+   38
+  ],
+  "gear": [
+   218,
+   16,
+   32,
+   32
+  ]
+ },
+ "ir-amalfi": {
+  "board": 1,
+  "w": 270,
+  "h": 303,
+  "src": "themes/italian-riviera/plates/ir-amalfi-main.webp",
+  "chip1": [
+   16,
+   58,
+   85,
+   19
+  ],
+  "chip2": [
+   192,
+   58,
+   64,
+   19
+  ],
+  "score": [
+   93,
+   212,
+   86,
+   25
+  ],
+  "tier": [
+   98,
+   238,
+   76,
+   16
+  ],
+  "mode": "dark",
+  "btnL": [
+   14,
+   259,
+   122,
+   37
+  ],
+  "btnR": [
+   142,
+   259,
+   114,
+   37
+  ],
+  "gear": [
+   224,
+   16,
+   32,
+   32
+  ]
+ },
+ "sa-cosmic": {
+  "board": 1,
+  "w": 278,
+  "h": 303,
+  "src": "themes/space-age/plates/sa-cosmic-main.webp",
+  "chip1": [
+   29,
+   57,
+   85,
+   21
+  ],
+  "chip2": [
+   205,
+   57,
+   64,
+   21
+  ],
+  "score": [
+   93,
+   167,
+   93,
+   28
+  ],
+  "tier": [
+   97,
+   198,
+   86,
+   19
+  ],
+  "mode": "light",
+  "btnL": [
+   14,
+   244,
+   127,
+   45
+  ],
+  "btnR": [
+   147,
+   244,
+   117,
+   45
+  ],
+  "gear": [
+   232,
+   16,
+   32,
+   32
+  ]
+ },
+ "us-diner": {
+  "board": 1,
+  "w": 272,
+  "h": 303,
+  "src": "themes/americana/plates/us-diner-main.webp",
+  "chip1": [
+   23,
+   59,
+   85,
+   22
+  ],
+  "chip2": [
+   199,
+   59,
+   64,
+   22
+  ],
+  "score": [
+   92,
+   167,
+   90,
+   28
+  ],
+  "tier": [
+   94,
+   198,
+   85,
+   17
+  ],
+  "mode": "light",
+  "btnL": [
+   14,
+   244,
+   124,
+   42
+  ],
+  "btnR": [
+   144,
+   244,
+   114,
+   42
+  ],
+  "gear": [
+   226,
+   16,
+   32,
+   32
+  ]
+ },
+ "if-frames": {
+  "board": 1,
+  "w": 271,
+  "h": 266,
+  "src": "themes/indie-film/plates/if-frames-main.webp",
+  "chip1": [
+   17,
+   52,
+   85,
+   20
+  ],
+  "chip2": [
+   193,
+   52,
+   64,
+   20
+  ],
+  "score": [
+   121,
+   161,
+   71,
+   24
+  ],
+  "tier": [
+   106,
+   185,
+   74,
+   15
+  ],
+  "mode": "light",
+  "btnL": [
+   14,
+   216,
+   123,
+   37
+  ],
+  "btnR": [
+   143,
+   216,
+   114,
+   37
+  ],
+  "gear": [
+   225,
+   16,
+   32,
+   32
+  ]
+ },
+ "ad-golden": {
+  "board": 1,
+  "w": 279,
+  "h": 266,
+  "src": "themes/art-deco/plates/ad-golden-main.webp",
+  "chip1": [
+   28,
+   52,
+   85,
+   20
+  ],
+  "chip2": [
+   204,
+   52,
+   64,
+   20
+  ],
+  "score": [
+   91,
+   134,
+   94,
+   30
+  ],
+  "tier": [
+   96,
+   167,
+   85,
+   18
+  ],
+  "mode": "light",
+  "btnL": [
+   14,
+   206,
+   125,
+   43
+  ],
+  "btnR": [
+   145,
+   206,
+   120,
+   43
+  ],
+  "gear": [
+   233,
+   16,
+   32,
+   32
+  ]
+ },
+ "px-cozy": {
+  "board": 1,
+  "w": 276,
+  "h": 266,
+  "src": "themes/pixel-adventure/plates/px-cozy-main.webp",
+  "chip1": [
+   27,
+   52,
+   85,
+   20
+  ],
+  "chip2": [
+   203,
+   52,
+   64,
+   20
+  ],
+  "score": [
+   111,
+   187,
+   77,
+   23
+  ],
+  "tier": [
+   112,
+   207,
+   71,
+   16
+  ],
+  "mode": "dark",
+  "btnL": [
+   14,
+   229,
+   127,
+   35
+  ],
+  "btnR": [
+   147,
+   229,
+   115,
+   35
+  ],
+  "gear": [
+   230,
+   16,
+   32,
+   32
+  ]
+ },
+ "sb-longway": {
+  "board": 2,
+  "w": 137,
+  "h": 285,
+  "navH": 33,
+  "src": "themes/scrapbook/plates/sb-longway-main.webp",
+  "nav": "themes/scrapbook/plates/sb-longway-nav.webp",
+  "score": [
+   33,
+   99,
+   79,
+   19
+  ],
+  "tier": [
+   35,
+   82,
+   70,
+   14
+  ],
+  "streak": [
+   29,
+   163,
+   81,
+   16
+  ],
+  "menu": [
+   37,
+   195,
+   62,
+   76
+  ],
+  "navl": [
+   9,
+   16,
+   119,
+   12
+  ],
+  "tmode": "light",
+  "smode": "light",
+  "mmode": "dark",
+  "nmode": "light",
+  "menuLabels": [
+   "Log a Heart",
+   "Chores",
+   "Groceries",
+   "Meals"
+  ],
+  "gear": [
+   111,
+   14,
+   20,
+   20
+  ]
+ },
+ "rs-afterhours": {
+  "board": 2,
+  "w": 143,
+  "h": 284,
+  "navH": 31,
+  "src": "themes/record-store/plates/rs-afterhours-main.webp",
+  "nav": "themes/record-store/plates/rs-afterhours-nav.webp",
+  "score": [
+   31,
+   98,
+   68,
+   18
+  ],
+  "tier": [
+   33,
+   84,
+   66,
+   12
+  ],
+  "streak": [
+   28,
+   159,
+   71,
+   14
+  ],
+  "menu": [
+   34,
+   189,
+   69,
+   77
+  ],
+  "navl": [
+   8,
+   15,
+   121,
+   10
+  ],
+  "tmode": "light",
+  "smode": "light",
+  "mmode": "light",
+  "nmode": "light",
+  "menuLabels": [
+   "Log a Heart",
+   "Chores",
+   "Groceries",
+   "Meals"
+  ],
+  "gear": [
+   117,
+   14,
+   20,
+   20
+  ]
+ },
+ "np-outdoors": {
+  "board": 2,
+  "w": 144,
+  "h": 282,
+  "navH": 33,
+  "src": "themes/national-park/plates/np-outdoors-main.webp",
+  "nav": "themes/national-park/plates/np-outdoors-nav.webp",
+  "score": [
+   32,
+   98,
+   81,
+   18
+  ],
+  "tier": [
+   40,
+   118,
+   56,
+   12
+  ],
+  "streak": [
+   30,
+   159,
+   79,
+   16
+  ],
+  "menu": [
+   39,
+   191,
+   54,
+   74
+  ],
+  "navl": [
+   10,
+   19,
+   122,
+   9
+  ],
+  "tmode": "light",
+  "smode": "light",
+  "mmode": "dark",
+  "nmode": "light",
+  "menuLabels": [
+   "Log a Heart",
+   "Chores",
+   "Groceries",
+   "Meals"
+  ],
+  "gear": [
+   118,
+   14,
+   20,
+   20
+  ]
+ },
+ "ir-postcards": {
+  "board": 2,
+  "w": 127,
+  "h": 266,
+  "navH": 28,
+  "src": "themes/italian-riviera/plates/ir-postcards-main.webp",
+  "nav": "themes/italian-riviera/plates/ir-postcards-nav.webp",
+  "score": [
+   28,
+   100,
+   79,
+   18
+  ],
+  "tier": [
+   36,
+   118,
+   54,
+   12
+  ],
+  "streak": [
+   25,
+   153,
+   67,
+   15
+  ],
+  "menu": [
+   34,
+   181,
+   55,
+   72
+  ],
+  "navl": [
+   10,
+   14,
+   107,
+   8
+  ],
+  "tmode": "dark",
+  "smode": "light",
+  "mmode": "dark",
+  "nmode": "dark",
+  "menuLabels": [
+   "Log a Heart",
+   "Chores",
+   "Groceries",
+   "Meals"
+  ],
+  "gear": [
+   101,
+   14,
+   20,
+   20
+  ]
+ },
+ "sa-future77": {
+  "board": 2,
+  "w": 127,
+  "h": 264,
+  "navH": 30,
+  "src": "themes/space-age/plates/sa-future77-main.webp",
+  "nav": "themes/space-age/plates/sa-future77-nav.webp",
+  "score": [
+   28,
+   95,
+   80,
+   18
+  ],
+  "tier": [
+   33,
+   115,
+   59,
+   12
+  ],
+  "streak": [
+   25,
+   153,
+   76,
+   15
+  ],
+  "menu": [
+   33,
+   181,
+   55,
+   72
+  ],
+  "navl": [
+   10,
+   14,
+   107,
+   9
+  ],
+  "tmode": "light",
+  "smode": "light",
+  "mmode": "light",
+  "nmode": "light",
+  "menuLabels": [
+   "Log a Heart",
+   "Chores",
+   "Groceries",
+   "Meals"
+  ],
+  "gear": [
+   101,
+   14,
+   20,
+   20
+  ]
+ },
+ "us-sunset": {
+  "board": 2,
+  "w": 126,
+  "h": 264,
+  "navH": 30,
+  "src": "themes/americana/plates/us-sunset-main.webp",
+  "nav": "themes/americana/plates/us-sunset-nav.webp",
+  "score": [
+   28,
+   95,
+   79,
+   18
+  ],
+  "tier": [
+   34,
+   115,
+   56,
+   12
+  ],
+  "streak": [
+   24,
+   153,
+   78,
+   15
+  ],
+  "menu": [
+   32,
+   183,
+   55,
+   72
+  ],
+  "navl": [
+   6,
+   14,
+   117,
+   10
+  ],
+  "tmode": "light",
+  "smode": "light",
+  "mmode": "dark",
+  "nmode": "light",
+  "menuLabels": [
+   "Log a Heart",
+   "Chores",
+   "Groceries",
+   "Meals"
+  ],
+  "gear": [
+   100,
+   14,
+   20,
+   20
+  ]
+ },
+ "if-quiet": {
+  "board": 2,
+  "w": 125,
+  "h": 239,
+  "navH": 25,
+  "src": "themes/indie-film/plates/if-quiet-main.webp",
+  "nav": "themes/indie-film/plates/if-quiet-nav.webp",
+  "score": [
+   30,
+   96,
+   74,
+   19
+  ],
+  "tier": [
+   36,
+   115,
+   53,
+   12
+  ],
+  "streak": [
+   25,
+   150,
+   74,
+   13
+  ],
+  "menu": [
+   32,
+   175,
+   61,
+   58
+  ],
+  "navl": [
+   10,
+   14,
+   105,
+   7
+  ],
+  "tmode": "light",
+  "smode": "light",
+  "mmode": "dark",
+  "nmode": "light",
+  "menuLabels": [
+   "Log a Heart",
+   "Chores",
+   "Groceries",
+   "Meals"
+  ],
+  "gear": [
+   99,
+   14,
+   20,
+   20
+  ]
+ },
+ "ad-emerald": {
+  "board": 2,
+  "w": 128,
+  "h": 237,
+  "navH": 27,
+  "src": "themes/art-deco/plates/ad-emerald-main.webp",
+  "nav": "themes/art-deco/plates/ad-emerald-nav.webp",
+  "score": [
+   28,
+   95,
+   76,
+   18
+  ],
+  "tier": [
+   35,
+   114,
+   54,
+   11
+  ],
+  "streak": [
+   23,
+   143,
+   66,
+   14
+  ],
+  "menu": [
+   29,
+   165,
+   64,
+   63
+  ],
+  "navl": [
+   8,
+   14,
+   109,
+   8
+  ],
+  "tmode": "light",
+  "smode": "light",
+  "mmode": "light",
+  "nmode": "light",
+  "menuLabels": [
+   "Log a Heart",
+   "Chores",
+   "Groceries",
+   "Meals"
+  ],
+  "gear": [
+   102,
+   14,
+   20,
+   20
+  ]
+ },
+ "px-player2": {
+  "board": 2,
+  "w": 119,
+  "h": 220,
+  "navH": 32,
+  "src": "themes/pixel-adventure/plates/px-player2-main.webp",
+  "nav": "themes/pixel-adventure/plates/px-player2-nav.webp",
+  "score": [
+   27,
+   79,
+   72,
+   16
+  ],
+  "tier": [
+   30,
+   94,
+   54,
+   11
+  ],
+  "streak": [
+   20,
+   118,
+   76,
+   15
+  ],
+  "menu": [
+   34,
+   144,
+   67,
+   66
+  ],
+  "navl": [
+   7,
+   19,
+   110,
+   7
+  ],
+  "tmode": "light",
+  "smode": "light",
+  "mmode": "dark",
+  "nmode": "light",
+  "menuLabels": [
+   "Log a Heart",
+   "Quests",
+   "Rewards",
+   "Meals"
+  ],
+  "gear": [
+   93,
+   14,
+   20,
+   20
+  ]
+ }
+}
