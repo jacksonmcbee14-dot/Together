@@ -1,0 +1,27 @@
+{
+ "source": "/root/.claude/uploads/0e0e8015-e123-5705-906f-69784b0336be/21c2f7f8-image.png",
+ "out": "/home/user/together/public/themes/national-park/plates",
+ "screens": [
+  {"box": [26, 36, 556, 1262], "plates": [
+   {"name": "hero", "y": [0, 512], "erase": [
+     {"box": [40, 18, 130, 50], "mode": "light"}, {"box": [405, 18, 505, 50], "mode": "light"},
+     {"box": [0, 0, 50, 50], "mode": "dark", "pad": 3}, {"box": [480, 0, 530, 50], "mode": "dark", "pad": 3}]},
+   {"name": "trail", "y": [512, 776], "erase": [
+     {"box": [317, 566, 354, 634], "mode": "color", "pad": 3},
+     {"box": [42, 677, 88, 696], "mode": "dark", "pad": 2},
+     {"box": [427, 594, 496, 616], "mode": "dark", "pad": 2},
+     {"box": [186, 686, 356, 722], "mode": "dark", "pad": 2},
+     {"box": [60, 727, 472, 756], "mode": "box", "pad": 0}]},
+   {"name": "tiles", "y": [776, 940], "erase": [
+     {"box": [42, 882, 136, 924], "mode": "dark", "pad": 2},
+     {"box": [208, 882, 322, 924], "mode": "dark", "pad": 2},
+     {"box": [372, 878, 508, 926], "mode": "dark", "pad": 2}]},
+   {"name": "adventure", "y": [940, 1086], "erase": [{"box": [110, 1034, 330, 1064], "mode": "light", "pad": 2}]},
+   {"name": "nav", "y": [1086, 1226], "erase": [
+     {"box": [20, 1100, 114, 1182], "mode": "color", "pad": 3},
+     {"box": [12, 1100, 512, 1184], "mode": "light", "pad": 2},
+     {"box": [170, 1200, 362, 1220], "mode": "light", "pad": 2},
+     {"box": [0, 1176, 46, 1226], "mode": "dark", "pad": 3}, {"box": [484, 1176, 530, 1226], "mode": "dark", "pad": 3}]}
+  ]}
+ ]
+}

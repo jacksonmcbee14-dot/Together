@@ -4,11 +4,16 @@ import { useTheme } from '../themes/ThemeProvider';
 import { ScrapbookNav } from '../themes/plates/Scrapbook';
 import { AmericanaNav } from '../themes/plates/Americana';
 import { RecordNav } from '../themes/plates/RecordStore';
+import { ParkNav } from '../themes/plates/NationalPark';
 
 export type Tab = 'home' | 'chores' | 'groceries' | 'weekly';
 
 export default function TabBar({ tab, route, onTab, onPlus, onSettings }: { tab: Tab; route?: string; onTab: (t: Tab) => void; onPlus: () => void; onSettings?: () => void }) {
   const { vocab, edition } = useTheme();
+  if (edition.id === 'np-alpine') {
+    const active = route === 'home' ? 'home' : route === 'weekly' ? 'weekly' : route === 'groceries' ? 'groceries' : route === 'settings' || route === 'themes' ? 'settings' : 'other';
+    return <ParkNav active={active} onHome={() => onTab('home')} onHeart={onPlus} onAdventure={() => onTab('weekly')} onGroceries={() => onTab('groceries')} onMore={() => onSettings?.()} />;
+  }
   if (edition.id === 'rs-golden') {
     const active = route === 'home' ? 'home' : route === 'chores' ? 'chores' : route === 'weekly' ? 'weekly' : route === 'settings' || route === 'themes' ? 'settings' : 'other';
     return <RecordNav active={active} onHome={() => onTab('home')} onLog={onPlus} onTasks={() => onTab('chores')} onRewards={() => onTab('weekly')} onTogether={() => onSettings?.()} />;

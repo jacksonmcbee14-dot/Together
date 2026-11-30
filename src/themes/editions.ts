@@ -98,7 +98,7 @@ export const EDITIONS: Edition[] = [
     description: 'Big mountain poster art, parchment trail cards and a relationship trail from Basecamp to Summit.',
     source: 'National Park detail mockup',
     palette: light({ bg: '#1f3326', bgImage: TEX.forest, bgInk: '#f3e8cf', bgSub: '#cdbf9a', card: '#efe2c2', card2: '#e4d3ac', line: '#3c4a2a44', ink: '#2d2a1a', sub: '#6c6142', sub2: '#4a442c', accent: '#c4572a', accent2: '#d99b2b', onAccent: '#fff4e2', input: '#f9f0db', sheet: '#ece0c0', nav: '#22382a', navInk: '#cdbf9a', navActive: '#efe2c2', track: '#2d2a1a1f', good: '#3d6b3a' }),
-    fonts: { google: ['Yellowtail', 'Oswald:wght@500;600;700', 'Source+Sans+3:wght@400;600;700'], logo: 'Yellowtail', display: 'Oswald', body: 'Source Sans 3', upper: true, displayWeight: 600, displayTracking: '0.04em' },
+    fonts: { google: ['Yellowtail', 'Oswald:wght@500;600;700', 'Source+Sans+3:wght@400;600;700', 'Arvo:wght@700'], logo: 'Yellowtail', display: 'Oswald', body: 'Source Sans 3', upper: true, displayWeight: 600, displayTracking: '0.04em' },
     card: 'parchment', radius: 8, meter: { kind: 'journey', style: 'trail', stops: ['Basecamp', 'Treeline', 'Ridge', 'High Camp', 'Summit'] }, streak: 'stamp',
     hero: { src: A + 'national-park/hero-alpine.webp', frame: 'bleed', wordmark: false },
     preview: A + 'national-park/preview-alpine.webp', swatches: ['#1f3326', '#3d5a3a', '#c4572a', '#d99b2b', '#efe2c2'],

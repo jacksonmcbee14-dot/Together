@@ -14,6 +14,7 @@ import { StreakNumber, ThemeHero } from '../themes/decor';
 import { ScrapbookHomePlates } from '../themes/plates/Scrapbook';
 import { AmericanaHomePlates } from '../themes/plates/Americana';
 import { RecordHomePlates } from '../themes/plates/RecordStore';
+import { ParkHomePlates } from '../themes/plates/NationalPark';
 import { AmericanaHome, BoardAHome, BoardBHome, ParkHome, RecordHome, RivieraHome, ScrapbookHome, SpaceHome } from '../themes/layouts';
 
 const LAYOUTS = { scrapbook: ScrapbookHome, americana: AmericanaHome, record: RecordHome, riviera: RivieraHome, park: ParkHome, space: SpaceHome, boardA: BoardAHome, boardB: BoardBHome } as const;
@@ -24,7 +25,7 @@ export default function Home({ onSettings, onWeekly, onNav, onLog }: { onSetting
   const { edition } = useTheme();
   const [openHeart, setOpenHeart] = useState<Heart | null>(null);
   const Layout = edition.layout && edition.layout !== 'classic' ? LAYOUTS[edition.layout] : null;
-  const Plates = edition.id === 'sb-sunset' ? ScrapbookHomePlates : edition.id === 'us-route66' ? AmericanaHomePlates : edition.id === 'rs-golden' ? RecordHomePlates : null;
+  const Plates = edition.id === 'sb-sunset' ? ScrapbookHomePlates : edition.id === 'us-route66' ? AmericanaHomePlates : edition.id === 'rs-golden' ? RecordHomePlates : edition.id === 'np-alpine' ? ParkHomePlates : null;
   if (Layout || Plates) {
     return (
       <div className="space-y-4">
