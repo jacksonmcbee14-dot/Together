@@ -86,17 +86,21 @@ export const PREFS = [
   { key: 'home', label: 'Stay in' },
   { key: 'out', label: 'Go out' },
   { key: 'low', label: 'Low energy' },
+  { key: 'active', label: 'Active' },
+  { key: 'spontaneous', label: 'No reservations' },
 ] as const;
 export type Pref = (typeof PREFS)[number]['key'];
 export type Constraints = { budget: 0 | 1 | 2; minutes: number; prefs: Pref[]; quick?: boolean };
 
 /** Ideas that fit the constraints (budget, time, optional preferences). */
 export function fits(idea: DateIdea, c: Constraints): boolean {
-  if (c.quick || c.minutes <= 20) return !!idea.quick && idea.cost <= c.budget;
+  if ((c.quick || c.minutes <= 20) && !idea.quick) return false;
   if (idea.cost > c.budget || idea.minutes > c.minutes) return false;
   if (c.prefs.includes('home') && !c.prefs.includes('out') && idea.place === 'out') return false;
   if (c.prefs.includes('out') && !c.prefs.includes('home') && idea.place === 'home') return false;
-  if (c.prefs.includes('low') && idea.energy === 'high') return false;
+  if (c.prefs.includes('low') && !c.prefs.includes('active') && idea.energy === 'high') return false;
+  if (c.prefs.includes('active') && !c.prefs.includes('low') && idea.energy === 'low') return false;
+  if (c.prefs.includes('spontaneous') && idea.reservation) return false;
   return true;
 }
 

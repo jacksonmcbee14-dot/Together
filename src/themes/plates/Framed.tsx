@@ -13,8 +13,8 @@ import { Bar } from '../../components/ui';
 import { CartIcon, FlameIcon, GearIcon, HeartIcon, ListIcon, MealIcon, StarIcon } from '../../components/Icons';
 import BOARDS from './boards.json';
 
-const MAX_STRETCH = 2.5; // device px per source px
-const DPR = 3;
+const MAX_STRETCH = 3; // preserve image detail without stretching small artwork across the viewport
+const DPR = 2;
 const B2 = new Set(Object.entries(BOARDS as Record<string, { board: number }>).filter(([, v]) => v.board === 2).map(([k]) => k));
 export const FRAMED = new Set([...Object.keys(BOARDS), 'ir-dolce']);
 
@@ -52,7 +52,7 @@ function Art({ src, round, maxPct = 92 }: { src: string; round?: boolean; maxPct
 function Backdrop({ src }: { src: string }) {
   return (
     <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[460px] overflow-hidden" aria-hidden>
-      <img src={asset(src)} alt="" className="h-full w-full scale-125 object-cover" style={{ filter: 'blur(22px) saturate(1.15) brightness(.8)' }} />
+      <img src={asset(src)} alt="" className="h-full w-full object-cover opacity-20" style={{ filter: 'saturate(.85)' }} />
       <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, transparent 30%, var(--t-bg) 96%)' }} />
     </div>
   );
@@ -64,7 +64,7 @@ const Chip = ({ children }: { children: ReactNode }) => (
 
 export function FramedHome({ onNav, onLog, onOpenHeart }: { onNav: (r: string) => void; onLog: () => void; onOpenHeart: (h: Heart) => void }) {
   const s = useStore();
-  const { edition } = useTheme();
+  const { edition, vocab } = useTheme();
   const src = edition.hero?.src ?? edition.decor?.[0] ?? '';
   const board2 = B2.has(edition.id);
   return (
@@ -78,16 +78,20 @@ export function FramedHome({ onNav, onLog, onOpenHeart }: { onNav: (r: string) =
       {board2 ? (
         <>
           <div className="relative mx-auto flex flex-col items-center">
-            {src && <Art src={src} round maxPct={62} />}
-            <div className="card -mt-6 w-full text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sub">{s.meter.name}</p>
-              <p className="display mt-1 text-[38px]">{s.warmth}<span className="text-[22px] text-sub"> / {METER_MAX}</span></p>
-              <div className="mt-2"><Bar value={s.warmth / METER_MAX} height={10} /></div>
+            {src && <div className="relative mx-auto mb-3 flex aspect-square w-[72%] max-w-[280px] items-center justify-center">
+              <svg aria-hidden="true" viewBox="0 0 280 280" className="absolute inset-0 h-full w-full -rotate-90">
+                <circle cx="140" cy="140" r="130" fill="none" stroke="var(--t-track)" strokeWidth="8"/>
+                <circle cx="140" cy="140" r="130" fill="none" stroke="var(--t-accent)" strokeWidth="8" strokeLinecap="round" strokeDasharray={2*Math.PI*130} strokeDashoffset={2*Math.PI*130*(1-s.warmth/METER_MAX)}/>
+              </svg>
+              <Art src={src} round maxPct={88} />
+            </div>}
+            <div className="card w-full text-center">
+              <MeterVisual spec={edition.meter} warmth={s.warmth} idx={s.meter.idx} name={s.meter.name} />
             </div>
           </div>
           <div className="surface flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-line bg-card2 font-bold">{s.streak.streak} Day Streak <FlameIcon size={18} className="text-orange" /></div>
           <div className="card !p-1.5">
-            {([['Log a Heart', HeartIcon, onLog], [edition.family === 'pixel-adventure' ? 'Quests' : 'Chores', ListIcon, () => onNav('chores')], ['Groceries', CartIcon, () => onNav('groceries')], ['Meals', MealIcon, () => onNav('groceries/meals')]] as const).map(([l, I, act]) => (
+            {([[vocab.log, HeartIcon, onLog], [vocab.chores, ListIcon, () => onNav('chores')], [vocab.groceries, CartIcon, () => onNav('groceries')], [vocab.meals, MealIcon, () => onNav('groceries/meals')]] as const).map(([l, I, act]) => (
               <button key={l} onClick={act} className="flex min-h-12 w-full items-center gap-3 border-b border-line px-2.5 text-left font-semibold last:border-0"><I size={20} className="text-pink" />{l}</button>
             ))}
           </div>
@@ -101,8 +105,8 @@ export function FramedHome({ onNav, onLog, onOpenHeart }: { onNav: (r: string) =
           {src && <Art src={src} />}
           <div className="card"><MeterVisual spec={edition.meter} warmth={s.warmth} idx={s.meter.idx} name={s.meter.name} /></div>
           <div className="grid grid-cols-2 gap-3">
-            <button className="btn btn-pink min-h-12" onClick={onLog}><HeartIcon size={18} /> Log a Heart</button>
-            <button className="btn btn-ghost min-h-12" onClick={() => onNav('chores')}><ListIcon size={18} /> Chores</button>
+            <button className="btn btn-pink min-h-12" onClick={onLog}><HeartIcon size={18} /> {vocab.log}</button>
+            <button className="btn btn-ghost min-h-12" onClick={() => onNav('chores')}><ListIcon size={18} /> {vocab.chores}</button>
           </div>
         </>
       )}

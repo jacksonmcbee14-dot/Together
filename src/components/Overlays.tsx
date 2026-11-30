@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useStore, type Celebration } from '../state/store';
 import { HeartIcon, FlameIcon, SparkIcon, TrophyIcon } from './Icons';
-import { describe } from '../screens/Home';
+import { describe } from '../lib/heartDescription';
 import { buzz } from '../lib/haptics';
 import { TIERS } from '../config';
 import { useTheme } from '../themes/ThemeProvider';

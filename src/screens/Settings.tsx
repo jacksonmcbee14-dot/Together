@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useStore } from '../state/store';
 import Reminders from '../components/Reminders';
 import { useTheme } from '../themes/ThemeProvider';
-import { allEditions } from '../themes/registry';
+import { allEditions, asset } from '../themes/registry';
 import * as api from '../lib/api';
 import { ChevronIcon } from '../components/Icons';
 import { ErrorText } from '../components/ui';
@@ -34,7 +34,7 @@ export default function Settings({ onBack, onThemes }: { onBack: () => void; onT
       </div>
 
       <button onClick={onThemes} className="relative block w-full overflow-hidden rounded-[22px] text-left shadow-[0_12px_30px_-14px_rgba(0,0,0,.7)] active:scale-[0.99]"
-        style={{ background: 'linear-gradient(120deg,#7a2a22,#d9822b 35%,#1f3326 60%,#123757 80%,#2a1d55)' }}>
+        style={{ background: edition.hero ? `linear-gradient(90deg,#000b,#0003), url(${asset(edition.hero.src)}) center/cover` : 'var(--t-card)' }}>
         <div className="flex items-center gap-3 p-4 text-white">
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/75">Appearance</p>
@@ -59,7 +59,7 @@ export default function Settings({ onBack, onThemes }: { onBack: () => void; onT
       <section className="card space-y-3">
         <p className="label">Your name</p>
         <div className="flex gap-2">
-          <input className="input flex-1" value={name} onChange={(e) => setName(e.target.value)} maxLength={30} />
+          <input className="input flex-1" aria-label="Your name" value={name} onChange={(e) => setName(e.target.value)} maxLength={30} />
           <button className="btn btn-pink" onClick={saveName} disabled={!name.trim() || name.trim() === me?.name}>{saved || 'Save'}</button>
         </div>
       </section>

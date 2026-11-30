@@ -112,7 +112,7 @@ export default function Chores({ sub }: { sub: string[] }) {
   const active = s.chores.filter((c) => !c.archived);
   return (
     <div className="space-y-4">
-      <button onClick={() => nav('more')} className="-ml-2 flex min-h-11 items-center gap-1 text-sm font-semibold" style={{ color: 'var(--t-bg-sub)' }}><ChevronIcon size={18} /> More</button>
+      <button onClick={() => nav('more')} className="-ml-2 flex min-h-11 items-center gap-1 text-sm font-semibold" style={{ color: 'var(--t-bg-sub)' }}><ChevronIcon size={18} /> Our Life</button>
       <ScreenHeader title="Chores" right={<button className="btn btn-pink !px-4" onClick={() => setAdding(true)}><PlusIcon size={18} /> Add chores</button>} />
       {actions.msg && <p className="rounded-xl bg-pink/15 px-3 py-2 text-sm" onClick={() => actions.setMsg('')}>{actions.msg}</p>}
       <div className="card">

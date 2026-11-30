@@ -1,6 +1,5 @@
 import {
-  COOLING_FLOOR, COOLING_PER_DAY, EFFORT_FACTOR, EFFORT_GAP, LEVEL_THRESHOLDS, METER_MAX, TIERS,
-  TOP_TIER_COOLING_MULTIPLIER,
+  LEVEL_THRESHOLDS, METER_MAX, TIERS,
 } from '../config';
 import { addDays, today, weekStart } from './time';
 
@@ -14,26 +13,9 @@ export function tierIndex(warmth: number): number {
   return i;
 }
 
-/**
- * Replays every day from the first heart to today.
- * Each day: add that day's warmth (cap 400). Each *finished* day with zero
- * hearts cools by 10 (20 in the top tier), never below the floor.
- */
+/** Shared warmth celebrates accumulated effort; rest days never subtract progress. */
 export function computeWarmth(days: DailyWarmth[], now = today()): number {
-  if (!days.length) return 0;
-  const byDay = new Map(days.map((d) => [d.day, d]));
-  let w = 0;
-  for (let d = days[0].day; d <= now; d = addDays(d, 1)) {
-    const row = byDay.get(d);
-    if (row && row.hearts > 0) {
-      w = Math.min(METER_MAX, w + row.warmth);
-    } else if (d < now && w > COOLING_FLOOR) {
-      const top = tierIndex(w) === TIERS.length - 1;
-      const cool = COOLING_PER_DAY * (top ? TOP_TIER_COOLING_MULTIPLIER : 1);
-      w = Math.max(COOLING_FLOOR, w - cool);
-    }
-  }
-  return w;
+  return Math.min(METER_MAX, days.reduce((total, row) => total + (row.day <= now && row.hearts > 0 ? row.warmth : 0), 0));
 }
 
 export function meterInfo(warmth: number) {
@@ -46,12 +28,9 @@ export function meterInfo(warmth: number) {
   return { idx, name: tier.name, next: next?.name, progress: Math.min(1, progress), toNext: next ? next.min - warmth : 0 };
 }
 
-/** Friendly hint about when cooling happens next. No guilt. */
-export function coolingHint(warmth: number, heartToday: boolean): string {
-  if (warmth < COOLING_FLOOR) return 'No cooling down here. Every heart counts.';
-  if (warmth === COOLING_FLOOR) return 'Resting at the floor. It can’t cool any lower.';
-  if (heartToday) return 'Warm through tomorrow. Cools in 2 days without a heart.';
-  return 'Cools a little after tonight without a heart.';
+/** No relationship score or penalty for a quiet day. */
+export function coolingHint(_warmth: number, _heartToday: boolean): string {
+  return 'Every little act counts. Rest days never take progress away.';
 }
 
 // ---------- Level ----------------------------------------------------
@@ -102,10 +81,10 @@ export function computeStreak(days: Set<string>, now = today()) {
 export type SelfCount = { me: number; partner: number };
 
 /** Whether a self-logged heart from "me" should count at half warmth. */
-export function isHalved(c: SelfCount): boolean {
-  return c.me - c.partner >= EFFORT_GAP;
+export function isHalved(_c: SelfCount): boolean {
+  return false;
 }
 
-export function warmthFor(points: number, halved: boolean): number {
-  return halved ? Math.max(1, Math.round(points * EFFORT_FACTOR)) : points;
+export function warmthFor(points: number, _halved: boolean): number {
+  return points;
 }

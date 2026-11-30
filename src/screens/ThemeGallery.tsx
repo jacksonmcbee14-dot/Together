@@ -177,7 +177,7 @@ export function PreviewBar() {
         <motion.div initial={{ y: -80 }} animate={{ y: 0 }} exit={{ y: -80 }} className="fixed inset-x-0 top-0 z-[55] mx-auto max-w-[480px] px-3 pt-[max(env(safe-area-inset-top),10px)]">
           <div className="flex items-center gap-2 rounded-2xl bg-black/80 p-2 pl-4 text-white shadow-2xl backdrop-blur">
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] uppercase tracking-[0.18em] text-white/60">Previewing</p>
+              <p className="text-[10px] uppercase tracking-[0.18em] text-white/60">Previewing · explore any tab</p>
               <p className="truncate text-sm font-bold">{edition.name}</p>
             </div>
             <button className="min-h-11 rounded-full px-3 text-sm font-semibold text-white/80" onClick={() => { endPreview(); location.hash = '#/themes'; }}>Back</button>

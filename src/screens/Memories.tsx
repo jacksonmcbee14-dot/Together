@@ -39,6 +39,7 @@ export default function Memories({ sub }: { sub: string[] }) {
 function MemoryList() {
   const s = useStore();
   const urls = usePhotoUrls(s.memories.map((m) => m.photo_path));
+  const anniversaries = s.memories.filter(m => m.happened_on !== s.day && m.happened_on.slice(5) === s.day.slice(5));
   const groups = useMemo(() => {
     const g = new Map<string, Memory[]>();
     for (const m of s.memories) {
@@ -50,6 +51,7 @@ function MemoryList() {
   return (
     <div className="space-y-4">
       <ScreenHeader title="Memories" />
+      {anniversaries.length > 0 && <section className="card space-y-2"><p className="label">On this day</p>{anniversaries.map(m => <button key={m.id} onClick={() => nav(`memories/${m.id}`)} className="btn btn-ghost w-full">{new Date(m.happened_on + "T12:00:00Z").getUTCFullYear()} · {m.title || "A moment together"}</button>)}</section> }
       {!s.memories.length && (
         <div className="card py-8 text-center">
           <StarIcon size={28} className="mx-auto text-orange" />
@@ -64,7 +66,7 @@ function MemoryList() {
             const notes = s.memoryNotes.filter((n) => n.memory_id === m.id);
             return (
               <button key={m.id} onClick={() => nav(`memories/${m.id}`)} className="card flex w-full gap-3 text-left">
-                {m.photo_path && urls[m.photo_path] ? <img src={urls[m.photo_path]} alt="" className="h-20 w-20 shrink-0 rounded-xl object-cover" /> : (
+                {m.photo_path && urls[m.photo_path] ? <img src={urls[m.photo_path]} alt="" loading="lazy" decoding="async" className="h-20 w-20 shrink-0 rounded-xl object-cover" /> : (
                   <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-pink/15 text-pink">{m.kind === 'note' ? <HeartIcon size={22} /> : m.kind === 'photo' ? <CameraIcon size={22} /> : <StarIcon size={22} />}</span>
                 )}
                 <span className="min-w-0 flex-1">

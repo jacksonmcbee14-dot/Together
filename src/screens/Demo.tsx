@@ -1,5 +1,5 @@
 // "Try a date round": a short pass-the-phone sample. Runs entirely on this device; nothing is saved.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { DATE_IDEAS, type DateIdea } from '../data/dateIdeas';
 import { Reveal } from '../components/Reveal';
@@ -11,6 +11,7 @@ type Step = 'intro' | 'p1' | 'handoff' | 'p2' | 'reveal' | 'nomatch';
 export default function Demo({ onExit, onSignup }: { onExit: () => void; onSignup: () => void }) {
   const ideas = useMemo(() => SAMPLE.map((id) => DATE_IDEAS.find((i) => i.id === id)!).filter(Boolean), []);
   const [step, setStep] = useState<Step>('intro');
+  useEffect(() => { document.getElementById('root')?.scrollTo({top:0}); },[step]);
   const [a, setA] = useState<string[]>([]);
   const [b, setB] = useState<string[]>([]);
   const match = ideas.find((i) => a.includes(i.id) && b.includes(i.id));
