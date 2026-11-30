@@ -63,8 +63,8 @@ export function useDraft<T>(key: string, initial: T): [T, (v: T | ((p: T) => T))
 }
 
 export const nav = (route: string) => {
-  location.hash = `#/${route}`;
-  document.getElementById('root')?.scrollTo({ top: 0 });
+  if (location.hash === `#/${route}`) document.getElementById('root')?.scrollTo({ top: 0 });
+  else location.hash = `#/${route}`;
 };
 
 export const isPast = (iso: string | null) => !!iso && new Date(iso).getTime() < Date.now();

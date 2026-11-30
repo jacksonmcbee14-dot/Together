@@ -40,6 +40,7 @@ function lsSet(k: string, v: string) { try { localStorage.setItem(k, v); } catch
 function useStoreValue() {
   const [session, setSession] = useState<Session | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const [recovering, setRecovering] = useState(false);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [members, setMembers] = useState<Profile[]>([]);
   const [couple, setCouple] = useState<Couple | null>(null);
@@ -81,7 +82,7 @@ function useStoreValue() {
   // ---------- Auth ----------
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => { setSession(data.session); setAuthReady(true); });
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    const { data } = supabase.auth.onAuthStateChange((event, s) => { setSession(s); if (event === 'PASSWORD_RECOVERY') setRecovering(true); if (event === 'SIGNED_OUT') setRecovering(false); });
     return () => data.subscription.unsubscribe();
   }, []);
 
@@ -140,9 +141,9 @@ function useStoreValue() {
   }, [loadProfile, uid, retryCount]);
 
   const loadPrefs = useCallback(async () => { if (uid) setPrefs(await api.getPrefs(uid)); }, [uid]);
-  const loadAll = useCallback(async () => {
+  const loadAll = useCallback(async (initial = false) => {
     if (!loaders) return;
-    const results = await Promise.allSettled([...Object.values(loaders).map((f) => f()), loadPrefs()]);
+    const results = await Promise.allSettled([...Object.entries(loaders).filter(([name]) => !initial || (name !== 'couples' && name !== 'profiles')).map(([, f]) => f()), loadPrefs()]);
     if (results.some((r) => r.status === 'rejected')) throw new Error('Some information could not be refreshed.');
   }, [loaders, loadPrefs]);
   const patchPrefs = async (p: Partial<api.Prefs>) => {
@@ -157,7 +158,7 @@ function useStoreValue() {
     if (!loaders || !uid) return;
     let cancelled = false;
     (async () => {
-      await loadAll();
+      await loadAll(true);
       if (cancelled) return;
       setLoading(false);
     })().catch((e) => { if (!cancelled) { console.error(e); setLoadError('Some information could not be loaded. Please try again.'); setLoading(false); } });
@@ -372,7 +373,7 @@ function useStoreValue() {
 
   return {
     // session
-    session, authReady, uid, loading, loadError, retryLoad: () => setRetryCount((n) => n + 1), profile, members, me, partner, partnerName, couple, coupleId, stage, actions,
+    session, authReady, recovering, finishRecovery: () => setRecovering(false), uid, loading, loadError, retryLoad: () => setRetryCount((n) => n + 1), profile, members, me, partner, partnerName, couple, coupleId, stage, actions,
     reloadProfile: loadProfile, reloaders: loaders,
     // data
     hearts, togetherDays, chores, checks, rewards, groceries, favorites, challenge, challengeDef, day,

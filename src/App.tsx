@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useStore } from './state/store';
@@ -20,6 +20,7 @@ const Weekly = lazy(() => import('./screens/Weekly'));
 const Settings = lazy(() => import('./screens/Settings'));
 const Calendar = lazy(() => import('./screens/Calendar'));
 const CheckIn = lazy(() => import('./screens/CheckIn'));
+import Recover from './screens/Recover';
 import ThemeGallery, { PreviewBar } from './screens/ThemeGallery';
 import LogHeart, { type LogPreset } from './screens/LogHeart';
 import TabBar, { type Tab } from './components/TabBar';
@@ -49,11 +50,20 @@ export default function App() {
   const [offline, setOffline] = useState(!navigator.onLine);
   useEffect(() => { const sync = () => setOffline(!navigator.onLine); window.addEventListener('online', sync); window.addEventListener('offline', sync); return () => { window.removeEventListener('online', sync); window.removeEventListener('offline', sync); }; }, []);
 
+  const scrollPositions = useRef<Record<string,number>>({});
+  const currentPath = useRef(route + '/' + sub.join('/'));
   useEffect(() => {
-    const on = () => setLoc(readRoute());
+    const on = () => {
+      scrollPositions.current[currentPath.current] = document.getElementById('root')?.scrollTop ?? 0;
+      setLoc(readRoute());
+    };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
+  useLayoutEffect(() => {
+    currentPath.current = route + '/' + sub.join('/');
+    document.getElementById('root')?.scrollTo({top:scrollPositions.current[currentPath.current] ?? 0});
+  }, [route, sub]);
   useEffect(() => {
     if (!s.coupleId) return;
     try { setStageDone(!!localStorage.getItem(`tg-stage-done-${s.coupleId}`)); } catch { setStageDone(true); }
@@ -62,11 +72,11 @@ export default function App() {
   const go = (r: Route) => {
     if (route === r && !sub.length) { scrollTop(); return; }
     location.hash = `#/${r}`;
-    scrollTop();
   };
   const openLog = (p?: LogPreset) => { setPreset(p); setLogOpen(true); };
 
   if (!configured) return <Center>Missing Supabase settings. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.</Center>;
+  if (s.recovering) return <Recover onDone={s.finishRecovery} />;
   if (s.loadError && s.session && !s.loading) return <Center><div className="card space-y-3"><p role="alert">{s.loadError}</p><button className="btn btn-pink w-full" onClick={s.retryLoad}>Try again</button></div></Center>;
   if (!s.authReady || (s.session && s.loading)) return <Splash />;
   if (!s.session) return <Auth />;
@@ -92,7 +102,7 @@ export default function App() {
             {route === 'study' && <Study />}
             {route === 'calendar' && <Calendar />}
             {route === 'checkin' && <CheckIn />}
-            {route === 'hearts' && <><div className="mb-3 grid grid-cols-2 gap-2"><button className="btn btn-ghost" onClick={() => go('memories')}>Our memories</button><button className="btn btn-ghost" onClick={() => go('checkin')}>Check in</button></div><Home onSettings={() => go('settings')} onWeekly={() => go('weekly')} onNav={(r) => { location.hash = `#/${r}`; scrollTop(); }} onLog={() => openLog()} /></>}
+            {route === 'hearts' && <><div className="mb-3 grid grid-cols-2 gap-2"><button className="btn btn-ghost" onClick={() => go('memories')}>Our memories</button><button className="btn btn-ghost" onClick={() => go('checkin')}>Check in</button></div><Home onSettings={() => go('settings')} onWeekly={() => go('weekly')} onNav={(r) => { location.hash = `#/${r}`; }} onLog={() => openLog()} /></>}
             {route === 'chores' && <Chores sub={sub} />}
             {route === 'groceries' && <Groceries onLog={openLog} />}
             {route === 'weekly' && <Weekly />}
