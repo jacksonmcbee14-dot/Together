@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Demo from './Demo';
+import VisualPreview from './VisualPreview';
 import { motion } from 'framer-motion';
 import * as api from '../lib/api';
 import { ErrorText, Segmented } from '../components/ui';
@@ -10,6 +11,7 @@ import { allEditions, asset } from '../themes/registry';
 
 export default function Auth() {
   const [demo, setDemo] = useState(false);
+  const [visualPreview,setVisualPreview] = useState(false);
   const { edition, setTheme } = useTheme();
   const [resetSent,setResetSent] = useState(false);
   const [mode, setMode] = useState<'signup' | 'signin'>('signup');
@@ -39,6 +41,7 @@ export default function Auth() {
     setBusy(true); setErr('');
     try { const {error} = await supabase.auth.resetPasswordForEmail(email.trim(), {redirectTo: location.origin + import.meta.env.BASE_URL}); if (error) throw error; setResetSent(true); } catch { setErr('Could not request a reset link. Try again in a moment.'); } finally {setBusy(false);}
   };
+  if (visualPreview) return <VisualPreview onClose={()=>setVisualPreview(false)} />;
   if (demo) return <Demo onExit={() => setDemo(false)} onSignup={() => { setDemo(false); setMode('signup'); }} />;
   return (
     <div className="safe-top mx-auto flex min-h-full max-w-[480px] flex-col px-5 pb-10">
@@ -52,6 +55,7 @@ export default function Auth() {
       </div>
 
       <label className="mb-3 flex items-center gap-2 text-sm"><span>Explore a look</span><select className="input min-w-0 flex-1" value={edition.id} onChange={e=>setTheme(e.target.value)} aria-label="Explore theme">{allEditions().map(e=><option key={e.id} value={e.id}>{e.name}</option>)}</select></label>
+      <button className="btn btn-ghost mb-3 min-h-12 w-full" onClick={()=>setVisualPreview(true)}>Preview the illustrated home</button>
       <button className="btn btn-ghost mb-3 min-h-12 w-full" onClick={() => setDemo(true)}>Try a date round first</button>
       <form onSubmit={submit} className="card space-y-3">
         <Segmented value={mode} onChange={(m) => { setMode(m); setErr(''); }} options={[{ key: 'signup', label: 'Sign up' }, { key: 'signin', label: 'Sign in' }]} />
